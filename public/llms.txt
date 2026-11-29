@@ -2,9 +2,12 @@
 
 > Hong Kong studio making handmade realistic needle-felted cat half-bust portraits on a brass/gold halo with an easel stand.
 
-Site: https://nuttyfelt-web-production.up.railway.app
-Languages: Traditional Chinese (Hong Kong wording) default; English at /en
-Social: Instagram and Threads @nuttyfelt
+Site: https://nuttyfelt.com
+Languages: Traditional Chinese (Hong Kong wording) at / ; English at /en
+Contact: hello@nuttyfelt.com
+Social:
+- Instagram: https://www.instagram.com/nuttyfelt/
+- Threads: https://www.threads.net/@nuttyfelt
 
 ## Offering
 
@@ -31,17 +34,19 @@ Social: Instagram and Threads @nuttyfelt
 
 Payment stays off-site: FPS / PayMe (HK), PayPal (overseas).
 
+Canonical terms: https://nuttyfelt.com/process (EN: https://nuttyfelt.com/en/process)
+
 ## Public pages
 
-- / — Home
-- /works — Selected finished works
-- /halo — Halo presentation details
-- /process — Full process / terms
-- /about — Studio
-- /faq — FAQ
-- /commission — Commission request form
+- https://nuttyfelt.com/ — Home
+- https://nuttyfelt.com/works — Selected finished works
+- https://nuttyfelt.com/halo — Halo presentation details
+- https://nuttyfelt.com/process — Full process / terms
+- https://nuttyfelt.com/about — Studio
+- https://nuttyfelt.com/faq — FAQ
+- https://nuttyfelt.com/commission — Commission request form
 
-English mirrors: prefix paths with /en (e.g. /en/process).
+English mirrors: prefix paths with /en (e.g. https://nuttyfelt.com/en/process).
 
 ## Privacy
 

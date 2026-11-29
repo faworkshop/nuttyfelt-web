@@ -8,6 +8,11 @@ export const SITE_URL = (
 
 export const SITE_NAME = "nuttyfelt";
 
+/** Public studio inbox (not the Resend envelope sender). */
+export const SITE_EMAIL = "hello@nuttyfelt.com";
+
+export const SITE_LOGO_PATH = "/brand/nuttyfelt-logo.png";
+
 export const SOCIAL = {
   instagram: "https://www.instagram.com/nuttyfelt/",
   threads: "https://www.threads.net/@nuttyfelt",

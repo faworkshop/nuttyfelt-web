@@ -85,7 +85,7 @@ No extra “GEO platform” is required.
 
 ## Analytics and errors
 
-Deferred until after the admin portal: **[Umami](https://umami.is)** (privacy-friendly analytics; exclude form field values) and **Sentry** (or similar) for form/upload failures.
+**[Umami](https://umami.is)** (cloud) for public pageviews; tracker is not loaded on admin or sign-in, and search/hash are stripped so form field values are never sent. **Sentry** (or similar) still deferred for form/upload failures.
 
 ## What we are not choosing now
 
@@ -103,7 +103,7 @@ Deferred until after the admin portal: **[Umami](https://umami.is)** (privacy-fr
 | From address | Default `hello@nuttyfelt.com` — **configurable** via env |
 | Hosting | **Railway** + **Neon** Postgres + **Cloudflare R2** |
 | v1 artist intake | **Email only** (signed photo links) until phase 2 admin |
-| Analytics | Deferred (Umami) — after admin portal |
+| Analytics | Umami Cloud — public pages only |
 | Error monitoring | Deferred (Sentry) — after admin portal |
 | Real studio photos | Deferred — after admin portal / when assets ready |
 | Admin auth | **Clerk** |

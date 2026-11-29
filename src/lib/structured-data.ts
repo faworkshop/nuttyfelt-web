@@ -2,22 +2,39 @@ import type { AppLocale, AppPathname } from "@/i18n/routing";
 import { faqs, type FaqLocale } from "./faq-content";
 import {
   OFFER,
+  SITE_EMAIL,
+  SITE_LOGO_PATH,
   SITE_NAME,
   SITE_URL,
   SOCIAL,
+  absoluteUrl,
   localizedUrl,
 } from "./site";
 
 export function organizationJsonLd() {
+  const logoUrl = absoluteUrl(SITE_LOGO_PATH);
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: SITE_NAME,
     url: SITE_URL,
+    email: SITE_EMAIL,
+    logo: {
+      "@type": "ImageObject",
+      url: logoUrl,
+    },
+    image: logoUrl,
     description:
       "Hong Kong studio making handmade realistic needle-felted cat half-bust portraits on a brass/gold halo.",
     areaServed: "HK",
     sameAs: [SOCIAL.instagram, SOCIAL.threads],
+    contactPoint: {
+      "@type": "ContactPoint",
+      email: SITE_EMAIL,
+      contactType: "customer support",
+      areaServed: "HK",
+      availableLanguage: ["zh-Hant", "en"],
+    },
   };
 }
 
