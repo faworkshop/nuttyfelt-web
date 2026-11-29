@@ -5,11 +5,17 @@ import {
   commissionRequests,
   type CommissionStatus,
 } from "@/db/schema";
+import { e2eAdminBypassEnabled } from "@/lib/admin/auth";
+
+function e2eSkipDb() {
+  return e2eAdminBypassEnabled() && !process.env.DATABASE_URL;
+}
 
 export async function listCommissions(input?: {
   status?: CommissionStatus;
   limit?: number;
 }) {
+  if (e2eSkipDb()) return [];
   const db = getDb();
   const limit = input?.limit ?? 100;
   const where = input?.status
@@ -40,6 +46,7 @@ export async function listCommissions(input?: {
 }
 
 export async function countCommissionsByStatus() {
+  if (e2eSkipDb()) return {};
   const db = getDb();
   const rows = await db
     .select({
@@ -55,6 +62,7 @@ export async function countCommissionsByStatus() {
 }
 
 export async function getCommission(id: string) {
+  if (e2eSkipDb()) return null;
   const db = getDb();
   const [[request], files] = await Promise.all([
     db

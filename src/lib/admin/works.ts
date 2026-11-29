@@ -2,7 +2,13 @@ import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
 import { getDb } from "@/db";
 import { workImages, works, type Work, type WorkImage } from "@/db/schema";
 import type { AppLocale } from "@/i18n/routing";
+import { e2eAdminBypassEnabled } from "@/lib/admin/auth";
 import { studioPublicPath } from "@/lib/studio-uploads";
+
+/** Playwright CI has no Neon — skip DB reads when bypass is on. */
+function e2eSkipDb() {
+  return e2eAdminBypassEnabled() && !process.env.DATABASE_URL;
+}
 
 export type WorkWithImages = Work & { images: WorkImage[] };
 
@@ -54,6 +60,7 @@ async function attachImages(rows: Work[]): Promise<WorkWithImages[]> {
 }
 
 export async function listWorksAdmin() {
+  if (e2eSkipDb()) return [];
   const db = getDb();
   const rows = await db
     .select()
@@ -63,6 +70,7 @@ export async function listWorksAdmin() {
 }
 
 export async function listVisibleWorks() {
+  if (e2eSkipDb()) return [];
   const db = getDb();
   const rows = await db
     .select()
@@ -73,6 +81,7 @@ export async function listVisibleWorks() {
 }
 
 export async function listHomeFeaturedWorks(limit = 3) {
+  if (e2eSkipDb()) return [];
   const db = getDb();
   const rows = await db
     .select()
@@ -84,6 +93,7 @@ export async function listHomeFeaturedWorks(limit = 3) {
 }
 
 export async function getWork(id: string) {
+  if (e2eSkipDb()) return null;
   const db = getDb();
   const [row] = await db.select().from(works).where(eq(works.id, id)).limit(1);
   if (!row) return null;
@@ -99,6 +109,7 @@ export async function getVisibleWork(id: string) {
 }
 
 export async function listWorkImages(workId: string) {
+  if (e2eSkipDb()) return [];
   const db = getDb();
   return db
     .select()
@@ -234,6 +245,7 @@ export async function setWorkImageCover(imageId: string) {
 
 /** Public home full-bleed hero. Only set when parent work is visible. */
 export async function getHomeHeroImageUrl() {
+  if (e2eSkipDb()) return null;
   const db = getDb();
   const [row] = await db
     .select({
