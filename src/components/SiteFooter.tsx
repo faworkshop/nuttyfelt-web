@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { CopyrightYear } from "@/components/CopyrightYear";
 import { Link } from "@/i18n/navigation";
 import type { StaticAppPathname } from "@/i18n/routing";
+import { SOCIAL } from "@/lib/site";
 
 const navItems: {
   href: StaticAppPathname;
@@ -57,7 +58,7 @@ export async function SiteFooter() {
             <li>
               <a
                 className="text-ink-muted hover:text-ink"
-                href="https://instagram.com"
+                href={SOCIAL.instagram}
                 rel="noopener noreferrer"
                 target="_blank"
               >
@@ -67,7 +68,7 @@ export async function SiteFooter() {
             <li>
               <a
                 className="text-ink-muted hover:text-ink"
-                href="https://threads.net"
+                href={SOCIAL.threads}
                 rel="noopener noreferrer"
                 target="_blank"
               >
