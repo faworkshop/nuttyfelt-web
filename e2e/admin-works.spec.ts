@@ -65,6 +65,7 @@ test.describe("admin add work flow", () => {
 
     await page.goto("/en/admin/works");
     await expect(page.getByRole("heading", { name: "Works & Home" })).toBeVisible();
+    await expect(page.getByTestId("home-hero-panel")).toBeVisible();
 
     await page.getByTestId("add-work-btn").click();
     await expect(page.getByTestId("create-work-form")).toBeVisible();
@@ -91,6 +92,43 @@ test.describe("admin add work flow", () => {
       contentType: "image/jpeg",
     });
     await expect(page.getByTestId("work-upload-error")).toHaveCount(0);
+  });
+
+  test("uploads a dedicated home hero image", async ({ page }) => {
+    let uploadBody: Record<string, unknown> | null = null;
+    let putHits = 0;
+
+    await page.route("**/api/admin/home-hero/upload-url", async (route) => {
+      if (route.request().method() !== "POST") {
+        await route.continue();
+        return;
+      }
+      uploadBody = route.request().postDataJSON() as Record<string, unknown>;
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          uploadUrl: "https://r2.test/hero-put",
+          storageKey: "studio/home/test.jpg",
+          headers: { "Content-Type": "image/jpeg" },
+          expiresIn: 900,
+        }),
+      });
+    });
+
+    await page.route("https://r2.test/hero-put", async (route) => {
+      expect(route.request().method()).toBe("PUT");
+      putHits += 1;
+      await route.fulfill({ status: 200, body: "" });
+    });
+
+    await page.goto("/en/admin/works");
+    await expect(page.getByTestId("home-hero-panel")).toBeVisible();
+    await page.getByTestId("home-hero-input").setInputFiles(FIXTURE);
+
+    await expect.poll(() => putHits).toBe(1);
+    expect(uploadBody).toMatchObject({ contentType: "image/jpeg" });
+    await expect(page.getByTestId("home-hero-error")).toHaveCount(0);
   });
 
   test("shows a clear error when upload-url returns HTML", async ({ page }) => {

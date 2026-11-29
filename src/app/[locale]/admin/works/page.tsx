@@ -2,9 +2,17 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { moveWorkAction } from "@/app/[locale]/admin/works/actions";
 import { CreateWorkForm } from "@/components/admin/CreateWorkForm";
+import { HomeHeroUpload } from "@/components/admin/HomeHeroUpload";
 import { Link } from "@/i18n/navigation";
+import { getHomeHero } from "@/lib/admin/home-hero";
 import { listWorksAdmin } from "@/lib/admin/works";
 import { studioPublicPath } from "@/lib/studio-uploads";
+
+async function HomeHeroPanel() {
+  await connection();
+  const hero = await getHomeHero();
+  return <HomeHeroUpload storageKey={hero?.storageKey ?? null} />;
+}
 
 async function WorksAdminList() {
   await connection();
@@ -56,9 +64,6 @@ async function WorksAdminList() {
                     {work.visible ? "Visible" : "Hidden"}
                     {work.featuredOnHome
                       ? ` · Home #${(work.featuredRank ?? 0) + 1}`
-                      : ""}
-                    {work.images.some((image) => image.homeHero)
-                      ? " · Home hero"
                       : ""}
                     {" · "}
                     {work.images.length} image
@@ -122,6 +127,14 @@ export default function AdminWorksPage() {
         </div>
         <CreateWorkForm />
       </div>
+
+      <Suspense
+        fallback={
+          <p className="mt-8 font-ui text-sm text-ink-muted">Loading hero…</p>
+        }
+      >
+        <HomeHeroPanel />
+      </Suspense>
 
       <Suspense
         fallback={

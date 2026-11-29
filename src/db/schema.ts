@@ -133,8 +133,18 @@ export const workImages = pgTable("work_images", {
   storageKey: text("storage_key").notNull(),
   contentType: varchar("content_type", { length: 120 }).notNull(),
   sortOrder: integer("sort_order").notNull().default(0),
-  /** At most one image site-wide should be true — drives the home full-bleed hero. */
-  homeHero: boolean("home_hero").notNull().default(false),
+});
+
+/**
+ * Singleton home full-bleed hero — independent of works images.
+ * At most one row; upserts replace the previous asset.
+ */
+export const homeHero = pgTable("home_hero", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  /** R2 key under studio/home/ */
+  storageKey: text("storage_key").notNull(),
+  contentType: varchar("content_type", { length: 120 }).notNull(),
 });
 
 export type CommissionRequest = typeof commissionRequests.$inferSelect;
@@ -145,3 +155,5 @@ export type Work = typeof works.$inferSelect;
 export type NewWork = typeof works.$inferInsert;
 export type WorkImage = typeof workImages.$inferSelect;
 export type NewWorkImage = typeof workImages.$inferInsert;
+export type HomeHero = typeof homeHero.$inferSelect;
+export type NewHomeHero = typeof homeHero.$inferInsert;

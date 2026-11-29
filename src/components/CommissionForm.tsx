@@ -382,11 +382,11 @@ export function CommissionForm() {
         </div>
         <div className="field">
           <label htmlFor="instagram">{t("instagram")}</label>
-          <input id="instagram" name="instagram" type="text" required placeholder="@" />
+          <input id="instagram" name="instagram" type="text" placeholder="@" />
         </div>
         <div className="field">
           <label htmlFor="whatsapp">{t("whatsapp")}</label>
-          <input id="whatsapp" name="whatsapp" type="text" required />
+          <input id="whatsapp" name="whatsapp" type="text" />
         </div>
         <div className="field">
           <label htmlFor="location">{t("location")}</label>
@@ -514,23 +514,50 @@ export function CommissionForm() {
           <h2 className="font-display text-xl">{t("sectionConsents")}</h2>
           <label className="flex items-start gap-3 font-ui text-sm leading-relaxed">
             <input className="mt-1" type="checkbox" name="terms" required />
-            <span>{t("agreeTerms")}</span>
+            <span>
+              {t.rich("agreeTerms", {
+                terms: (chunks) => (
+                  <Link
+                    href="/process"
+                    className="text-brass-deep underline-offset-4 hover:underline"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {chunks}
+                  </Link>
+                ),
+              })}
+            </span>
           </label>
           <label className="flex items-start gap-3 font-ui text-sm leading-relaxed">
             <input className="mt-1" type="checkbox" name="handmade" required />
             <span>{t("agreeHandmade")}</span>
           </label>
-          <div className="field">
-            <p className="font-ui text-sm font-medium">{t("publicity")}</p>
-            <label className="mt-3 flex items-start gap-3 font-ui text-sm">
-              <input className="mt-1" type="radio" name="publicity" value="tag" required />
+          <fieldset className="space-y-3">
+            <legend className="font-ui text-sm font-medium text-ink">
+              {t("publicity")}
+            </legend>
+            <label className="flex items-start gap-3 font-ui text-sm leading-relaxed">
+              <input
+                className="mt-1 size-4 shrink-0 accent-brass"
+                type="radio"
+                name="publicity"
+                value="tag"
+                required
+              />
               <span>{t("tagOk")}</span>
             </label>
-            <label className="mt-3 flex items-start gap-3 font-ui text-sm">
-              <input className="mt-1" type="radio" name="publicity" value="no-tag" required />
+            <label className="flex items-start gap-3 font-ui text-sm leading-relaxed">
+              <input
+                className="mt-1 size-4 shrink-0 accent-brass"
+                type="radio"
+                name="publicity"
+                value="no-tag"
+                required
+              />
               <span>{t("tagNo")}</span>
             </label>
-          </div>
+          </fieldset>
         </div>
         {(submitting || submitError) && files.length > 0 ? (
           <div className="space-y-0 border-t border-line pt-6">

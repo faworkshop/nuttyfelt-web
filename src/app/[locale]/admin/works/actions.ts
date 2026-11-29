@@ -5,12 +5,10 @@ import { redirect } from "next/navigation";
 import { getLocale } from "next-intl/server";
 import { requireAdminPage } from "@/lib/admin/auth";
 import {
-  clearWorkImageHomeHero,
   deleteWork,
   deleteWorkImage,
   reorderWorks,
   setWorkImageCover,
-  setWorkImageHomeHero,
   updateWork,
 } from "@/lib/admin/works";
 
@@ -100,32 +98,6 @@ export async function setWorkImageCoverAction(formData: FormData) {
   revalidatePath(`/admin/works/${workId}`);
   revalidatePath("/works");
   revalidatePath(`/works/${workId}`);
-  revalidatePath("/");
-}
-
-export async function setWorkImageHomeHeroAction(formData: FormData) {
-  await requireAdminPage();
-  const imageId = String(formData.get("imageId") ?? "").trim();
-  const workId = String(formData.get("workId") ?? "").trim();
-  if (!imageId || !workId) throw new Error("Missing image");
-
-  const updated = await setWorkImageHomeHero(imageId);
-  if (!updated) throw new Error("Image not found");
-
-  revalidatePath("/admin/works");
-  revalidatePath(`/admin/works/${workId}`);
-  revalidatePath("/");
-}
-
-export async function clearWorkImageHomeHeroAction(formData: FormData) {
-  await requireAdminPage();
-  const imageId = String(formData.get("imageId") ?? "").trim();
-  const workId = String(formData.get("workId") ?? "").trim();
-  if (!imageId || !workId) throw new Error("Missing image");
-
-  await clearWorkImageHomeHero(imageId);
-  revalidatePath("/admin/works");
-  revalidatePath(`/admin/works/${workId}`);
   revalidatePath("/");
 }
 

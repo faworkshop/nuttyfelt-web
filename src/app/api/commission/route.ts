@@ -127,8 +127,6 @@ export async function POST(request: NextRequest) {
     !email ||
     !EMAIL_RE.test(email) ||
     !displayName ||
-    !instagram ||
-    !whatsapp ||
     !location ||
     !catName ||
     !coatLength ||

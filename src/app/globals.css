@@ -95,13 +95,13 @@
     @apply font-ui text-xs leading-relaxed text-ink-muted;
   }
 
-  .field input,
+  .field input:not([type="checkbox"]):not([type="radio"]),
   .field select,
   .field textarea {
     @apply w-full rounded-md border border-line bg-wool px-3 py-3 font-ui text-base text-ink placeholder:text-ink-muted/60;
   }
 
-  .field input:focus,
+  .field input:not([type="checkbox"]):not([type="radio"]):focus,
   .field select:focus,
   .field textarea:focus {
     @apply border-brass outline-none ring-2 ring-brass/30;

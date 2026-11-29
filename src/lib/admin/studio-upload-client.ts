@@ -63,3 +63,31 @@ export async function uploadStudioWorkImage(workId: string, file: File) {
   await putStudioFile(signed.uploadUrl, file, signed.headers);
   return signed.storageKey;
 }
+
+export async function requestHomeHeroUploadUrl(input: {
+  filename: string;
+  contentType: string;
+  sizeBytes: number;
+}): Promise<UploadUrlResponse> {
+  const response = await fetch("/api/admin/home-hero/upload-url", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input),
+  });
+
+  const payload = await parseJsonResponse<UploadUrlResponse>(response);
+  if (!response.ok || !payload.uploadUrl) {
+    throw new Error(payload.error || `Could not get upload URL (${response.status})`);
+  }
+  return payload;
+}
+
+export async function uploadHomeHeroImage(file: File) {
+  const signed = await requestHomeHeroUploadUrl({
+    filename: file.name,
+    contentType: file.type || "application/octet-stream",
+    sizeBytes: file.size,
+  });
+  await putStudioFile(signed.uploadUrl, file, signed.headers);
+  return signed.storageKey;
+}
