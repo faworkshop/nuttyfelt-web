@@ -1,10 +1,8 @@
 "use client";
 
 import {
-  clearWorkImageHomeHeroAction,
   deleteWorkImageAction,
   setWorkImageCoverAction,
-  setWorkImageHomeHeroAction,
 } from "@/app/[locale]/admin/works/actions";
 import { useRouter } from "@/i18n/navigation";
 import { uploadStudioWorkImage } from "@/lib/admin/studio-upload-client";
@@ -15,7 +13,6 @@ export type WorkImageItem = {
   id: string;
   storageKey: string;
   sortOrder: number;
-  homeHero: boolean;
 };
 
 type Props = {
@@ -85,31 +82,6 @@ export function WorkImageUpload({ workId, images }: Props) {
                       </button>
                     </form>
                   )}
-                  {image.homeHero ? (
-                    <form action={clearWorkImageHomeHeroAction} className="inline-flex items-center gap-2">
-                      <span className="font-ui text-xs text-brass-deep">Home hero</span>
-                      <input type="hidden" name="imageId" value={image.id} />
-                      <input type="hidden" name="workId" value={workId} />
-                      <button
-                        type="submit"
-                        className="font-ui text-xs text-ink-muted underline-offset-4 hover:underline"
-                      >
-                        Clear
-                      </button>
-                    </form>
-                  ) : (
-                    <form action={setWorkImageHomeHeroAction}>
-                      <input type="hidden" name="imageId" value={image.id} />
-                      <input type="hidden" name="workId" value={workId} />
-                      <button
-                        type="submit"
-                        className="font-ui text-xs text-ink underline-offset-4 hover:underline"
-                        data-testid="work-image-home-hero"
-                      >
-                        Set as home hero
-                      </button>
-                    </form>
-                  )}
                   <form action={deleteWorkImageAction}>
                     <input type="hidden" name="imageId" value={image.id} />
                     <input type="hidden" name="workId" value={workId} />
@@ -128,6 +100,9 @@ export function WorkImageUpload({ workId, images }: Props) {
         </ul>
       )}
 
+      <p className="font-ui text-xs text-ink-muted">
+        Ideal size 1600×2000 (4:5). Max 15 MB · JPEG, PNG, or WebP.
+      </p>
       <label className="inline-flex cursor-pointer items-center gap-2 font-ui text-sm text-ink">
         <span className="btn-secondary !px-3 !py-2 text-xs">
           {busy ? "Uploading…" : images.length ? "Add images" : "Upload images"}

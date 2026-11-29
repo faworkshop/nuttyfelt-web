@@ -243,60 +243,6 @@ export async function setWorkImageCover(imageId: string) {
   return image;
 }
 
-/** Public home full-bleed hero. Only set when parent work is visible. */
-export async function getHomeHeroImageUrl() {
-  if (e2eSkipDb()) return null;
-  const db = getDb();
-  const [row] = await db
-    .select({
-      storageKey: workImages.storageKey,
-    })
-    .from(workImages)
-    .innerJoin(works, eq(workImages.workId, works.id))
-    .where(and(eq(workImages.homeHero, true), eq(works.visible, true)))
-    .limit(1);
-
-  return row ? studioPublicPath(row.storageKey) : null;
-}
-
-export async function setWorkImageHomeHero(imageId: string) {
-  const db = getDb();
-  const [image] = await db
-    .select()
-    .from(workImages)
-    .where(eq(workImages.id, imageId))
-    .limit(1);
-  if (!image) return null;
-
-  await db.update(workImages).set({ homeHero: false }).where(eq(workImages.homeHero, true));
-  await db
-    .update(workImages)
-    .set({ homeHero: true })
-    .where(eq(workImages.id, imageId));
-  await db
-    .update(works)
-    .set({ updatedAt: new Date() })
-    .where(eq(works.id, image.workId));
-
-  return image;
-}
-
-export async function clearWorkImageHomeHero(imageId: string) {
-  const db = getDb();
-  const [image] = await db
-    .update(workImages)
-    .set({ homeHero: false })
-    .where(eq(workImages.id, imageId))
-    .returning();
-  if (image) {
-    await db
-      .update(works)
-      .set({ updatedAt: new Date() })
-      .where(eq(works.id, image.workId));
-  }
-  return image ?? null;
-}
-
 export async function deleteWork(id: string) {
   const db = getDb();
   const [deleted] = await db.delete(works).where(eq(works.id, id)).returning();

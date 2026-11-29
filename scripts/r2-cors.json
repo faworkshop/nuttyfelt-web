@@ -3,6 +3,8 @@
     "AllowedOrigins": [
       "http://localhost:3001",
       "http://127.0.0.1:3001",
+      "https://nuttyfelt.com",
+      "https://www.nuttyfelt.com",
       "https://nuttyfelt-web-production.up.railway.app"
     ],
     "AllowedMethods": ["PUT", "GET", "HEAD"],

@@ -10,7 +10,7 @@ Public site and commission intake for nuttyfelt (Hong Kong handmade needle-felte
 - Hosting: **Railway** (see `railway.toml`)
 - Neon Postgres + Drizzle, Cloudflare R2, Resend (Umami + Sentry later)
 
-Product docs: `core-functions.md`, `architecture.md`, `tech-stack.md`, `ui-ux.md`.  
+Product docs: `core-functions.md`, `architecture.md`, `tech-stack.md`, `ui-ux.md`, `content-inventory.md` (static vs dynamic pages, image sizes, commission form fields).  
 Static HTML prototype (reference): `prototype/`.
 
 ## Develop

@@ -30,6 +30,14 @@ export function buildStudioWorkObjectKey(input: {
   return `${STUDIO_PREFIX}works/${input.workId}/${input.randomId}-${safe}`;
 }
 
+export function buildStudioHomeHeroObjectKey(input: {
+  filename: string;
+  randomId: string;
+}) {
+  const safe = sanitizeFilename(input.filename);
+  return `${STUDIO_PREFIX}home/${input.randomId}-${safe}`;
+}
+
 /** Public app path that streams a studio object. */
 export function studioPublicPath(storageKey: string) {
   if (!isStudioStorageKey(storageKey)) {

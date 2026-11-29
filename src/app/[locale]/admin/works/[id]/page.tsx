@@ -53,8 +53,10 @@ async function WorkEditor({ params }: Props) {
       <section className="mt-8 rounded-md border border-line bg-paper p-4 md:p-5">
         <h2 className="font-display text-xl text-ink">Photographs</h2>
         <p className="mt-1 font-ui text-sm text-ink-muted">
-          Cover is used on Works cards. Home hero can be any one studio image
-          site-wide.
+          Cover (first image) is used on Works cards and featured home slots.
+          Suggested:{" "}
+          <span className="text-ink">1600×2000 px (4:5 portrait)</span>,
+          JPEG/WebP. Site-wide home hero is managed on Works &amp; Home.
         </p>
         <div className="mt-4">
           <WorkImageUpload workId={work.id} images={work.images} />

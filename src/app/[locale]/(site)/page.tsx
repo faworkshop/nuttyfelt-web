@@ -8,11 +8,8 @@ import { PageLoading } from "@/components/PageLoading";
 import { WorkFigure } from "@/components/WorkFigure";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
-import {
-  getHomeHeroImageUrl,
-  listHomeFeaturedWorks,
-  presentWork,
-} from "@/lib/admin/works";
+import { getHomeHeroImageUrl } from "@/lib/admin/home-hero";
+import { listHomeFeaturedWorks, presentWork } from "@/lib/admin/works";
 import { pageMetadata } from "@/lib/seo";
 import {
   commissionOfferJsonLd,

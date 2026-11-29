@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
+import { CopyrightYear } from "@/components/CopyrightYear";
 import { Link } from "@/i18n/navigation";
 import type { StaticAppPathname } from "@/i18n/routing";
 
@@ -75,6 +76,13 @@ export async function SiteFooter() {
             </li>
           </ul>
         </div>
+      </div>
+      <div className="border-t border-line/60">
+        <p className="mx-auto max-w-6xl px-5 py-5 font-ui text-xs text-ink-muted md:px-10 lg:px-16">
+          {tRoot.rich("footerCopyright", {
+            year: () => <CopyrightYear />,
+          })}
+        </p>
       </div>
     </footer>
   );
