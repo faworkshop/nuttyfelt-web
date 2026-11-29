@@ -8,7 +8,7 @@ Public site and commission intake for nuttyfelt (Hong Kong handmade needle-felte
 - Tailwind CSS (Wool & gold tokens; no UI kit)
 - next-intl — default `zh-Hant` at `/`, English at `/en`
 - Hosting: **Railway** (see `railway.toml`)
-- Neon Postgres + Drizzle, Cloudflare R2, Resend (Umami + Sentry later)
+- Neon Postgres + Drizzle, Cloudflare R2, Resend, Umami (Sentry later)
 
 Product docs: `core-functions.md`, `architecture.md`, `tech-stack.md`, `ui-ux.md`, `content-inventory.md` (static vs dynamic pages, image sizes, commission form fields).  
 Static HTML prototype (reference): `prototype/`.
@@ -74,6 +74,15 @@ Requires `RESEND_API_KEY`, `NOTIFY_EMAIL`, and `EMAIL_FROM`. After the domain sh
 - `/sitemap.xml`, `/robots.txt`, `/llms.txt`
 - Set `NEXT_PUBLIC_SITE_URL` to the public origin (Railway URL or custom domain)
 
+## Umami
+
+Public pageviews only (Home, Works, Halo, form URL — not field values, not `/admin` or `/sign-in`). Localhost is ignored (`data-domains`).
+
+1. Create a website at [cloud.umami.is](https://cloud.umami.is) with domain `nuttyfelt.com`
+2. Copy the website ID into Railway: `NEXT_PUBLIC_UMAMI_WEBSITE_ID`
+3. Set `NEXT_PUBLIC_UMAMI_SRC=https://cloud.umami.is/script.js` (or your self-hosted script URL)
+4. Redeploy — these are `NEXT_PUBLIC_` so they bake in at build time
+
 ## Deploy (Railway)
 
 ```bash
@@ -82,7 +91,7 @@ railway up -y
 
 Set these variables on the Railway service (same names as `.env.example`):
 
-`DATABASE_URL`, `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME`, `R2_ENDPOINT`, `RESEND_API_KEY`, `NOTIFY_EMAIL`, `EMAIL_FROM`, `NEXT_PUBLIC_SITE_URL`
+`DATABASE_URL`, `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME`, `R2_ENDPOINT`, `RESEND_API_KEY`, `NOTIFY_EMAIL`, `EMAIL_FROM`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_UMAMI_WEBSITE_ID`, `NEXT_PUBLIC_UMAMI_SRC`
 
 After the first public URL exists, add that origin to R2 CORS (`scripts/r2-cors.json`).
 

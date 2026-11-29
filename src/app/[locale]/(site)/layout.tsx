@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { UmamiAnalytics } from "@/components/UmamiAnalytics";
 
 type Props = {
   children: React.ReactNode;
@@ -14,6 +15,7 @@ export default function SiteLayout({ children }: Props) {
       </Suspense>
       <main className="flex-1">{children}</main>
       <SiteFooter />
+      <UmamiAnalytics />
     </>
   );
 }
