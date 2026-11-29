@@ -18,13 +18,15 @@ type Props = {
 export function AdminShell({ children }: Props) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  // Inlined at build for Playwright CI — never set on Railway.
+  const e2eBypass = process.env.NEXT_PUBLIC_E2E_BYPASS_ADMIN_AUTH === "1";
 
   return (
     <div className="flex min-h-dvh flex-col bg-wool md:flex-row">
       <header className="flex items-center justify-between border-b border-line bg-paper px-4 py-3 md:hidden">
         <p className="font-display text-lg text-ink">nuttyfelt admin</p>
         <div className="flex items-center gap-3">
-          <UserButton />
+          {e2eBypass ? null : <UserButton />}
           <button
             type="button"
             className="font-ui text-sm text-ink"
@@ -45,7 +47,7 @@ export function AdminShell({ children }: Props) {
       >
         <div className="mb-8 hidden items-center justify-between md:flex">
           <p className="font-display text-xl text-ink">nuttyfelt</p>
-          <UserButton />
+          {e2eBypass ? null : <UserButton />}
         </div>
         <p className="mb-4 hidden font-ui text-xs uppercase tracking-[0.14em] text-ink-muted md:block">
           Admin
