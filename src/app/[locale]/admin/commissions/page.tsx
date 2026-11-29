@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { CommissionFilters } from "@/components/admin/CommissionFilters";
 import { StatusBadge } from "@/components/admin/StatusBadge";
@@ -26,6 +27,7 @@ async function CommissionList({
 }: {
   searchParams: Promise<{ status?: string }>;
 }) {
+  await connection();
   const raw = (await searchParams).status;
   const status: CommissionStatus | undefined =
     raw && isCommissionStatus(raw) ? raw : undefined;

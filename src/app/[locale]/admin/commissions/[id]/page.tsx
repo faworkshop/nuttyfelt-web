@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { CommissionAdminForm } from "@/components/admin/CommissionAdminForm";
 import { CommissionStatusForm } from "@/components/admin/CommissionStatusForm";
@@ -90,6 +91,7 @@ function PhotoGroup({
 
 async function CommissionDetail({ params }: Props) {
   const { id } = await params;
+  await connection();
   const data = await getCommission(id);
   if (!data) notFound();
 

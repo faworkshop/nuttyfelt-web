@@ -1,8 +1,10 @@
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { Link } from "@/i18n/navigation";
 import { countCommissionsByStatus } from "@/lib/admin/commissions";
 
 async function OverviewStats() {
+  await connection();
   const counts = await countCommissionsByStatus();
   const open =
     (counts.received ?? 0) +

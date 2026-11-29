@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import {
   deleteWorkAction,
@@ -31,6 +32,7 @@ function e2eStubWork(id: string): WorkWithImages {
 
 async function WorkEditor({ params }: Props) {
   const { id } = await params;
+  await connection();
   const work =
     (await getWork(id)) ?? (e2eAdminBypassEnabled() ? e2eStubWork(id) : null);
   if (!work) notFound();

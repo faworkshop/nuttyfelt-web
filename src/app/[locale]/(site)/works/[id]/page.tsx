@@ -19,7 +19,12 @@ function workPath(locale: AppLocale, id: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale: raw, id } = await params;
   const locale = (raw === "en" ? "en" : "zh-Hant") as AppLocale;
-  const work = await getVisibleWork(id);
+  let work = null;
+  try {
+    work = await getVisibleWork(id);
+  } catch {
+    // Build/CI may not have DATABASE_URL — fall back to a generic title.
+  }
   if (!work) {
     return { title: { absolute: `Works · ${SITE_NAME}` } };
   }

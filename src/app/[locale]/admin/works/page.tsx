@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { moveWorkAction } from "@/app/[locale]/admin/works/actions";
 import { CreateWorkForm } from "@/components/admin/CreateWorkForm";
@@ -6,6 +7,7 @@ import { listWorksAdmin } from "@/lib/admin/works";
 import { studioPublicPath } from "@/lib/studio-uploads";
 
 async function WorksAdminList() {
+  await connection();
   const rows = await listWorksAdmin();
 
   return (
