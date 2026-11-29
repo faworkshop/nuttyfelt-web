@@ -22,8 +22,21 @@ export default defineConfig({
       ? `npx next start --port ${PORT}`
       : `npm run build && npx next start --port ${PORT}`,
     url: baseURL,
-    reuseExistingServer: !process.env.CI,
+    // Don't reuse a manual `next start` — admin e2e needs E2E_BYPASS_ADMIN_AUTH on the process.
+    reuseExistingServer: process.env.PW_REUSE_SERVER === "1",
     timeout: 180_000,
+    env: {
+      ...process.env,
+      // Allow admin UI e2e without a live Clerk session (never set on Railway).
+      E2E_BYPASS_ADMIN_AUTH: "1",
+      NEXT_PUBLIC_E2E_BYPASS_ADMIN_AUTH: "1",
+      // Format-valid placeholders so ClerkProvider/middleware don't reject the key shape.
+      NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY:
+        process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ||
+        "pk_test_Y2kuY2xlcmsuYWNjb3VudHMuZGV2JA",
+      CLERK_SECRET_KEY:
+        process.env.CLERK_SECRET_KEY || "sk_test_ci_placeholder_secret_key_000000",
+    },
   },
   projects: [
     {

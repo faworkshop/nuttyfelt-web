@@ -38,6 +38,15 @@ jobs:
         run: npm run build
         env:
           NEXT_PUBLIC_SITE_URL: https://nuttyfelt-web-production.up.railway.app
+          # Format-valid Clerk placeholders only — production uses Railway keys.
+          # Encodes `ci.clerk.accounts.dev$` (Clerk publishable-key shape).
+          NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_test_Y2kuY2xlcmsuYWNjb3VudHMuZGV2JA
+          CLERK_SECRET_KEY: sk_test_ci_placeholder_secret_key_000000
+          NEXT_PUBLIC_CLERK_SIGN_IN_URL: /sign-in
+          NEXT_PUBLIC_CLERK_SIGN_UP_URL: /sign-up
+          # Bake admin e2e bypass into the CI build (never set on Railway).
+          NEXT_PUBLIC_E2E_BYPASS_ADMIN_AUTH: "1"
+          E2E_BYPASS_ADMIN_AUTH: "1"
 
       - name: Install Playwright Chromium
         run: npx playwright install chromium --with-deps
@@ -47,6 +56,12 @@ jobs:
         env:
           CI: true
           NEXT_PUBLIC_SITE_URL: https://nuttyfelt-web-production.up.railway.app
+          NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_test_Y2kuY2xlcmsuYWNjb3VudHMuZGV2JA
+          CLERK_SECRET_KEY: sk_test_ci_placeholder_secret_key_000000
+          NEXT_PUBLIC_CLERK_SIGN_IN_URL: /sign-in
+          NEXT_PUBLIC_CLERK_SIGN_UP_URL: /sign-up
+          NEXT_PUBLIC_E2E_BYPASS_ADMIN_AUTH: "1"
+          E2E_BYPASS_ADMIN_AUTH: "1"
 
       - name: Upload Playwright report
         if: failure()

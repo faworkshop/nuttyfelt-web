@@ -1,6 +1,7 @@
 import {
   bigint,
   boolean,
+  integer,
   pgEnum,
   pgTable,
   text,
@@ -23,12 +24,23 @@ export const livingStatusEnum = pgEnum("living_status", [
   "skip",
 ]);
 
+/** Artist-managed lifecycle. `failed` is intake/storage/email failure. */
 export const requestStatusEnum = pgEnum("request_status", [
   "received",
   "failed",
+  "photos_reviewed",
+  "scheduled",
+  "deposit_paid",
+  "in_progress",
+  "balance_paid",
+  "revisions",
+  "handed_over",
 ]);
 
 export const fileGroupEnum = pgEnum("file_group", ["basic", "extra"]);
+
+export const COMMISSION_STATUSES = requestStatusEnum.enumValues;
+export type CommissionStatus = (typeof COMMISSION_STATUSES)[number];
 
 export const commissionRequests = pgTable("commission_requests", {
   id: uuid("id").defaultRandom().primaryKey(),
@@ -63,6 +75,16 @@ export const commissionRequests = pgTable("commission_requests", {
 
   notifyEmailSentAt: timestamp("notify_email_sent_at", { withTimezone: true }),
   confirmEmailSentAt: timestamp("confirm_email_sent_at", { withTimezone: true }),
+
+  /** Admin fields (phase 2) */
+  photosSufficient: boolean("photos_sufficient"),
+  photoNotes: text("photo_notes"),
+  scheduledMonth: varchar("scheduled_month", { length: 40 }),
+  depositPaidAt: timestamp("deposit_paid_at", { withTimezone: true }),
+  balancePaidAt: timestamp("balance_paid_at", { withTimezone: true }),
+  revisionCount: integer("revision_count").notNull().default(0),
+  handoverNotes: text("handover_notes"),
+  adminNotes: text("admin_notes"),
 });
 
 export const commissionFiles = pgTable("commission_files", {
@@ -80,7 +102,46 @@ export const commissionFiles = pgTable("commission_files", {
   contentType: varchar("content_type", { length: 120 }).notNull(),
 });
 
+/** Public Works showcase entries (studio marketing images only). */
+export const works = pgTable("works", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+
+  titleZh: varchar("title_zh", { length: 200 }).notNull(),
+  titleEn: varchar("title_en", { length: 200 }).notNull(),
+  captionZh: text("caption_zh"),
+  captionEn: text("caption_en"),
+
+  sortOrder: integer("sort_order").notNull().default(0),
+  visible: boolean("visible").notNull().default(true),
+  featuredOnHome: boolean("featured_on_home").notNull().default(false),
+  /** Lower sorts first among home featured; null if not featured */
+  featuredRank: integer("featured_rank"),
+});
+
+/** Studio photos for a work. Lowest sort_order is the cover (home/works cards). */
+export const workImages = pgTable("work_images", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+
+  workId: uuid("work_id")
+    .notNull()
+    .references(() => works.id, { onDelete: "cascade" }),
+
+  /** R2 key under studio/ — never a commissions/ client path */
+  storageKey: text("storage_key").notNull(),
+  contentType: varchar("content_type", { length: 120 }).notNull(),
+  sortOrder: integer("sort_order").notNull().default(0),
+  /** At most one image site-wide should be true — drives the home full-bleed hero. */
+  homeHero: boolean("home_hero").notNull().default(false),
+});
+
 export type CommissionRequest = typeof commissionRequests.$inferSelect;
 export type NewCommissionRequest = typeof commissionRequests.$inferInsert;
 export type CommissionFile = typeof commissionFiles.$inferSelect;
 export type NewCommissionFile = typeof commissionFiles.$inferInsert;
+export type Work = typeof works.$inferSelect;
+export type NewWork = typeof works.$inferInsert;
+export type WorkImage = typeof workImages.$inferSelect;
+export type NewWorkImage = typeof workImages.$inferInsert;
