@@ -53,7 +53,7 @@ function row(label: string, value: string | null | undefined) {
 }
 
 export async function sendStudioNotification(payload: NotifyPayload) {
-  const { notifyEmail, emailFrom } = getResendEnv();
+  const { notifyEmails, emailFrom } = getResendEnv();
   const basic = payload.files.filter((f) => f.group === "basic");
   const extra = payload.files.filter((f) => f.group === "extra");
 
@@ -93,7 +93,7 @@ export async function sendStudioNotification(payload: NotifyPayload) {
 
   const result = await getResend().emails.send({
     from: `nuttyfelt <${emailFrom}>`,
-    to: [notifyEmail],
+    to: notifyEmails,
     replyTo: payload.email,
     subject: `Commission request — ${payload.catName} (${payload.displayName})`,
     html,

@@ -62,7 +62,7 @@ Abandoned pending uploads (never submitted) should expire after ~48 hours:
 
 `POST /api/commission` verifies uploaded R2 objects, promotes them out of `pending/`, inserts `commission_requests` + `commission_files`, then emails:
 
-- Studio (`NOTIFY_EMAIL`) — answers + 7-day signed photo links
+- Studio (`NOTIFY_EMAIL`, comma-separated for multiple) — answers + 7-day signed photo links
 - Client — confirmation with short `NF-` reference (no private living-status)
 
 Requires `RESEND_API_KEY`, `NOTIFY_EMAIL`, and `EMAIL_FROM`. After the domain shows **Verified** in Resend, set `EMAIL_FROM=hello@nuttyfelt.com`. Until then use `onboarding@resend.dev` (test sender only reaches your Resend account email; other client addresses are redirected there). Restart `next dev` after changing `.env.local`.
