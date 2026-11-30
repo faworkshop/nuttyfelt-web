@@ -20,14 +20,39 @@ export function getR2Env() {
 
 const SIMPLE_EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
 
+/** Comma/semicolon/whitespace-separated list → unique plain addresses. */
+export function parseEmailList(raw: string, envName: string): string[] {
+  const parts = raw
+    .split(/[,;\s]+/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+
+  if (!parts.length) {
+    throw new Error(`${envName} must include at least one address`);
+  }
+
+  const seen = new Set<string>();
+  const emails: string[] = [];
+  for (const part of parts) {
+    if (!SIMPLE_EMAIL_RE.test(part)) {
+      throw new Error(
+        `${envName} entries must be plain addresses like name@example.com (got "${part}")`,
+      );
+    }
+    const key = part.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    emails.push(part);
+  }
+
+  return emails;
+}
+
 export function getResendEnv() {
   const apiKey = required("RESEND_API_KEY");
-  const notifyEmail = required("NOTIFY_EMAIL").trim();
+  const notifyEmails = parseEmailList(required("NOTIFY_EMAIL"), "NOTIFY_EMAIL");
   const emailFrom = required("EMAIL_FROM").trim();
 
-  if (!SIMPLE_EMAIL_RE.test(notifyEmail)) {
-    throw new Error("NOTIFY_EMAIL must be a plain address like name@example.com");
-  }
   if (!SIMPLE_EMAIL_RE.test(emailFrom)) {
     throw new Error(
       "EMAIL_FROM must be a plain address like hello@example.com (no quotes/backticks)",
@@ -36,7 +61,10 @@ export function getResendEnv() {
 
   return {
     apiKey,
-    notifyEmail,
+    /** All studio notification recipients. */
+    notifyEmails,
+    /** First notify address — used for Resend test-sender redirects. */
+    notifyEmail: notifyEmails[0]!,
     emailFrom,
   };
 }
