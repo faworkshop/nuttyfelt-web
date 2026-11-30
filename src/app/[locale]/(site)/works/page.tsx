@@ -81,7 +81,12 @@ async function WorksContent({ params }: Props) {
       )}
 
       <div className="measure mt-16 text-center">
-        <Link href="/commission" className="btn-primary">
+        <Link
+          href="/commission"
+          className="btn-primary"
+          data-umami-event="cta-commission"
+          data-umami-event-placement="works"
+        >
           {th("ctaPrimary")}
         </Link>
       </div>

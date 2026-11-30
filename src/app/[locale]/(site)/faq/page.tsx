@@ -60,7 +60,12 @@ async function FaqContent({ params }: Props) {
           ))}
         </div>
         <div className="mt-12">
-          <Link href="/commission" className="btn-primary">
+          <Link
+            href="/commission"
+            className="btn-primary"
+            data-umami-event="cta-commission"
+            data-umami-event-placement="faq"
+          >
             {th("ctaPrimary")}
           </Link>
           <Link

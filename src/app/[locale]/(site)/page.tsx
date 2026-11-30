@@ -92,7 +92,12 @@ async function HomeContent({ params }: Props) {
               {t("lede")}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/commission" className="btn-primary">
+              <Link
+                href="/commission"
+                className="btn-primary"
+                data-umami-event="cta-commission"
+                data-umami-event-placement="home-hero"
+              >
                 {t("ctaPrimary")}
               </Link>
               <Link href="/works" className="btn-secondary">
@@ -179,7 +184,12 @@ async function HomeContent({ params }: Props) {
       <section className="section-pad border-t border-line/60 bg-mist/30">
         <div className="measure text-center">
           <p className="font-display text-xl leading-relaxed md:text-2xl">{t("capacity")}</p>
-          <Link href="/commission" className="btn-primary mt-8">
+          <Link
+            href="/commission"
+            className="btn-primary mt-8"
+            data-umami-event="cta-commission"
+            data-umami-event-placement="home-capacity"
+          >
             {t("capacityCta")}
           </Link>
         </div>

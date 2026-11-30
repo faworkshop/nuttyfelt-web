@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { FormEvent, useId, useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { uploadFileToR2 } from "@/lib/client-upload";
+import { UMAMI_EVENTS, trackUmamiEvent } from "@/lib/umami";
 import {
   ALLOWED_IMAGE_TYPES,
   MAX_FILES_PER_GROUP,
@@ -256,6 +257,7 @@ export function CommissionForm() {
 
       setRequestRef(result.referenceNo ?? null);
       setDone(true);
+      trackUmamiEvent(UMAMI_EVENTS.commissionSubmitSuccess);
     } catch {
       setSubmitError(t("submitFailed"));
     } finally {
@@ -626,7 +628,12 @@ export function CommissionForm() {
             onClick={(e) => {
               const form = e.currentTarget.form;
               if (!form) return;
-              if (validateStep(step, form)) setStep((s) => s + 1);
+              if (!validateStep(step, form)) return;
+              const next = step + 1;
+              setStep(next);
+              if (next === 3) {
+                trackUmamiEvent(UMAMI_EVENTS.commissionStepPhotos);
+              }
             }}
           >
             {t("next")}

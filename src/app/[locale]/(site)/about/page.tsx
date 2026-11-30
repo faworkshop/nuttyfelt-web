@@ -60,7 +60,12 @@ async function AboutContent({ params }: Props) {
               : "nuttyfelt 專注貓的擬真羊毛氈半身肖像，以銅金光環與小畫架呈現。每件按你的照片手工製作；社交平台仍是日常分享的地方，這個網站則放上清楚的事實與訂製入口。"}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/commission" className="btn-primary">
+            <Link
+              href="/commission"
+              className="btn-primary"
+              data-umami-event="cta-commission"
+              data-umami-event-placement="about"
+            >
               {th("ctaPrimary")}
             </Link>
             <Link href="/works" className="btn-secondary">
