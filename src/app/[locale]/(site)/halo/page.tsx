@@ -62,7 +62,12 @@ async function HaloContent({ params }: Props) {
         <div className="measure space-y-6 text-lg leading-relaxed text-ink-muted">
           <p>{t("body1")}</p>
           <p>{t("body2")}</p>
-          <Link href="/commission" className="btn-primary mt-4">
+          <Link
+            href="/commission"
+            className="btn-primary mt-4"
+            data-umami-event="cta-commission"
+            data-umami-event-placement="halo"
+          >
             {t("cta")}
           </Link>
         </div>

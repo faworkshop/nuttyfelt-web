@@ -98,7 +98,12 @@ async function ProcessContent({ params }: Props) {
             </li>
           </ul>
         </section>
-        <Link href="/commission" className="btn-primary">
+        <Link
+          href="/commission"
+          className="btn-primary"
+          data-umami-event="cta-commission"
+          data-umami-event-placement="process"
+        >
           {th("ctaPrimary")}
         </Link>
       </article>

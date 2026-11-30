@@ -161,7 +161,12 @@ async function WorkDetailContent({ params }: Props) {
         ) : null}
 
         <div className="mt-16">
-          <Link href="/commission" className="btn-primary">
+          <Link
+            href="/commission"
+            className="btn-primary"
+            data-umami-event="cta-commission"
+            data-umami-event-placement="work-detail"
+          >
             {th("ctaPrimary")}
           </Link>
         </div>

@@ -61,6 +61,8 @@ export async function SiteFooter() {
                 href={SOCIAL.instagram}
                 rel="noopener noreferrer"
                 target="_blank"
+                data-umami-event="social-click"
+                data-umami-event-network="instagram"
               >
                 {tRoot("instagram")}
               </a>
@@ -71,6 +73,8 @@ export async function SiteFooter() {
                 href={SOCIAL.threads}
                 rel="noopener noreferrer"
                 target="_blank"
+                data-umami-event="social-click"
+                data-umami-event-network="threads"
               >
                 {tRoot("threads")}
               </a>

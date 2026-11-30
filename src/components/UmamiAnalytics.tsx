@@ -5,8 +5,8 @@ const SRC =
   process.env.NEXT_PUBLIC_UMAMI_SRC?.trim() || "https://cloud.umami.is/script.js";
 
 /**
- * Pageviews only on the public site layout (not admin / sign-in).
- * No custom events from forms — Umami never receives field values.
+ * Public site layout only (not admin / sign-in).
+ * Custom events are opt-in names only — never form field values.
  */
 export function UmamiAnalytics() {
   if (!WEBSITE_ID) return null;
