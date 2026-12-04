@@ -62,34 +62,38 @@ async function ProcessContent({ params }: Props) {
           <ul className="mt-4 list-disc space-y-2 pl-5">
             <li>
               {isEn
-                ? "Regular price HK$5,000 (same for long- and short-hair; complex coloring not extra)"
-                : "常規價 HK$5,000（長短毛同價；複雜花色不加價）"}
+                ? "Regular price HK$4,200 (same for long- and short-hair)"
+                : "常規價 HK$4,200（長短毛同價）"}
             </li>
             <li>
               {isEn
-                ? "Early-bird HK$4,250 for the first 3 clients (Instagram post + written testimonial)"
-                : "早鳥 HK$4,250（首 3 位；需同意 IG 發文及文字評價）"}
+                ? "Early-bird HK$3,570 for the first 3 clients (Instagram post + written testimonial)"
+                : "早鳥 HK$3,570（首 3 位；需同意 IG 發文及文字評價）"}
             </li>
             <li>
               {isEn
-                ? "Includes half-bust, metal halo, stand, B&W hand-drawn portrait, protective wax"
+                ? "Includes: realistic half-bust, metal halo plate, easel stand, a B&W hand-drawn cat portrait, protective wax"
                 : "包含：擬真半身、金屬光環板、畫架、一張黑白手繪貓肖像、護理蠟"}
             </li>
             <li>
               {isEn
-                ? "Short-hair ~13 cm; long-hair ~15 cm. Not offered: open-mouth/special expressions, accessories, rush"
-                : "短毛約 13 cm；長毛約 15 cm。不提供：張口／特殊表情、頸圈配件、加急"}
+                ? "Halo size: short-hair about 13 cm, long-hair about 15 cm. To maintain the realism and quality of each work, open-mouth or special expressions, collar accessories, and rush orders cannot be taken."
+                : "光環的尺寸：短毛貓約 13 cm，長毛貓約 15 cm。為保持作品的擬真度與質素，暫不接張口或特殊表情、頸圈配件及加急訂單。"}
             </li>
           </ul>
         </section>
         <section>
           <h2 className="font-display text-xl text-ink">{isEn ? "Timing" : "檔期"}</h2>
           <ul className="mt-4 list-disc space-y-2 pl-5">
-            <li>{isEn ? "About one commission per month" : "暫時每月約一件"}</li>
             <li>
               {isEn
-                ? "Lead time about 3–4 weeks; reply within ~3 days on photos and month"
-                : "製作約 3–4 星期；目標三日內回覆照片與檔期"}
+                ? "To maintain quality, each piece is expected to take about one month to make."
+                : "為保持質素，每件作品預計需要一個月的製作時間。"}
+            </li>
+            <li>
+              {isEn
+                ? "Aim to reply within 3 days regarding reference photos and schedule"
+                : "目標三日內回覆照片與檔期"}
             </li>
             <li>
               {isEn

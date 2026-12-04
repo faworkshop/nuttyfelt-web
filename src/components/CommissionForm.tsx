@@ -338,8 +338,8 @@ export function CommissionForm() {
           </p>
         ) : null}
         <p className="mt-4 font-ui text-sm text-ink-muted">{t("successNote")}</p>
-        <Link href="/" className="btn-secondary mt-8">
-          nuttyfelt
+        <Link href="/" className="btn-primary mt-8">
+          {t("backHome")}
         </Link>
       </div>
     );

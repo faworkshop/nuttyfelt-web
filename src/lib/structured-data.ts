@@ -48,8 +48,8 @@ export function commissionOfferJsonLd(locale: AppLocale) {
         : "訂製羊毛氈貓肖像",
     description:
       locale === "en"
-        ? "Handmade realistic needle-felted cat half-bust on a brass/gold halo with easel stand. About one commission a month; roughly 3–4 weeks to make."
-        : "手工擬真羊毛氈貓半身肖像，固定於銅金光環與畫架。約每月一件；製作約 3–4 星期。",
+        ? "Handmade realistic needle-felted cat half-bust on a brass/gold halo with easel stand. Each portrait takes about a month to make."
+        : "手工擬真羊毛氈貓半身肖像，固定於銅金光環與畫架。每件作品製作需時約一個月。",
     provider: {
       "@type": "Organization",
       name: SITE_NAME,

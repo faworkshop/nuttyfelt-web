@@ -48,3 +48,7 @@ yarn-error.log*
 prototype/node_modules/
 prototype/dist/
 .clerk/
+
+# local design reference
+docs/
+marketing-wordings.*
