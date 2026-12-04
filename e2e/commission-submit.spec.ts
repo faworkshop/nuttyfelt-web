@@ -116,7 +116,7 @@ test.describe("commission form submit", () => {
 
     await page.getByRole("button", { name: "Submit request" }).click();
 
-    await expect(page.getByRole("heading", { name: "We received your request" })).toBeVisible({
+    await expect(page.getByRole("heading", { name: "Application received, thank you!" })).toBeVisible({
       timeout: 20_000,
     });
     await expect(page.getByText("Reference no.")).toBeVisible();
@@ -207,6 +207,6 @@ test.describe("commission form submit", () => {
     await expect(page.getByText("Could not store request. Please try again.")).toBeVisible({
       timeout: 20_000,
     });
-    await expect(page.getByRole("heading", { name: "We received your request" })).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Application received, thank you!" })).toHaveCount(0);
   });
 });

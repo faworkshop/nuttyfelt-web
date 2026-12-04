@@ -20,8 +20,8 @@ export const SOCIAL = {
 
 export const OFFER = {
   priceCurrency: "HKD",
-  price: 5000,
-  earlyBirdPrice: 4250,
+  price: 4200,
+  earlyBirdPrice: 3570,
   shortHairCm: 13,
   longHairCm: 15,
 } as const;

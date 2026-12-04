@@ -2,7 +2,7 @@ export const faqs = {
   "zh-Hant": [
     {
       q: "價錢多少？",
-      a: "常規 HK$5,000。早鳥首 3 位 HK$4,250（需 IG 發文及文字評價）。海外運費與匯款手續費另計。",
+      a: "常規 HK$4,200。早鳥首 3 位 HK$3,570（需 IG 發文及文字評價）。海外運費與匯款手續費另計。",
     },
     {
       q: "光環多大？",
@@ -10,25 +10,25 @@ export const faqs = {
     },
     {
       q: "要等多久？",
-      a: "暫時約每月一件；製作約 3–4 星期。目標三日內回覆照片與檔期。",
+      a: "每件作品製作約需一個月。",
     },
     {
-      q: "有什麼不做？",
-      a: "張口或特殊表情、頸圈／配件、加急單。",
+      q: "有甚麼暫時做不到？",
+      a: "張口或特殊表情、頸圈或配件，以及加急訂單，暫時未能接。這是為了確保每一件都有足夠時間做到最好。",
     },
     {
       q: "點樣交收？",
       a: "香港：順豐到付，或南港島線站面交。海外：實報運費，關稅自付。",
     },
     {
-      q: "可以改幾多？",
-      a: "尾款後最多兩次小修改。結構比例、換貓、轉頭或改光環尺寸不屬於小修改。",
+      q: "完成後可以修改嗎？",
+      a: "收到尾款後，可作最多兩次小修改。結構比例、更換貓咪、頭部方向或光環尺寸的改動，則不屬於小修改。",
     },
   ],
   en: [
     {
       q: "How much?",
-      a: "Regular HK$5,000. Early-bird HK$4,250 for the first 3 clients (IG post + written testimonial). Overseas shipping and remittance fees extra.",
+      a: "Regular HK$4,200. Early-bird HK$3,570 for the first 3 clients (IG post + written testimonial). Overseas shipping and remittance fees extra.",
     },
     {
       q: "Halo size?",
@@ -36,19 +36,19 @@ export const faqs = {
     },
     {
       q: "How long?",
-      a: "About one commission a month; roughly 3–4 weeks to make. We aim to reply within 3 days on photos and schedule.",
+      a: "Each piece takes about a month to make.",
     },
     {
-      q: "What is not offered?",
-      a: "Open-mouth or special expressions, collars/accessories, rush orders.",
+      q: "What cannot be accepted at this stage?",
+      a: "Open-mouth or special expressions, collars or accessories, and rush orders cannot be taken at this time. This ensures every piece has enough time to be made well.",
     },
     {
       q: "Delivery?",
       a: "Hong Kong: SF Express freight collect, or in-person at a South Island Line MTR station. Overseas: actual shipping; duties paid by the client.",
     },
     {
-      q: "Revisions?",
-      a: "Up to two minor revisions after the balance. Structure, switching cats, head direction, or halo size are not minor revisions.",
+      q: "Can revisions be made upon completion?",
+      a: "Up to two minor revisions are allowed after receiving the final balance. Structural proportions, switching cats, changing head orientation, or altering halo size do not count as minor revisions.",
     },
   ],
 } as const;
