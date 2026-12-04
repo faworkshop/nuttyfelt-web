@@ -47,8 +47,13 @@ async function AboutContent({ params }: Props) {
         ])}
       />
       <div className="measure-wide grid items-center gap-10 md:grid-cols-2 md:gap-16">
-        <div className="photo-frame photo-placeholder order-2 aspect-[4/5] md:order-1">
-          <div className="halo-ring" />
+        <div className="photo-frame order-2 aspect-[4/5] rounded-md overflow-hidden shadow-sm md:order-1">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/about-portrait.jpg"
+            alt="nuttyfelt studio craft"
+            className="h-full w-full object-cover"
+          />
         </div>
         <div className="order-1 md:order-2">
           <p className="eyebrow">About</p>

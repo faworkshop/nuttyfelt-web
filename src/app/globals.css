@@ -52,7 +52,7 @@
   }
 
   .nav-link {
-    @apply font-ui text-sm tracking-wide text-ink-muted hover:text-ink;
+    @apply font-ui text-sm tracking-[0.3px] text-ink-muted hover:text-ink;
   }
 
   .section-pad {
@@ -68,19 +68,44 @@
   }
 
   .eyebrow {
-    @apply font-ui text-xs uppercase tracking-[0.18em] text-brass-deep;
+    @apply font-ui text-xs font-normal uppercase tracking-[2.2px] text-brass-deep;
   }
 
   .page-title {
-    @apply font-display text-3xl font-medium tracking-tight text-ink md:text-4xl;
+    @apply font-display text-3xl font-semibold tracking-[-0.9px] text-ink md:text-[2.25rem] md:leading-[2.5rem];
   }
 
   .section-title {
-    @apply font-display text-2xl font-medium tracking-tight text-ink md:text-3xl;
+    @apply font-display text-2xl font-semibold tracking-[-0.8px] text-ink md:text-[1.875rem] md:leading-[2.25rem];
+  }
+
+  .quote-title {
+    @apply font-display text-xl font-normal leading-[1.5] text-ink md:text-[1.5rem] md:leading-[2.25rem];
   }
 
   .lede {
     @apply mt-4 text-lg leading-relaxed text-ink-muted;
+  }
+
+  .banner-fade {
+    background: linear-gradient(
+      to right,
+      var(--color-paper) 0%,
+      color-mix(in srgb, var(--color-paper) 94%, transparent) 42%,
+      color-mix(in srgb, var(--color-paper) 40%, transparent) 72%,
+      transparent 100%
+    );
+  }
+
+  @media (max-width: 767px) {
+    .banner-fade {
+      background: linear-gradient(
+        to top,
+        var(--color-paper) 0%,
+        color-mix(in srgb, var(--color-paper) 92%, transparent) 60%,
+        color-mix(in srgb, var(--color-paper) 25%, transparent) 100%
+      );
+    }
   }
 
   .field {
