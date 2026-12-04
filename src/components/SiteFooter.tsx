@@ -30,7 +30,7 @@ export async function SiteFooter() {
             <Image
               src="/brand/nuttyfelt-logo.png"
               alt="nuttyfelt"
-              width={280}
+              width={236}
               height={60}
               className="brand-logo"
               style={{ width: "auto", height: "auto" }}
