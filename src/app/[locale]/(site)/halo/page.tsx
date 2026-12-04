@@ -43,14 +43,19 @@ async function HaloContent({ params }: Props) {
           { name: t("title"), pathname: "/halo" },
         ])}
       />
-      <section className="relative min-h-[70svh] overflow-hidden">
+      <section className="relative min-h-[500px] md:min-h-[580px] overflow-hidden flex items-end">
         <div className="absolute inset-0">
-          <div className="photo-frame photo-placeholder h-full w-full">
-            <div className="halo-ring" />
+          <div className="photo-frame h-full w-full">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/halo-banner.jpg"
+              alt="Halo brass plate"
+              className="h-full w-full object-cover object-center"
+            />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-paper via-paper/70 to-transparent" />
+          <div className="absolute inset-0 banner-fade" />
         </div>
-        <div className="relative z-10 flex min-h-[70svh] flex-col justify-end px-5 pb-12 md:px-10 lg:px-16">
+        <div className="relative z-10 flex w-full max-w-6xl mx-auto px-5 pb-14 pt-28 md:px-10 lg:px-16">
           <div className="max-w-xl">
             <p className="eyebrow">The halo</p>
             <h1 className="page-title mt-3">{t("title")}</h1>
@@ -59,17 +64,27 @@ async function HaloContent({ params }: Props) {
         </div>
       </section>
       <section className="section-pad">
-        <div className="measure space-y-6 text-lg leading-relaxed text-ink-muted">
+        <div className="measure space-y-6 text-base leading-relaxed text-ink-muted md:text-lg">
           <p>{t("body1")}</p>
           <p>{t("body2")}</p>
-          <Link
-            href="/commission"
-            className="btn-primary mt-4"
-            data-umami-event="cta-commission"
-            data-umami-event-placement="halo"
-          >
-            {t("cta")}
-          </Link>
+          <div className="pt-2">
+            <Link
+              href="/commission"
+              className="btn-primary"
+              data-umami-event="cta-commission"
+              data-umami-event-placement="halo"
+            >
+              {t("cta")}
+            </Link>
+          </div>
+        </div>
+        <div className="mx-auto mt-16 max-w-xl overflow-hidden rounded-md shadow-sm aspect-[4/5] photo-frame">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/halo-chestnut-and-yiyi.jpg"
+            alt="Chestnut and Yat Yat on easels"
+            className="h-full w-full object-cover"
+          />
         </div>
       </section>
     </>
