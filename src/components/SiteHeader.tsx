@@ -72,7 +72,7 @@ export function SiteHeader() {
             <Image
               src="/brand/nuttyfelt-logo.png"
               alt="nuttyfelt"
-              width={280}
+              width={236}
               height={60}
               className="brand-logo"
               priority
@@ -124,7 +124,7 @@ export function SiteHeader() {
               <Image
                 src="/brand/nuttyfelt-logo.png"
                 alt=""
-                width={280}
+                width={236}
                 height={60}
                 className="brand-logo"
               />
