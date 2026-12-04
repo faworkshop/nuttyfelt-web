@@ -102,15 +102,49 @@ async function ProcessContent({ params }: Props) {
             </li>
           </ul>
         </section>
-        <Link
-          href="/commission"
-          className="btn-primary"
-          data-umami-event="cta-commission"
-          data-umami-event-placement="process"
-        >
-          {th("ctaPrimary")}
-        </Link>
+        <div className="pt-2">
+          <Link
+            href="/commission"
+            className="btn-primary"
+            data-umami-event="cta-commission"
+            data-umami-event-placement="process"
+          >
+            {th("ctaPrimary")}
+          </Link>
+        </div>
       </article>
+
+      <div className="mx-auto mt-16 max-w-6xl">
+        <h2 className="sr-only">
+          {isEn ? "Studio craftsmanship photos" : "製作過程相片"}
+        </h2>
+        <div className="grid gap-6 sm:grid-cols-3">
+          <div className="photo-frame aspect-[4/5] rounded-md overflow-hidden shadow-sm">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/process-1.jpg"
+              alt="Sculpting bald head and photo references"
+              className="h-full w-full object-cover"
+            />
+          </div>
+          <div className="photo-frame aspect-[4/5] rounded-md overflow-hidden shadow-sm">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/process-2.jpg"
+              alt="Wool carding and blending"
+              className="h-full w-full object-cover"
+            />
+          </div>
+          <div className="photo-frame aspect-[4/5] rounded-md overflow-hidden shadow-sm">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/process-3.jpg"
+              alt="Wool color matching"
+              className="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

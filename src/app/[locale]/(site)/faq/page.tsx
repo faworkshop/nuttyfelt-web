@@ -59,7 +59,7 @@ async function FaqContent({ params }: Props) {
             </details>
           ))}
         </div>
-        <div className="mt-12">
+        <div className="mt-12 flex flex-wrap items-center gap-4">
           <Link
             href="/commission"
             className="btn-primary"
@@ -70,7 +70,7 @@ async function FaqContent({ params }: Props) {
           </Link>
           <Link
             href="/process"
-            className="ml-4 font-ui text-sm text-brass-deep underline-offset-4 hover:underline"
+            className="btn-secondary"
           >
             {th("howLink")}
           </Link>

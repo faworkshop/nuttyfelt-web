@@ -52,43 +52,38 @@ async function HomeContent({ params }: Props) {
   const heroImage =
     (await getHomeHeroImageUrl()) ??
     featured.find((item) => item.imageUrl)?.imageUrl ??
-    null;
+    "/images/home-hero.jpg";
 
   return (
     <>
       <JsonLd data={organizationJsonLd()} />
       <JsonLd data={commissionOfferJsonLd(locale)} />
-      <section className="relative min-h-[100svh] overflow-hidden">
+      <section className="relative min-h-[580px] md:min-h-[720px] overflow-hidden flex items-center">
         <div className="absolute inset-0">
-          <div className={`photo-frame h-full w-full ${heroImage ? "" : "photo-placeholder"}`}>
-            {heroImage ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={heroImage}
-                alt=""
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              <div className="halo-ring" />
-            )}
+          <div className="photo-frame h-full w-full">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={heroImage}
+              alt="nuttyfelt hero"
+              className="h-full w-full object-cover object-right md:object-center"
+            />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-paper via-paper/75 to-paper/20 md:via-paper/55" />
+          <div className="absolute inset-0 banner-fade" />
         </div>
-        <div className="relative z-10 flex min-h-[100svh] flex-col justify-end px-5 pb-14 pt-28 md:px-10 md:pb-20 lg:px-16">
+        <div className="relative z-10 flex w-full max-w-6xl mx-auto px-5 py-20 md:px-10 lg:px-16">
           <div className="max-w-xl">
             <Image
-              src="/brand/nuttyfelt-logo.png"
+              src="/images/hero-mark.png"
               alt="nuttyfelt"
-              width={448}
-              height={96}
-              className="brand-logo-lg"
-              style={{ width: "auto", height: "auto" }}
+              width={400}
+              height={102}
+              className="h-12 w-auto md:h-14"
               priority
             />
-            <h1 className="mt-5 font-display text-2xl font-medium leading-snug text-ink md:text-3xl">
+            <h1 className="page-title mt-6 text-2xl md:text-3xl lg:text-[2.25rem]">
               {t("headline")}
             </h1>
-            <p className="mt-4 max-w-md text-base leading-relaxed text-ink-muted md:text-lg">
+            <p className="lede mt-4 max-w-lg">
               {t("lede")}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -104,7 +99,6 @@ async function HomeContent({ params }: Props) {
                 {t("ctaSecondary")}
               </Link>
             </div>
-            <p className="mt-6 font-ui text-xs text-ink-muted/80">{t("photoNote")}</p>
           </div>
         </div>
       </section>
@@ -112,9 +106,11 @@ async function HomeContent({ params }: Props) {
       <section className="section-pad border-t border-line/60">
         <div className="measure-wide grid items-center gap-10 md:grid-cols-2 md:gap-16">
           <div>
-            <p className="eyebrow">Halo</p>
+            <p className="eyebrow">The halo</p>
             <h2 className="section-title mt-3">{t("haloTitle")}</h2>
-            <p className="lede">{t("haloBody")}</p>
+            <div className="lede mt-4 space-y-4 whitespace-pre-line text-base leading-relaxed text-ink-muted md:text-lg">
+              {t("haloBody")}
+            </div>
             <Link
               href="/halo"
               className="mt-6 inline-flex font-ui text-sm text-brass-deep underline-offset-4 hover:underline"
@@ -122,8 +118,13 @@ async function HomeContent({ params }: Props) {
               {t("haloLink")}
             </Link>
           </div>
-          <div className="photo-frame photo-placeholder aspect-[4/5]">
-            <div className="halo-ring" />
+          <div className="photo-frame aspect-[4/5] rounded-md overflow-hidden shadow-sm">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/halo-chestnut-and-yiyi.jpg"
+              alt="Chestnut and Yiyi on easels"
+              className="h-full w-full object-cover"
+            />
           </div>
         </div>
       </section>
@@ -135,9 +136,9 @@ async function HomeContent({ params }: Props) {
             <h2 className="section-title mt-3">{t("worksTitle")}</h2>
             <p className="lede">{t("worksBody")}</p>
           </div>
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
+          <div className="mt-12 grid gap-8 md:grid-cols-2">
             {featured.length > 0
-              ? featured.map((item) => (
+              ? featured.slice(0, 2).map((item) => (
                   <WorkFigure
                     key={item.id}
                     workId={item.id}
@@ -146,8 +147,30 @@ async function HomeContent({ params }: Props) {
                     imageUrl={item.imageUrl}
                   />
                 ))
-              : [t("workA"), t("workB"), t("workC")].map((title) => (
-                  <WorkFigure key={title} title={title} />
+              : [
+                  {
+                    title: t("workA"),
+                    caption:
+                      locale === "en"
+                        ? "Short-hair on 13 cm brass halo"
+                        : "短毛貓 · 13 cm 銅金光環",
+                    imageUrl: "/images/works-chestnut.jpg",
+                  },
+                  {
+                    title: t("workB"),
+                    caption:
+                      locale === "en"
+                        ? "Long-hair on 15 cm brass halo"
+                        : "長毛貓 · 15 cm 銅金光環",
+                    imageUrl: "/images/works-yiyi.jpg",
+                  },
+                ].map((item) => (
+                  <WorkFigure
+                    key={item.title}
+                    title={item.title}
+                    caption={item.caption}
+                    imageUrl={item.imageUrl}
+                  />
                 ))}
           </div>
           <Link
@@ -183,7 +206,7 @@ async function HomeContent({ params }: Props) {
 
       <section className="section-pad border-t border-line/60 bg-mist/30">
         <div className="measure text-center">
-          <p className="font-display text-xl leading-relaxed md:text-2xl">{t("capacity")}</p>
+          <p className="quote-title">{t("capacity")}</p>
           <Link
             href="/commission"
             className="btn-primary mt-8"

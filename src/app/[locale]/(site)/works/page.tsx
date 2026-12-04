@@ -58,12 +58,17 @@ async function WorksContent({ params }: Props) {
       </div>
 
       {items.length === 0 ? (
-        <div className="measure mt-12 font-body text-ink-muted">
-          <p>
-            {locale === "en"
-              ? "Finished works will appear here soon."
-              : "完成作品稍後會放喺呢度。"}
-          </p>
+        <div className="mx-auto mt-12 grid max-w-6xl gap-12 md:grid-cols-2">
+          <WorkFigure
+            title={locale === "en" ? "Chestnut" : "栗子"}
+            caption={locale === "en" ? "Short-hair cat on 13 cm brass halo" : "短毛貓 · 13 cm 銅金光環"}
+            imageUrl="/images/works-chestnut.jpg"
+          />
+          <WorkFigure
+            title={locale === "en" ? "Yat Yat" : "壹壹"}
+            caption={locale === "en" ? "Long-hair cat on 15 cm brass halo" : "長毛貓 · 15 cm 銅金光環"}
+            imageUrl="/images/works-yiyi.jpg"
+          />
         </div>
       ) : (
         <div className="mx-auto mt-12 grid max-w-6xl gap-12 md:grid-cols-2">
