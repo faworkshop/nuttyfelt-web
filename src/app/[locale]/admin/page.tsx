@@ -89,6 +89,17 @@ export default async function AdminHomePage() {
             </span>
           </Link>
         </li>
+        <li>
+          <Link
+            href="/admin/content"
+            className="block rounded-md border border-line bg-paper px-4 py-4 font-ui text-ink hover:border-brass"
+          >
+            {t("contentTitle")}
+            <span className="mt-1 block text-sm text-ink-muted">
+              {t("contentDesc")}
+            </span>
+          </Link>
+        </li>
       </ul>
     </div>
   );

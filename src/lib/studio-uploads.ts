@@ -38,6 +38,17 @@ export function buildStudioHomeHeroObjectKey(input: {
   return `${STUDIO_PREFIX}home/${input.randomId}-${safe}`;
 }
 
+export function buildStudioPageAssetObjectKey(input: {
+  page: string;
+  slot?: string;
+  filename: string;
+  randomId: string;
+}) {
+  const safe = sanitizeFilename(input.filename);
+  const slotPart = input.slot ? `/${input.slot}` : "";
+  return `${STUDIO_PREFIX}pages/${input.page}${slotPart}/${input.randomId}-${safe}`;
+}
+
 /** Public app path that streams a studio object. */
 export function studioPublicPath(storageKey: string) {
   if (!isStudioStorageKey(storageKey)) {

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { JsonLd } from "@/components/JsonLd";
 import { PageLoading } from "@/components/PageLoading";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { getLiveOfferingFacts } from "@/lib/admin/offering";
+import { getLiveProcessContent } from "@/lib/admin/page-content";
 import {
   chineseNumber,
   englishNumber,
@@ -22,12 +24,15 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale: raw } = await params;
   const locale = (raw === "en" ? "en" : "zh-Hant") as AppLocale;
-  const t = await getTranslations({ locale, namespace: "process" });
+  const { data } = await getLiveProcessContent();
+  const title = locale === "en" ? data.titleEn : data.titleZh;
+  const description = locale === "en" ? data.ledeEn : data.ledeZh;
+
   return pageMetadata({
     locale,
     pathname: "/process",
-    title: t("title"),
-    description: t("lede"),
+    title,
+    description,
   });
 }
 
@@ -40,26 +45,29 @@ export default function ProcessPage({ params }: Props) {
 }
 
 async function ProcessContent({ params }: Props) {
+  await connection();
   const { locale: raw } = await params;
   const locale = (raw === "en" ? "en" : "zh-Hant") as AppLocale;
   setRequestLocale(locale);
-  const t = await getTranslations("process");
   const th = await getTranslations("home");
   const isEn = locale === "en";
   const facts = await getLiveOfferingFacts();
+  const { data: pageData, photoUrls } = await getLiveProcessContent();
+  const title = isEn ? pageData.titleEn : pageData.titleZh;
+  const lede = isEn ? pageData.ledeEn : pageData.ledeZh;
 
   return (
     <section className="section-pad">
       <JsonLd data={commissionOfferJsonLd(locale, facts)} />
       <JsonLd
         data={breadcrumbJsonLd(locale, [
-          { name: t("title"), pathname: "/process" },
+          { name: title, pathname: "/process" },
         ])}
       />
       <div className="measure">
         <p className="eyebrow">Process</p>
-        <h1 className="page-title mt-3">{t("title")}</h1>
-        <p className="lede">{t("lede")}</p>
+        <h1 className="page-title mt-3">{title}</h1>
+        <p className="lede">{lede}</p>
       </div>
       <article className="measure mt-12 space-y-12 text-base leading-relaxed text-ink-muted">
         <section>
@@ -144,30 +152,23 @@ async function ProcessContent({ params }: Props) {
           {isEn ? "Studio craftsmanship photos" : "製作過程相片"}
         </h2>
         <div className="grid gap-6 sm:grid-cols-3">
-          <div className="photo-frame aspect-[4/5] rounded-md overflow-hidden shadow-sm">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/process-1.jpg"
-              alt="Sculpting bald head and photo references"
-              className="h-full w-full object-cover"
-            />
-          </div>
-          <div className="photo-frame aspect-[4/5] rounded-md overflow-hidden shadow-sm">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/process-2.jpg"
-              alt="Wool carding and blending"
-              className="h-full w-full object-cover"
-            />
-          </div>
-          <div className="photo-frame aspect-[4/5] rounded-md overflow-hidden shadow-sm">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/process-3.jpg"
-              alt="Wool color matching"
-              className="h-full w-full object-cover"
-            />
-          </div>
+          {[0, 1, 2].map((idx) => (
+            <div
+              key={idx}
+              className="photo-frame aspect-[4/5] overflow-hidden rounded-md shadow-sm"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={photoUrls[idx]}
+                alt={
+                  isEn
+                    ? pageData.photos[idx]?.altEn || "Craftsmanship photo"
+                    : pageData.photos[idx]?.altZh || "製作過程相片"
+                }
+                className="h-full w-full object-cover"
+              />
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -170,3 +170,15 @@ export const offeringSettings = pgTable("offering_settings", {
 
 export type OfferingSettings = typeof offeringSettings.$inferSelect;
 export type NewOfferingSettings = typeof offeringSettings.$inferInsert;
+
+/**
+ * Generic page content stored by page key (e.g. 'about', 'process', 'faq', 'halo').
+ */
+export const pageContent = pgTable("page_content", {
+  id: varchar("id", { length: 64 }).primaryKey(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  data: text("data").notNull(),
+});
+
+export type PageContent = typeof pageContent.$inferSelect;
+export type NewPageContent = typeof pageContent.$inferInsert;

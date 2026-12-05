@@ -139,6 +139,7 @@
       "commissions": "訂製申請",
       "works": "作品與主頁",
       "offering": "落單需知與條款",
+      "content": "頁面內容",
       "viewPublicSite": "前往公開網站",
       "adminPortal": "管理後台",
       "menu": "選單",
@@ -156,6 +157,8 @@
       "worksDesc": "公開展示作品與首頁焦點設定",
       "offeringTitle": "落單需知與條款",
       "offeringDesc": "價格、光環尺寸、製作檔期、不接項目、交收與付款",
+      "contentTitle": "頁面圖文內容",
+      "contentDesc": "常見問題、製作過程、關於及光環頁的圖文管理",
       "loading": "載入統計數據中…"
     },
     "offering": {
@@ -221,6 +224,31 @@
       "errCapacity": "每月產能必須填寫中文及英文。",
       "errDelivery": "交收條款必須填寫中文及英文。",
       "errPayment": "付款條款必須填寫中文及英文。"
+    },
+    "content": {
+      "title": "頁面圖文內容",
+      "subtitle": "管理常見問題、製作過程、關於及光環頁的靜態文字與相片，儲存後即時生效，毋須重新發布。",
+      "aboutTitle": "關於頁 (About)",
+      "aboutDesc": "工作室簡介、主理人陳述及肖像相片",
+      "processTitle": "製作過程頁 (Process)",
+      "processDesc": "標題引言及三張工藝過程照片",
+      "faqTitle": "常見問題頁 (FAQ)",
+      "faqDesc": "自訂問答列表，支援排序及隱藏",
+      "haloTitle": "光環展示頁 (Halo)",
+      "haloDesc": "光環介紹文案、橫額與陳列照片",
+      "saveSuccess": "內容已成功儲存，公開頁面已即時更新！",
+      "save": "儲存變更",
+      "saving": "儲存中…",
+      "preview": "預覽公開頁面",
+      "photoUpload": "更換相片",
+      "uploading": "上載中…",
+      "addFaq": "新增常見問題",
+      "faqQZh": "問題（中文）",
+      "faqQEn": "問題（英文）",
+      "faqAZh": "回答（中文）",
+      "faqAEn": "回答（英文）",
+      "faqVisible": "顯示此問題",
+      "faqDelete": "刪除"
     }
   }
 }
