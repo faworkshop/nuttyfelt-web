@@ -1,9 +1,9 @@
 "use server";
 
 import { requireAdminPage } from "@/lib/admin/auth";
-import { saveCustomFaqs, type CustomFaqItem } from "@/lib/admin/page-content";
+import { saveFaqPageData, type FaqPageData } from "@/lib/admin/page-content";
 
-export async function saveFaqAction(items: CustomFaqItem[]) {
+export async function saveFaqAction(data: FaqPageData) {
   await requireAdminPage();
-  return await saveCustomFaqs(items);
+  return await saveFaqPageData(data);
 }

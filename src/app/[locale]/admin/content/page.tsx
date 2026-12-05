@@ -12,6 +12,18 @@ export default async function AdminContentHubPage() {
 
   const pages = [
     {
+      href: "/admin/content/home" as const,
+      title: t("homeTitle"),
+      desc: t("homeDesc"),
+      publicHref: "/" as const,
+    },
+    {
+      href: "/admin/content/works" as const,
+      title: t("worksTitle"),
+      desc: t("worksDesc"),
+      publicHref: "/works" as const,
+    },
+    {
       href: "/admin/content/about" as const,
       title: t("aboutTitle"),
       desc: t("aboutDesc"),

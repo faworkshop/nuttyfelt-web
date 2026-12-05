@@ -227,7 +227,11 @@
     },
     "content": {
       "title": "Page copy & images",
-      "subtitle": "Manage static text and photography for FAQ, Process, About, and Halo pages without code deploys.",
+      "subtitle": "Manage static text and photography for all pages without code deploys.",
+      "homeTitle": "Home page copy",
+      "homeDesc": "Hero headline, lede, 3-step process, and capacity callout copy",
+      "worksTitle": "Works page intro",
+      "worksDesc": "Gallery title and introduction lede narrative",
       "aboutTitle": "About page",
       "aboutDesc": "Studio introduction, artist statement, and portrait photo",
       "processTitle": "Process page",

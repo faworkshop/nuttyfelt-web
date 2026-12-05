@@ -10,6 +10,7 @@ import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { getHomeHeroImageUrl } from "@/lib/admin/home-hero";
 import { getLiveOfferingFacts } from "@/lib/admin/offering";
+import { getLiveHomeContent } from "@/lib/admin/page-content";
 import { listHomeFeaturedWorks, presentWork } from "@/lib/admin/works";
 import { pageMetadata } from "@/lib/seo";
 import {
@@ -24,12 +25,12 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale: raw } = await params;
   const locale = (raw === "en" ? "en" : "zh-Hant") as AppLocale;
-  const t = await getTranslations({ locale, namespace: "home" });
+  const homeData = await getLiveHomeContent();
   return pageMetadata({
     locale,
     pathname: "/",
-    title: t("headline"),
-    description: t("lede"),
+    title: locale === "en" ? homeData.headlineEn : homeData.headlineZh,
+    description: locale === "en" ? homeData.ledeEn : homeData.ledeZh,
   });
 }
 
@@ -47,14 +48,32 @@ async function HomeContent({ params }: Props) {
   const locale = (raw === "en" ? "en" : "zh-Hant") as AppLocale;
   setRequestLocale(locale);
   const t = await getTranslations("home");
+  const isEn = locale === "en";
+
   const featured = (await listHomeFeaturedWorks(3)).map((row) =>
     presentWork(row, locale),
   );
   const facts = await getLiveOfferingFacts();
+  const homeData = await getLiveHomeContent();
+
   const heroImage =
     (await getHomeHeroImageUrl()) ??
     featured.find((item) => item.imageUrl)?.imageUrl ??
     "/images/home-hero.jpg";
+
+  const makingTime = isEn
+    ? facts.makingTime.en.toLowerCase()
+    : facts.makingTime["zh-Hant"];
+  const capacityTemplate = isEn
+    ? homeData.capacityQuoteEn
+    : homeData.capacityQuoteZh;
+  const capacityQuote = capacityTemplate.replace("{makingTime}", makingTime);
+
+  const steps = [
+    isEn ? homeData.how1En : homeData.how1Zh,
+    isEn ? homeData.how2En : homeData.how2Zh,
+    isEn ? homeData.how3En : homeData.how3Zh,
+  ];
 
   return (
     <>
@@ -83,10 +102,10 @@ async function HomeContent({ params }: Props) {
               priority
             />
             <h1 className="page-title mt-6 text-2xl md:text-3xl lg:text-[2.25rem]">
-              {t("headline")}
+              {isEn ? homeData.headlineEn : homeData.headlineZh}
             </h1>
             <p className="lede mt-4 max-w-lg">
-              {t("lede")}
+              {isEn ? homeData.ledeEn : homeData.ledeZh}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
@@ -95,10 +114,10 @@ async function HomeContent({ params }: Props) {
                 data-umami-event="cta-commission"
                 data-umami-event-placement="home-hero"
               >
-                {t("ctaPrimary")}
+                {isEn ? homeData.ctaPrimaryEn : homeData.ctaPrimaryZh}
               </Link>
               <Link href="/works" className="btn-secondary">
-                {t("ctaSecondary")}
+                {isEn ? homeData.ctaSecondaryEn : homeData.ctaSecondaryZh}
               </Link>
             </div>
           </div>
@@ -131,16 +150,14 @@ async function HomeContent({ params }: Props) {
         </div>
       </section>
 
-      <section className="section-pad bg-mist/40">
-        <div className="mx-auto max-w-6xl">
-          <div className="max-w-xl">
-            <p className="eyebrow">Works</p>
-            <h2 className="section-title mt-3">{t("worksTitle")}</h2>
-            <p className="lede">{t("worksBody")}</p>
-          </div>
-          <div className="mt-12 grid gap-8 md:grid-cols-2">
+      <section className="section-pad border-t border-line/60">
+        <div className="measure-wide">
+          <p className="eyebrow">Works</p>
+          <h2 className="section-title mt-3">{t("worksTitle")}</h2>
+          <p className="lede">{t("worksBody")}</p>
+          <div className="mx-auto mt-12 grid max-w-6xl gap-12 md:grid-cols-2">
             {featured.length > 0
-              ? featured.slice(0, 2).map((item) => (
+              ? featured.map((item) => (
                   <WorkFigure
                     key={item.id}
                     workId={item.id}
@@ -187,13 +204,17 @@ async function HomeContent({ params }: Props) {
       <section className="section-pad">
         <div className="measure">
           <p className="eyebrow">Process</p>
-          <h2 className="section-title mt-3">{t("howTitle")}</h2>
-          <p className="lede">{t("howBody")}</p>
+          <h2 className="section-title mt-3">
+            {isEn ? homeData.howTitleEn : homeData.howTitleZh}
+          </h2>
+          <p className="lede">
+            {isEn ? homeData.howBodyEn : homeData.howBodyZh}
+          </p>
           <ol className="mt-10 space-y-6 border-t border-line pt-8 font-ui">
-            {[t("how1"), t("how2"), t("how3")].map((item, index) => (
-              <li key={item} className="flex gap-4 text-base">
+            {steps.map((step, index) => (
+              <li key={step} className="flex gap-4 text-base">
                 <span className="text-brass-deep">0{index + 1}</span>
-                <span>{item}</span>
+                <span>{step}</span>
               </li>
             ))}
           </ol>
@@ -201,28 +222,21 @@ async function HomeContent({ params }: Props) {
             href="/process"
             className="mt-8 inline-flex font-ui text-sm text-brass-deep underline-offset-4 hover:underline"
           >
-            {t("howLink")}
+            {isEn ? homeData.howLinkEn : homeData.howLinkZh}
           </Link>
         </div>
       </section>
 
       <section className="section-pad border-t border-line/60 bg-mist/30">
         <div className="measure text-center">
-          <p className="quote-title">
-            {t("capacity", {
-              makingTime:
-                locale === "en"
-                  ? facts.makingTime.en.toLowerCase()
-                  : facts.makingTime["zh-Hant"],
-            })}
-          </p>
+          <p className="quote-title">{capacityQuote}</p>
           <Link
             href="/commission"
             className="btn-primary mt-8"
             data-umami-event="cta-commission"
             data-umami-event-placement="home-capacity"
           >
-            {t("capacityCta")}
+            {isEn ? homeData.capacityCtaEn : homeData.capacityCtaZh}
           </Link>
         </div>
       </section>

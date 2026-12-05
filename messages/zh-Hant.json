@@ -228,6 +228,10 @@
     "content": {
       "title": "頁面圖文內容",
       "subtitle": "管理常見問題、製作過程、關於及光環頁的靜態文字與相片，儲存後即時生效，毋須重新發布。",
+      "homeTitle": "主頁文案 (Home)",
+      "homeDesc": "主頁焦點標題、引言、三步製作流程與檔期號召文案",
+      "worksTitle": "作品頁介紹 (Works)",
+      "worksDesc": "作品展覽標題與引言介紹文案",
       "aboutTitle": "關於頁 (About)",
       "aboutDesc": "工作室簡介、主理人陳述及肖像相片",
       "processTitle": "製作過程頁 (Process)",

@@ -195,6 +195,124 @@ export function ProcessEditorForm({ initialData, initialPhotoUrls }: Props) {
         </div>
       </section>
 
+      {/* Section Headings & CTA */}
+      <section className="rounded-md border border-line bg-paper p-5 sm:p-6">
+        <h3 className="font-display text-base text-ink">
+          Section headings &amp; CTA button
+        </h3>
+        <p className="mt-1 font-ui text-xs text-ink-muted">
+          Customize the headings for the three core sections and the primary booking action.
+        </p>
+
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div className="field">
+            <label htmlFor="priceSectionTitleZh">Price section heading (Chinese)</label>
+            <input
+              id="priceSectionTitleZh"
+              type="text"
+              value={data.priceSectionTitleZh}
+              onChange={(e) =>
+                setData({ ...data, priceSectionTitleZh: e.target.value })
+              }
+              required
+            />
+          </div>
+          <div className="field">
+            <label htmlFor="priceSectionTitleEn">Price section heading (English)</label>
+            <input
+              id="priceSectionTitleEn"
+              type="text"
+              value={data.priceSectionTitleEn}
+              onChange={(e) =>
+                setData({ ...data, priceSectionTitleEn: e.target.value })
+              }
+              required
+            />
+          </div>
+        </div>
+
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div className="field">
+            <label htmlFor="timingSectionTitleZh">Timing section heading (Chinese)</label>
+            <input
+              id="timingSectionTitleZh"
+              type="text"
+              value={data.timingSectionTitleZh}
+              onChange={(e) =>
+                setData({ ...data, timingSectionTitleZh: e.target.value })
+              }
+              required
+            />
+          </div>
+          <div className="field">
+            <label htmlFor="timingSectionTitleEn">Timing section heading (English)</label>
+            <input
+              id="timingSectionTitleEn"
+              type="text"
+              value={data.timingSectionTitleEn}
+              onChange={(e) =>
+                setData({ ...data, timingSectionTitleEn: e.target.value })
+              }
+              required
+            />
+          </div>
+        </div>
+
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div className="field">
+            <label htmlFor="revisionsSectionTitleZh">Revisions section heading (Chinese)</label>
+            <input
+              id="revisionsSectionTitleZh"
+              type="text"
+              value={data.revisionsSectionTitleZh}
+              onChange={(e) =>
+                setData({ ...data, revisionsSectionTitleZh: e.target.value })
+              }
+              required
+            />
+          </div>
+          <div className="field">
+            <label htmlFor="revisionsSectionTitleEn">Revisions section heading (English)</label>
+            <input
+              id="revisionsSectionTitleEn"
+              type="text"
+              value={data.revisionsSectionTitleEn}
+              onChange={(e) =>
+                setData({ ...data, revisionsSectionTitleEn: e.target.value })
+              }
+              required
+            />
+          </div>
+        </div>
+
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div className="field">
+            <label htmlFor="ctaTextZh">Booking CTA button (Chinese)</label>
+            <input
+              id="ctaTextZh"
+              type="text"
+              value={data.ctaTextZh}
+              onChange={(e) =>
+                setData({ ...data, ctaTextZh: e.target.value })
+              }
+              required
+            />
+          </div>
+          <div className="field">
+            <label htmlFor="ctaTextEn">Booking CTA button (English)</label>
+            <input
+              id="ctaTextEn"
+              type="text"
+              value={data.ctaTextEn}
+              onChange={(e) =>
+                setData({ ...data, ctaTextEn: e.target.value })
+              }
+              required
+            />
+          </div>
+        </div>
+      </section>
+
       {/* 3 Craftsmanship Photos */}
       <section className="rounded-md border border-line bg-paper p-5 sm:p-6">
         <h3 className="font-display text-base text-ink">
