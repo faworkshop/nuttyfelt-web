@@ -9,6 +9,7 @@ import { WorkFigure } from "@/components/WorkFigure";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { getHomeHeroImageUrl } from "@/lib/admin/home-hero";
+import { getLiveOfferingFacts } from "@/lib/admin/offering";
 import { listHomeFeaturedWorks, presentWork } from "@/lib/admin/works";
 import { pageMetadata } from "@/lib/seo";
 import {
@@ -49,6 +50,7 @@ async function HomeContent({ params }: Props) {
   const featured = (await listHomeFeaturedWorks(3)).map((row) =>
     presentWork(row, locale),
   );
+  const facts = await getLiveOfferingFacts();
   const heroImage =
     (await getHomeHeroImageUrl()) ??
     featured.find((item) => item.imageUrl)?.imageUrl ??
@@ -57,7 +59,7 @@ async function HomeContent({ params }: Props) {
   return (
     <>
       <JsonLd data={organizationJsonLd()} />
-      <JsonLd data={commissionOfferJsonLd(locale)} />
+      <JsonLd data={commissionOfferJsonLd(locale, facts)} />
       <section className="relative min-h-[580px] md:min-h-[720px] overflow-hidden flex items-center">
         <div className="absolute inset-0">
           <div className="photo-frame h-full w-full">
@@ -152,16 +154,16 @@ async function HomeContent({ params }: Props) {
                     title: t("workA"),
                     caption:
                       locale === "en"
-                        ? "Short-hair on 13 cm brass halo"
-                        : "短毛貓 · 13 cm 銅金光環",
+                        ? `Short-hair on ${facts.haloCm.shortHair} cm brass halo`
+                        : `短毛貓 · ${facts.haloCm.shortHair} cm 銅金光環`,
                     imageUrl: "/images/works-chestnut.jpg",
                   },
                   {
                     title: t("workB"),
                     caption:
                       locale === "en"
-                        ? "Long-hair on 15 cm brass halo"
-                        : "長毛貓 · 15 cm 銅金光環",
+                        ? `Long-hair on ${facts.haloCm.longHair} cm brass halo`
+                        : `長毛貓 · ${facts.haloCm.longHair} cm 銅金光環`,
                     imageUrl: "/images/works-yiyi.jpg",
                   },
                 ].map((item) => (
@@ -206,7 +208,14 @@ async function HomeContent({ params }: Props) {
 
       <section className="section-pad border-t border-line/60 bg-mist/30">
         <div className="measure text-center">
-          <p className="quote-title">{t("capacity")}</p>
+          <p className="quote-title">
+            {t("capacity", {
+              makingTime:
+                locale === "en"
+                  ? facts.makingTime.en.toLowerCase()
+                  : facts.makingTime["zh-Hant"],
+            })}
+          </p>
           <Link
             href="/commission"
             className="btn-primary mt-8"

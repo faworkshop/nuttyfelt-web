@@ -79,7 +79,7 @@ Leave payment off the website in v1. FPS and PayMe are typically confirmed by th
 - JSON-LD components on the relevant pages.
 - `sitemap.ts` and `robots.txt`.
 - `hreflang` for `zh-Hant` and `en` on every public page.
-- A static `/llms.txt` that summarizes the studio, offering, prices, lead time, and policies in plain text, with links to the canonical pages.
+- A generated `/llms.txt` route that summarizes the studio, offering, prices, lead time, and policies in plain text from the single source of offering facts, with links to the canonical pages.
 
 No extra “GEO platform” is required.
 

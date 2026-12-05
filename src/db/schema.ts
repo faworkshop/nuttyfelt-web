@@ -157,3 +157,16 @@ export type WorkImage = typeof workImages.$inferSelect;
 export type NewWorkImage = typeof workImages.$inferInsert;
 export type HomeHero = typeof homeHero.$inferSelect;
 export type NewHomeHero = typeof homeHero.$inferInsert;
+
+/**
+ * Singleton offering facts & terms.
+ * At most one row; upserts replace the previous JSON configuration.
+ */
+export const offeringSettings = pgTable("offering_settings", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  data: text("data").notNull(),
+});
+
+export type OfferingSettings = typeof offeringSettings.$inferSelect;
+export type NewOfferingSettings = typeof offeringSettings.$inferInsert;

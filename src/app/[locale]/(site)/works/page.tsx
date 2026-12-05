@@ -7,6 +7,7 @@ import { PageLoading } from "@/components/PageLoading";
 import { WorkFigure } from "@/components/WorkFigure";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
+import { getLiveOfferingFacts } from "@/lib/admin/offering";
 import { listVisibleWorks, presentWork } from "@/lib/admin/works";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
@@ -43,6 +44,7 @@ async function WorksContent({ params }: Props) {
 
   const rows = await listVisibleWorks();
   const items = rows.map((row) => presentWork(row, locale));
+  const facts = await getLiveOfferingFacts();
 
   return (
     <section className="section-pad">
@@ -61,12 +63,20 @@ async function WorksContent({ params }: Props) {
         <div className="mx-auto mt-12 grid max-w-6xl gap-12 md:grid-cols-2">
           <WorkFigure
             title={locale === "en" ? "Chestnut" : "栗子"}
-            caption={locale === "en" ? "Short-hair cat on 13 cm brass halo" : "短毛貓 · 13 cm 銅金光環"}
+            caption={
+              locale === "en"
+                ? `Short-hair cat on ${facts.haloCm.shortHair} cm brass halo`
+                : `短毛貓 · ${facts.haloCm.shortHair} cm 銅金光環`
+            }
             imageUrl="/images/works-chestnut.jpg"
           />
           <WorkFigure
             title={locale === "en" ? "Yat Yat" : "壹壹"}
-            caption={locale === "en" ? "Long-hair cat on 15 cm brass halo" : "長毛貓 · 15 cm 銅金光環"}
+            caption={
+              locale === "en"
+                ? `Long-hair cat on ${facts.haloCm.longHair} cm brass halo`
+                : `長毛貓 · ${facts.haloCm.longHair} cm 銅金光環`
+            }
             imageUrl="/images/works-yiyi.jpg"
           />
         </div>

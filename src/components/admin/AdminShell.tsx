@@ -9,6 +9,7 @@ const navItems: { href: StaticAppPathname; label: string }[] = [
   { href: "/admin", label: "Overview" },
   { href: "/admin/commissions", label: "Commissions" },
   { href: "/admin/works", label: "Works & Home" },
+  { href: "/admin/offering", label: "Offering & terms" },
 ];
 
 type Props = {

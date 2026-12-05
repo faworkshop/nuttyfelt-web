@@ -1,7 +1,7 @@
 import type { AppLocale, AppPathname } from "@/i18n/routing";
-import { faqs, type FaqLocale } from "./faq-content";
+import { createFaqs, type FaqLocale } from "./faq-content";
+import { OFFERING_FACTS, type OfferingFacts } from "./offering";
 import {
-  OFFER,
   SITE_EMAIL,
   SITE_LOGO_PATH,
   SITE_NAME,
@@ -38,7 +38,10 @@ export function organizationJsonLd() {
   };
 }
 
-export function commissionOfferJsonLd(locale: AppLocale) {
+export function commissionOfferJsonLd(
+  locale: AppLocale,
+  facts: OfferingFacts = OFFERING_FACTS,
+) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -60,16 +63,19 @@ export function commissionOfferJsonLd(locale: AppLocale) {
       {
         "@type": "Offer",
         name: locale === "en" ? "Regular commission" : "常規訂製",
-        price: OFFER.price,
-        priceCurrency: OFFER.priceCurrency,
+        price: facts.regularPrice,
+        priceCurrency: facts.currency,
         availability: "https://schema.org/LimitedAvailability",
         url: localizedUrl(locale, "/commission"),
       },
       {
         "@type": "Offer",
-        name: locale === "en" ? "Early-bird (first 3)" : "早鳥（首 3 位）",
-        price: OFFER.earlyBirdPrice,
-        priceCurrency: OFFER.priceCurrency,
+        name:
+          locale === "en"
+            ? `Early-bird (first ${facts.earlyBirdLimit})`
+            : `早鳥（首 ${facts.earlyBirdLimit} 位）`,
+        price: facts.earlyBirdPrice,
+        priceCurrency: facts.currency,
         availability: "https://schema.org/LimitedAvailability",
         url: localizedUrl(locale, "/commission"),
       },
@@ -77,13 +83,17 @@ export function commissionOfferJsonLd(locale: AppLocale) {
   };
 }
 
-export function faqPageJsonLd(locale: AppLocale) {
+export function faqPageJsonLd(
+  locale: AppLocale,
+  facts: OfferingFacts = OFFERING_FACTS,
+) {
   const key = (locale === "en" ? "en" : "zh-Hant") as FaqLocale;
+  const items = createFaqs(facts)[key];
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     inLanguage: locale,
-    mainEntity: faqs[key].map((item) => ({
+    mainEntity: items.map((item) => ({
       "@type": "Question",
       name: item.q,
       acceptedAnswer: {

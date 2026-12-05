@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { FormEvent, useId, useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { uploadFileToR2 } from "@/lib/client-upload";
+import { OFFERING_FACTS } from "@/lib/offering";
 import { UMAMI_EVENTS, trackUmamiEvent } from "@/lib/umami";
 import {
   ALLOWED_IMAGE_TYPES,
@@ -37,7 +38,11 @@ function newFileId() {
   return crypto.randomUUID();
 }
 
-export function CommissionForm() {
+export function CommissionForm({
+  haloCm = OFFERING_FACTS.haloCm,
+}: {
+  haloCm?: { shortHair: number; longHair: number };
+} = {}) {
   const t = useTranslations("commission");
   const locale = useLocale();
   // Defer UUID until interaction so prerender does not call crypto.randomUUID().
@@ -419,8 +424,12 @@ export function CommissionForm() {
         <div className="field">
           <label htmlFor="coat">{t("coat")}</label>
           <select id="coat" name="coat" required defaultValue="short">
-            <option value="short">{t("coatShort")}</option>
-            <option value="long">{t("coatLong")}</option>
+            <option value="short">
+              {t("coatShort", { size: haloCm.shortHair })}
+            </option>
+            <option value="long">
+              {t("coatLong", { size: haloCm.longHair })}
+            </option>
           </select>
         </div>
         <div className="field">

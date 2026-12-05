@@ -5,6 +5,12 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageLoading } from "@/components/PageLoading";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
+import { getLiveOfferingFacts } from "@/lib/admin/offering";
+import {
+  chineseNumber,
+  englishNumber,
+  formatPrice,
+} from "@/lib/offering";
 import { pageMetadata } from "@/lib/seo";
 import {
   breadcrumbJsonLd,
@@ -40,10 +46,11 @@ async function ProcessContent({ params }: Props) {
   const t = await getTranslations("process");
   const th = await getTranslations("home");
   const isEn = locale === "en";
+  const facts = await getLiveOfferingFacts();
 
   return (
     <section className="section-pad">
-      <JsonLd data={commissionOfferJsonLd(locale)} />
+      <JsonLd data={commissionOfferJsonLd(locale, facts)} />
       <JsonLd
         data={breadcrumbJsonLd(locale, [
           { name: t("title"), pathname: "/process" },
@@ -62,23 +69,23 @@ async function ProcessContent({ params }: Props) {
           <ul className="mt-4 list-disc space-y-2 pl-5">
             <li>
               {isEn
-                ? "Regular price HK$4,200 (same for long- and short-hair)"
-                : "常規價 HK$4,200（長短毛同價）"}
+                ? `Regular price ${formatPrice(facts.regularPrice, facts.currency)} (same for long- and short-hair)`
+                : `常規價 ${formatPrice(facts.regularPrice, facts.currency)}（長短毛同價）`}
             </li>
             <li>
               {isEn
-                ? "Early-bird HK$3,570 for the first 3 clients (Instagram post + written testimonial)"
-                : "早鳥 HK$3,570（首 3 位；需同意 IG 發文及文字評價）"}
+                ? `Early-bird ${formatPrice(facts.earlyBirdPrice, facts.currency)} for the first ${facts.earlyBirdLimit} clients (${facts.earlyBirdRequirements.en})`
+                : `早鳥 ${formatPrice(facts.earlyBirdPrice, facts.currency)}（首 ${facts.earlyBirdLimit} 位；${facts.earlyBirdRequirements["zh-Hant"]}）`}
             </li>
             <li>
               {isEn
-                ? "Includes: realistic half-bust, metal halo plate, easel stand, a B&W hand-drawn cat portrait, protective wax"
-                : "包含：擬真半身、金屬光環板、畫架、一張黑白手繪貓肖像、護理蠟"}
+                ? `Includes: ${facts.included.en.join(", ")}`
+                : `包含：${facts.included["zh-Hant"].join("、")}`}
             </li>
             <li>
               {isEn
-                ? "Halo size: short-hair about 13 cm, long-hair about 15 cm. To maintain the realism and quality of each work, open-mouth or special expressions, collar accessories, and rush orders cannot be taken."
-                : "光環的尺寸：短毛貓約 13 cm，長毛貓約 15 cm。為保持作品的擬真度與質素，暫不接張口或特殊表情、頸圈配件及加急訂單。"}
+                ? `Halo size: short-hair about ${facts.haloCm.shortHair} cm, long-hair about ${facts.haloCm.longHair} cm. To maintain the realism and quality of each work, ${facts.notOffered.en.slice(0, -1).join(", ")}, and ${facts.notOffered.en[facts.notOffered.en.length - 1]} cannot be taken.`
+                : `光環的尺寸：短毛貓約 ${facts.haloCm.shortHair} cm，長毛貓約 ${facts.haloCm.longHair} cm。為保持作品的擬真度與質素，暫不接${facts.notOffered["zh-Hant"].join("、")}。`}
             </li>
           </ul>
         </section>
@@ -87,18 +94,36 @@ async function ProcessContent({ params }: Props) {
           <ul className="mt-4 list-disc space-y-2 pl-5">
             <li>
               {isEn
-                ? "To maintain quality, each piece is expected to take about one month to make."
-                : "為保持質素，每件作品預計需要一個月的製作時間。"}
+                ? `To maintain quality, ${facts.makingTime.en.toLowerCase()}.`
+                : `為保持質素，${facts.makingTime["zh-Hant"]}。`}
             </li>
             <li>
               {isEn
-                ? "Aim to reply within 3 days regarding reference photos and schedule"
-                : "目標三日內回覆照片與檔期"}
+                ? `Aim to reply within ${facts.replyAimDays} days regarding reference photos and schedule`
+                : `目標三日內回覆照片與檔期`}
             </li>
             <li>
               {isEn
-                ? "50% deposit within 3 days of confirmation"
-                : "確認後三日內付 50% 訂金"}
+                ? `${facts.depositPercent}% deposit within ${facts.depositDueDays} days of confirmation`
+                : `確認後三日內付 ${facts.depositPercent}% 訂金`}
+            </li>
+          </ul>
+        </section>
+        <section>
+          <h2 className="font-display text-xl text-ink">
+            {isEn ? "Revisions and handover" : "修改與交收"}
+          </h2>
+          <ul className="mt-4 list-disc space-y-2 pl-5">
+            <li>
+              {isEn
+                ? `Up to ${englishNumber(facts.minorRevisions)} minor revisions upon completion.`
+                : `完成後可作最多${chineseNumber(facts.minorRevisions)}次小修改。`}
+            </li>
+            <li>
+              {isEn ? facts.delivery.en : facts.delivery["zh-Hant"]}
+            </li>
+            <li>
+              {isEn ? facts.payment.en : facts.payment["zh-Hant"]}
             </li>
           </ul>
         </section>
