@@ -13,6 +13,18 @@ export const STATUS_LABELS: Record<CommissionStatus, string> = {
   handed_over: "Handed over",
 };
 
+export const STATUS_LABELS_ZH: Record<CommissionStatus, string> = {
+  received: "已收到申請",
+  failed: "未完成申請",
+  photos_reviewed: "照片已審閱",
+  scheduled: "已排定檔期",
+  deposit_paid: "已付訂金",
+  in_progress: "製作中",
+  balance_paid: "已付尾款",
+  revisions: "修改中",
+  handed_over: "已完成交收",
+};
+
 /** Artist workflow order (failed kept at end for filters). */
 export const STATUS_WORKFLOW: CommissionStatus[] = [
   "received",
@@ -30,6 +42,9 @@ export function isCommissionStatus(value: string): value is CommissionStatus {
   return (COMMISSION_STATUSES as readonly string[]).includes(value);
 }
 
-export function statusLabel(status: CommissionStatus) {
+export function statusLabel(status: CommissionStatus, locale?: string) {
+  if (locale === "zh-Hant") {
+    return STATUS_LABELS_ZH[status] ?? STATUS_LABELS[status];
+  }
   return STATUS_LABELS[status];
 }
