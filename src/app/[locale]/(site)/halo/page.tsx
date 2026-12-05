@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { JsonLd } from "@/components/JsonLd";
 import { PageLoading } from "@/components/PageLoading";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
+import { getLiveHaloContent } from "@/lib/admin/page-content";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
 
@@ -13,12 +15,15 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale: raw } = await params;
   const locale = (raw === "en" ? "en" : "zh-Hant") as AppLocale;
-  const t = await getTranslations({ locale, namespace: "halo" });
+  const { data } = await getLiveHaloContent();
+  const title = locale === "en" ? data.titleEn : data.titleZh;
+  const description = locale === "en" ? data.ledeEn : data.ledeZh;
+
   return pageMetadata({
     locale,
     pathname: "/halo",
-    title: t("title"),
-    description: t("lede"),
+    title,
+    description,
   });
 }
 
@@ -31,16 +36,24 @@ export default function HaloPage({ params }: Props) {
 }
 
 async function HaloContent({ params }: Props) {
+  await connection();
   const { locale: raw } = await params;
   const locale = (raw === "en" ? "en" : "zh-Hant") as AppLocale;
   setRequestLocale(locale);
   const t = await getTranslations("halo");
+  const isEn = locale === "en";
+
+  const { data, bannerUrl, displayUrl } = await getLiveHaloContent();
+  const title = isEn ? data.titleEn : data.titleZh;
+  const lede = isEn ? data.ledeEn : data.ledeZh;
+  const body1 = isEn ? data.body1En : data.body1Zh;
+  const body2 = isEn ? data.body2En : data.body2Zh;
 
   return (
     <>
       <JsonLd
         data={breadcrumbJsonLd(locale, [
-          { name: t("title"), pathname: "/halo" },
+          { name: title, pathname: "/halo" },
         ])}
       />
       <section className="relative min-h-[500px] md:min-h-[580px] overflow-hidden flex items-end">
@@ -48,7 +61,7 @@ async function HaloContent({ params }: Props) {
           <div className="photo-frame h-full w-full">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/halo-banner.jpg"
+              src={bannerUrl}
               alt="Halo brass plate"
               className="h-full w-full object-cover object-center"
             />
@@ -58,15 +71,15 @@ async function HaloContent({ params }: Props) {
         <div className="relative z-10 flex w-full max-w-6xl mx-auto px-5 pb-14 pt-28 md:px-10 lg:px-16">
           <div className="max-w-xl">
             <p className="eyebrow">The halo</p>
-            <h1 className="page-title mt-3">{t("title")}</h1>
-            <p className="lede">{t("lede")}</p>
+            <h1 className="page-title mt-3">{title}</h1>
+            <p className="lede">{lede}</p>
           </div>
         </div>
       </section>
       <section className="section-pad">
         <div className="measure space-y-6 text-base leading-relaxed text-ink-muted md:text-lg">
-          <p>{t("body1")}</p>
-          <p>{t("body2")}</p>
+          <p>{body1}</p>
+          <p>{body2}</p>
           <div className="pt-2">
             <Link
               href="/commission"
@@ -81,7 +94,7 @@ async function HaloContent({ params }: Props) {
         <div className="mx-auto mt-16 max-w-xl overflow-hidden rounded-md shadow-sm aspect-[4/5] photo-frame">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/halo-chestnut-and-yiyi.jpg"
+            src={displayUrl}
             alt="Chestnut and Yat Yat on easels"
             className="h-full w-full object-cover"
           />

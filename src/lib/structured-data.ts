@@ -85,10 +85,12 @@ export function commissionOfferJsonLd(
 
 export function faqPageJsonLd(
   locale: AppLocale,
-  facts: OfferingFacts = OFFERING_FACTS,
+  factsOrItems: OfferingFacts | { q: string; a: string }[] = OFFERING_FACTS,
 ) {
-  const key = (locale === "en" ? "en" : "zh-Hant") as FaqLocale;
-  const items = createFaqs(facts)[key];
+  const items = Array.isArray(factsOrItems)
+    ? factsOrItems
+    : createFaqs(factsOrItems)[(locale === "en" ? "en" : "zh-Hant") as FaqLocale];
+
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",

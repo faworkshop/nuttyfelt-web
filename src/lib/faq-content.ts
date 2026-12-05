@@ -5,6 +5,8 @@ import {
   formatPrice,
 } from "./offering";
 
+export type FaqItem = { q: string; a: string };
+
 export function createFaqs(facts = OFFERING_FACTS) {
   const regularPrice = formatPrice(facts.regularPrice, facts.currency);
   const earlyBirdPrice = formatPrice(facts.earlyBirdPrice, facts.currency);
@@ -61,6 +63,31 @@ export function createFaqs(facts = OFFERING_FACTS) {
         q: "Can revisions be made upon completion?",
         a: `Up to ${englishNumber(facts.minorRevisions)} minor revisions are allowed after receiving the final balance. Structural proportions, switching cats, changing head orientation, or altering halo size do not count as minor revisions.`,
       },
+    ],
+  };
+}
+
+export function createMergedFaqs(
+  facts = OFFERING_FACTS,
+  customItems: {
+    qZh: string;
+    qEn: string;
+    aZh: string;
+    aEn: string;
+    visible: boolean;
+  }[] = [],
+): { "zh-Hant": FaqItem[]; en: FaqItem[] } {
+  const base = createFaqs(facts);
+  const activeCustom = customItems.filter((it) => it.visible);
+
+  return {
+    "zh-Hant": [
+      ...base["zh-Hant"],
+      ...activeCustom.map((it) => ({ q: it.qZh, a: it.aZh })),
+    ],
+    en: [
+      ...base.en,
+      ...activeCustom.map((it) => ({ q: it.qEn, a: it.aEn })),
     ],
   };
 }

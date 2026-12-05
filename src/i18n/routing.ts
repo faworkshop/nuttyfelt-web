@@ -15,6 +15,11 @@ export const pathnames = {
   "/admin/works": "/admin/works",
   "/admin/works/[id]": "/admin/works/[id]",
   "/admin/offering": "/admin/offering",
+  "/admin/content": "/admin/content",
+  "/admin/content/about": "/admin/content/about",
+  "/admin/content/process": "/admin/content/process",
+  "/admin/content/faq": "/admin/content/faq",
+  "/admin/content/halo": "/admin/content/halo",
   "/sign-in": "/sign-in",
   "/sign-up": "/sign-up",
 } as const;

@@ -139,6 +139,7 @@
       "commissions": "Commissions",
       "works": "Works & Home",
       "offering": "Offering & terms",
+      "content": "Page content",
       "viewPublicSite": "View public site",
       "adminPortal": "Admin",
       "menu": "Menu",
@@ -156,6 +157,8 @@
       "worksDesc": "Public showcase entries and featured slots",
       "offeringTitle": "Offering & terms",
       "offeringDesc": "Price, halo sizes, lead time, exclusions, delivery, and payment",
+      "contentTitle": "Page copy & images",
+      "contentDesc": "FAQ, Process, About, and Halo page text and photography",
       "loading": "Loading counts…"
     },
     "offering": {
@@ -221,6 +224,31 @@
       "errCapacity": "Capacity must be filled in both Chinese and English.",
       "errDelivery": "Delivery terms must be filled in both Chinese and English.",
       "errPayment": "Payment terms must be filled in both Chinese and English."
+    },
+    "content": {
+      "title": "Page copy & images",
+      "subtitle": "Manage static text and photography for FAQ, Process, About, and Halo pages without code deploys.",
+      "aboutTitle": "About page",
+      "aboutDesc": "Studio introduction, artist statement, and portrait photo",
+      "processTitle": "Process page",
+      "processDesc": "Title, lede, and the 3 studio craftsmanship photos",
+      "faqTitle": "FAQ page",
+      "faqDesc": "Custom questions and answers list with visibility and ordering",
+      "haloTitle": "The Halo page",
+      "haloDesc": "Halo presentation copy, banner, and display photos",
+      "saveSuccess": "Page content saved successfully and public pages updated!",
+      "save": "Save changes",
+      "saving": "Saving…",
+      "preview": "Preview public page",
+      "photoUpload": "Replace photo",
+      "uploading": "Uploading…",
+      "addFaq": "Add new question",
+      "faqQZh": "Question (Chinese)",
+      "faqQEn": "Question (English)",
+      "faqAZh": "Answer (Chinese)",
+      "faqAEn": "Answer (English)",
+      "faqVisible": "Show question",
+      "faqDelete": "Delete"
     }
   }
 }

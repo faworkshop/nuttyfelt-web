@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { JsonLd } from "@/components/JsonLd";
 import { PageLoading } from "@/components/PageLoading";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { getLiveOfferingFacts } from "@/lib/admin/offering";
-import { createFaqs } from "@/lib/faq-content";
+import { getLiveCustomFaqs } from "@/lib/admin/page-content";
+import { createMergedFaqs } from "@/lib/faq-content";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/structured-data";
 
@@ -33,17 +35,20 @@ export default function FaqPage({ params }: Props) {
 }
 
 async function FaqContent({ params }: Props) {
+  await connection();
   const { locale: raw } = await params;
   const locale = (raw === "en" ? "en" : "zh-Hant") as AppLocale;
   setRequestLocale(locale);
   const t = await getTranslations("faq");
   const th = await getTranslations("home");
   const facts = await getLiveOfferingFacts();
-  const items = createFaqs(facts)[locale];
+  const customItems = await getLiveCustomFaqs();
+  const merged = createMergedFaqs(facts, customItems);
+  const items = merged[locale];
 
   return (
     <section className="section-pad">
-      <JsonLd data={faqPageJsonLd(locale, facts)} />
+      <JsonLd data={faqPageJsonLd(locale, items)} />
       <JsonLd
         data={breadcrumbJsonLd(locale, [{ name: t("title"), pathname: "/faq" }])}
       />

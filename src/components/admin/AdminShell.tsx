@@ -8,12 +8,13 @@ import type { StaticAppPathname } from "@/i18n/routing";
 
 const navKeys: {
   href: StaticAppPathname;
-  key: "overview" | "commissions" | "works" | "offering";
+  key: "overview" | "commissions" | "works" | "offering" | "content";
 }[] = [
   { href: "/admin", key: "overview" },
   { href: "/admin/commissions", key: "commissions" },
   { href: "/admin/works", key: "works" },
   { href: "/admin/offering", key: "offering" },
+  { href: "/admin/content", key: "content" },
 ];
 
 type Props = {
