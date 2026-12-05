@@ -75,6 +75,17 @@ export default function AdminHomePage() {
             </span>
           </Link>
         </li>
+        <li>
+          <Link
+            href="/admin/offering"
+            className="block rounded-md border border-line bg-paper px-4 py-4 font-ui text-ink hover:border-brass"
+          >
+            Offering &amp; terms
+            <span className="mt-1 block text-sm text-ink-muted">
+              Price, halo sizes, lead time, exclusions, delivery, and payment
+            </span>
+          </Link>
+        </li>
       </ul>
     </div>
   );

@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageLoading } from "@/components/PageLoading";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
+import { getLiveOfferingFacts } from "@/lib/admin/offering";
 import { pageMetadata } from "@/lib/seo";
 import {
   breadcrumbJsonLd,
@@ -39,10 +40,11 @@ async function CommissionContent({ params }: Props) {
   const locale = (raw === "en" ? "en" : "zh-Hant") as AppLocale;
   setRequestLocale(locale);
   const t = await getTranslations("commission");
+  const facts = await getLiveOfferingFacts();
 
   return (
     <section className="section-pad !pb-24">
-      <JsonLd data={commissionOfferJsonLd(locale)} />
+      <JsonLd data={commissionOfferJsonLd(locale, facts)} />
       <JsonLd
         data={breadcrumbJsonLd(locale, [
           { name: t("title"), pathname: "/commission" },
@@ -60,7 +62,7 @@ async function CommissionContent({ params }: Props) {
         </Link>
         <div className="mt-10">
           <Suspense fallback={<PageLoading />}>
-            <CommissionForm />
+            <CommissionForm haloCm={facts.haloCm} />
           </Suspense>
         </div>
       </div>

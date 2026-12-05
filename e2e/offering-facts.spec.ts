@@ -8,6 +8,14 @@ import {
 import { commissionOfferJsonLd } from "@/lib/structured-data";
 
 test.describe("Offering facts consistency", () => {
+  test.beforeEach(async ({ request }) => {
+    await request.post("/api/admin/offering", { data: { reset: true } });
+  });
+
+  test.afterAll(async ({ request }) => {
+    await request.post("/api/admin/offering", { data: { reset: true } });
+  });
+
   test("unit: offering facts match between offering, faqs, llms.txt, and structured data", () => {
     const regularFormatted = formatPrice(OFFERING_FACTS.regularPrice);
     const earlyBirdFormatted = formatPrice(OFFERING_FACTS.earlyBirdPrice);
@@ -116,5 +124,63 @@ test.describe("Offering facts consistency", () => {
       expect(optionsText).toContain(`${OFFERING_FACTS.haloCm.shortHair} cm`);
       expect(optionsText).toContain(`${OFFERING_FACTS.haloCm.longHair} cm`);
     }
+  });
+
+  test("admin: /admin/offering allows editing facts, enforces bilingual validation, confirms price changes, and syncs immediately", async ({
+    page,
+    request,
+  }) => {
+    await page.goto("/admin/offering");
+    await expect(
+      page.locator('h1:has-text("Offering & terms")'),
+    ).toBeVisible();
+
+    const regInput = page.locator("#regularPrice");
+    await expect(regInput).toHaveValue(String(OFFERING_FACTS.regularPrice));
+
+    // Test bilingual validation: clear an English wording field
+    const reqEnInput = page.locator("#earlyBirdRequirementsEn");
+    await reqEnInput.fill("");
+    await page.click('button:has-text("Save changes")');
+    await expect(
+      page.locator(
+        'text="Early-bird requirements must be filled in both Chinese and English."',
+      ),
+    ).toBeVisible();
+
+    // Restore English wording and change regular price to 4300
+    await reqEnInput.fill("Instagram post and a written review");
+    await regInput.fill("4300");
+
+    // Click save - should trigger price change confirmation modal
+    await page.click('button:has-text("Save changes")');
+    await expect(
+      page.locator('h2:has-text("Confirm price change")'),
+    ).toBeVisible();
+    await expect(page.locator("text=HK$4200 → HK$4300")).toBeVisible();
+
+    // Confirm & Save
+    await page.click('button:has-text("Confirm & Save")');
+    await expect(
+      page.locator(
+        'text="Offering facts and terms saved successfully. Public pages and /llms.txt have been updated!"',
+      ),
+    ).toBeVisible();
+
+    // Verify /llms.txt updated immediately to HK$4,300
+    const llmsRes = await request.get("/llms.txt");
+    const llmsText = await llmsRes.text();
+    expect(llmsText).toContain("Regular price: HK$4,300");
+
+    // Verify /process updated immediately
+    await page.goto("/process");
+    expect(await page.textContent("body")).toContain("HK$4,300");
+
+    // Verify /faq updated immediately
+    await page.goto("/faq");
+    expect(await page.textContent("body")).toContain("HK$4,300");
+
+    // Clean up: reset back to canonical defaults
+    await request.post("/api/admin/offering", { data: { reset: true } });
   });
 });

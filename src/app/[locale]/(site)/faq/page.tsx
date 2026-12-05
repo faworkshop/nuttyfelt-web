@@ -5,7 +5,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageLoading } from "@/components/PageLoading";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
-import { faqs } from "@/lib/faq-content";
+import { getLiveOfferingFacts } from "@/lib/admin/offering";
+import { createFaqs } from "@/lib/faq-content";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/structured-data";
 
@@ -37,11 +38,12 @@ async function FaqContent({ params }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations("faq");
   const th = await getTranslations("home");
-  const items = faqs[locale];
+  const facts = await getLiveOfferingFacts();
+  const items = createFaqs(facts)[locale];
 
   return (
     <section className="section-pad">
-      <JsonLd data={faqPageJsonLd(locale)} />
+      <JsonLd data={faqPageJsonLd(locale, facts)} />
       <JsonLd
         data={breadcrumbJsonLd(locale, [{ name: t("title"), pathname: "/faq" }])}
       />

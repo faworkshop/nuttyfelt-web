@@ -38,7 +38,11 @@ function newFileId() {
   return crypto.randomUUID();
 }
 
-export function CommissionForm() {
+export function CommissionForm({
+  haloCm = OFFERING_FACTS.haloCm,
+}: {
+  haloCm?: { shortHair: number; longHair: number };
+} = {}) {
   const t = useTranslations("commission");
   const locale = useLocale();
   // Defer UUID until interaction so prerender does not call crypto.randomUUID().
@@ -421,10 +425,10 @@ export function CommissionForm() {
           <label htmlFor="coat">{t("coat")}</label>
           <select id="coat" name="coat" required defaultValue="short">
             <option value="short">
-              {t("coatShort", { size: OFFERING_FACTS.haloCm.shortHair })}
+              {t("coatShort", { size: haloCm.shortHair })}
             </option>
             <option value="long">
-              {t("coatLong", { size: OFFERING_FACTS.haloCm.longHair })}
+              {t("coatLong", { size: haloCm.longHair })}
             </option>
           </select>
         </div>

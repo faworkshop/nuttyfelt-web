@@ -7,8 +7,8 @@ import { PageLoading } from "@/components/PageLoading";
 import { WorkFigure } from "@/components/WorkFigure";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
+import { getLiveOfferingFacts } from "@/lib/admin/offering";
 import { listVisibleWorks, presentWork } from "@/lib/admin/works";
-import { OFFERING_FACTS } from "@/lib/offering";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
 
@@ -44,6 +44,7 @@ async function WorksContent({ params }: Props) {
 
   const rows = await listVisibleWorks();
   const items = rows.map((row) => presentWork(row, locale));
+  const facts = await getLiveOfferingFacts();
 
   return (
     <section className="section-pad">
@@ -64,8 +65,8 @@ async function WorksContent({ params }: Props) {
             title={locale === "en" ? "Chestnut" : "栗子"}
             caption={
               locale === "en"
-                ? `Short-hair cat on ${OFFERING_FACTS.haloCm.shortHair} cm brass halo`
-                : `短毛貓 · ${OFFERING_FACTS.haloCm.shortHair} cm 銅金光環`
+                ? `Short-hair cat on ${facts.haloCm.shortHair} cm brass halo`
+                : `短毛貓 · ${facts.haloCm.shortHair} cm 銅金光環`
             }
             imageUrl="/images/works-chestnut.jpg"
           />
@@ -73,8 +74,8 @@ async function WorksContent({ params }: Props) {
             title={locale === "en" ? "Yat Yat" : "壹壹"}
             caption={
               locale === "en"
-                ? `Long-hair cat on ${OFFERING_FACTS.haloCm.longHair} cm brass halo`
-                : `長毛貓 · ${OFFERING_FACTS.haloCm.longHair} cm 銅金光環`
+                ? `Long-hair cat on ${facts.haloCm.longHair} cm brass halo`
+                : `長毛貓 · ${facts.haloCm.longHair} cm 銅金光環`
             }
             imageUrl="/images/works-yiyi.jpg"
           />
