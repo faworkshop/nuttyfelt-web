@@ -1,15 +1,19 @@
 "use client";
 
 import { UserButton } from "@clerk/nextjs";
+import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
 import type { StaticAppPathname } from "@/i18n/routing";
 
-const navItems: { href: StaticAppPathname; label: string }[] = [
-  { href: "/admin", label: "Overview" },
-  { href: "/admin/commissions", label: "Commissions" },
-  { href: "/admin/works", label: "Works & Home" },
-  { href: "/admin/offering", label: "Offering & terms" },
+const navKeys: {
+  href: StaticAppPathname;
+  key: "overview" | "commissions" | "works" | "offering";
+}[] = [
+  { href: "/admin", key: "overview" },
+  { href: "/admin/commissions", key: "commissions" },
+  { href: "/admin/works", key: "works" },
+  { href: "/admin/offering", key: "offering" },
 ];
 
 type Props = {
@@ -17,16 +21,30 @@ type Props = {
 };
 
 export function AdminShell({ children }: Props) {
+  const t = useTranslations("admin.nav");
+  const locale = useLocale();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   // Inlined at build for Playwright CI — never set on Railway.
   const e2eBypass = process.env.NEXT_PUBLIC_E2E_BYPASS_ADMIN_AUTH === "1";
 
+  const otherLocale = locale === "en" ? "zh-Hant" : "en";
+  const otherLangLabel = locale === "en" ? "繁體中文" : "English";
+
   return (
     <div className="flex min-h-dvh flex-col bg-wool md:flex-row">
       <header className="flex items-center justify-between border-b border-line bg-paper px-4 py-3 md:hidden">
-        <p className="font-display text-lg text-ink">nuttyfelt admin</p>
+        <p className="font-display text-lg text-ink">
+          nuttyfelt {t("adminPortal")}
+        </p>
         <div className="flex items-center gap-3">
+          <Link
+            href={pathname as StaticAppPathname}
+            locale={otherLocale}
+            className="rounded border border-line px-2 py-1 font-ui text-xs text-ink-muted hover:border-brass hover:text-ink"
+          >
+            {otherLangLabel}
+          </Link>
           {e2eBypass ? null : <UserButton />}
           <button
             type="button"
@@ -35,7 +53,7 @@ export function AdminShell({ children }: Props) {
             aria-controls="admin-nav"
             onClick={() => setMenuOpen((open) => !open)}
           >
-            {menuOpen ? "Close" : "Menu"}
+            {menuOpen ? t("close") : t("menu")}
           </button>
         </div>
       </header>
@@ -50,11 +68,20 @@ export function AdminShell({ children }: Props) {
           <p className="font-display text-xl text-ink">nuttyfelt</p>
           {e2eBypass ? null : <UserButton />}
         </div>
-        <p className="mb-4 hidden font-ui text-xs uppercase tracking-[0.14em] text-ink-muted md:block">
-          Admin
-        </p>
+        <div className="mb-4 hidden items-center justify-between md:flex">
+          <p className="font-ui text-xs uppercase tracking-[0.14em] text-ink-muted">
+            {t("adminPortal")}
+          </p>
+          <Link
+            href={pathname as StaticAppPathname}
+            locale={otherLocale}
+            className="rounded border border-line px-2 py-0.5 font-ui text-xs text-ink-muted hover:border-brass hover:text-ink"
+          >
+            {otherLangLabel}
+          </Link>
+        </div>
         <nav className="flex flex-col gap-1" aria-label="Admin">
-          {navItems.map((item) => {
+          {navKeys.map((item) => {
             const active =
               item.href === "/admin"
                 ? pathname === "/admin"
@@ -71,7 +98,7 @@ export function AdminShell({ children }: Props) {
                 }`}
                 aria-current={active ? "page" : undefined}
               >
-                {item.label}
+                {t(item.key)}
               </Link>
             );
           })}
@@ -81,7 +108,7 @@ export function AdminShell({ children }: Props) {
           className="mt-auto pt-8 font-ui text-sm text-brass-deep underline-offset-4 hover:underline"
           onClick={() => setMenuOpen(false)}
         >
-          View public site
+          {t("viewPublicSite")}
         </Link>
       </aside>
 

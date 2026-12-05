@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { OfferingEditorForm } from "@/components/admin/OfferingEditorForm";
@@ -16,7 +17,10 @@ async function OfferingEditorContent() {
   return <OfferingEditorForm initialFacts={facts} />;
 }
 
-export default function AdminOfferingPage() {
+export default async function AdminOfferingPage() {
+  const t = await getTranslations("admin.offering");
+  const tNav = await getTranslations("admin.nav");
+
   return (
     <div className="mx-auto max-w-4xl">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-6">
@@ -26,16 +30,15 @@ export default function AdminOfferingPage() {
               href="/admin"
               className="text-brass-deep underline-offset-4 hover:underline"
             >
-              Overview
+              {tNav("overview")}
             </Link>{" "}
-            / Offering
+            / {t("title")}
           </p>
           <h1 className="mt-2 font-display text-2xl text-ink md:text-3xl">
-            Offering &amp; terms
+            {t("title")}
           </h1>
           <p className="mt-2 font-ui text-sm text-ink-muted">
-            Single source of truth for pricing, halo sizes, lead time, exclusions,
-            and terms. Saving immediately updates public pages and /llms.txt.
+            {t("subtitle")}
           </p>
         </div>
       </div>
@@ -44,7 +47,7 @@ export default function AdminOfferingPage() {
         <Suspense
           fallback={
             <div className="p-8 text-center font-ui text-sm text-ink-muted">
-              Loading offering facts…
+              {t("loading")}
             </div>
           }
         >

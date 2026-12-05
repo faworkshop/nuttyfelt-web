@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { saveOfferingAction } from "@/app/[locale]/admin/offering/actions";
 import type { OfferingFacts } from "@/lib/offering";
@@ -9,6 +10,7 @@ type Props = {
 };
 
 export function OfferingEditorForm({ initialFacts }: Props) {
+  const t = useTranslations("admin.offering");
   const [facts, setFacts] = useState<OfferingFacts>(initialFacts);
   const [includedZh, setIncludedZh] = useState(
     initialFacts.included["zh-Hant"].join("\n"),
@@ -40,46 +42,46 @@ export function OfferingEditorForm({ initialFacts }: Props) {
   }
 
   function validateBilingual(): string | null {
-    if (!facts.currency.trim()) return "Currency is required.";
-    if (facts.regularPrice <= 0) return "Regular price must be greater than 0.";
-    if (facts.earlyBirdPrice <= 0) return "Early-bird price must be greater than 0.";
+    if (!facts.currency.trim()) return t("errCurrency");
+    if (facts.regularPrice <= 0) return t("errRegularPrice");
+    if (facts.earlyBirdPrice <= 0) return t("errEarlyBirdPrice");
     if (facts.earlyBirdPrice > facts.regularPrice) {
-      return "Early-bird price cannot exceed regular price.";
+      return t("errPriceExceed");
     }
     if (facts.haloCm.shortHair <= 0 || facts.haloCm.longHair <= 0) {
-      return "Halo sizes must be positive numbers.";
+      return t("errHaloSize");
     }
 
     if (
       !facts.earlyBirdRequirements["zh-Hant"].trim() ||
       !facts.earlyBirdRequirements.en.trim()
     ) {
-      return "Early-bird requirements must be filled in both Chinese and English.";
+      return t("errEarlyBirdReq");
     }
 
     const incZh = parseList(includedZh);
     const incEn = parseList(includedEn);
     if (incZh.length === 0 || incEn.length === 0) {
-      return "Included items must have at least one entry in both Chinese and English.";
+      return t("errIncluded");
     }
 
     const notZh = parseList(notOfferedZh);
     const notEn = parseList(notOfferedEn);
     if (notZh.length === 0 || notEn.length === 0) {
-      return "Not offered items must have at least one entry in both Chinese and English.";
+      return t("errNotOffered");
     }
 
     if (!facts.makingTime["zh-Hant"].trim() || !facts.makingTime.en.trim()) {
-      return "Making time must be filled in both Chinese and English.";
+      return t("errMakingTime");
     }
     if (!facts.capacity["zh-Hant"].trim() || !facts.capacity.en.trim()) {
-      return "Capacity must be filled in both Chinese and English.";
+      return t("errCapacity");
     }
     if (!facts.delivery["zh-Hant"].trim() || !facts.delivery.en.trim()) {
-      return "Delivery terms must be filled in both Chinese and English.";
+      return t("errDelivery");
     }
     if (!facts.payment["zh-Hant"].trim() || !facts.payment.en.trim()) {
-      return "Payment terms must be filled in both Chinese and English.";
+      return t("errPayment");
     }
 
     return null;
@@ -155,8 +157,7 @@ export function OfferingEditorForm({ initialFacts }: Props) {
 
       {success && (
         <div className="rounded-md border border-brass/50 bg-brass/10 p-4 font-ui text-sm text-ink">
-          Offering facts and terms saved successfully. Public pages and /llms.txt
-          have been updated!
+          {t("savedSuccess")}
         </div>
       )}
 
@@ -165,16 +166,17 @@ export function OfferingEditorForm({ initialFacts }: Props) {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4 backdrop-blur-xs">
           <div className="w-full max-w-md rounded-md border border-line bg-paper p-6 shadow-lg">
             <h2 className="font-display text-xl text-ink">
-              Confirm price change
+              {t("confirmModalTitle")}
             </h2>
             <p className="mt-3 font-ui text-sm text-ink-muted">
-              You are modifying the public pricing. This change will immediately
-              update the Process page, FAQ, structured data, and /llms.txt.
+              {t("confirmModalDesc")}
             </p>
             <div className="mt-4 space-y-2 rounded-md bg-mist/40 p-3 font-ui text-sm">
               {facts.regularPrice !== initialFacts.regularPrice && (
                 <p>
-                  <span className="text-ink-muted">Regular price: </span>
+                  <span className="text-ink-muted">
+                    {t("regularPrice")}:{" "}
+                  </span>
                   <span className="line-through">
                     HK${initialFacts.regularPrice}
                   </span>{" "}
@@ -183,7 +185,9 @@ export function OfferingEditorForm({ initialFacts }: Props) {
               )}
               {facts.earlyBirdPrice !== initialFacts.earlyBirdPrice && (
                 <p>
-                  <span className="text-ink-muted">Early-bird price: </span>
+                  <span className="text-ink-muted">
+                    {t("earlyBirdPrice")}:{" "}
+                  </span>
                   <span className="line-through">
                     HK${initialFacts.earlyBirdPrice}
                   </span>{" "}
@@ -200,14 +204,14 @@ export function OfferingEditorForm({ initialFacts }: Props) {
                 className="btn-secondary"
                 onClick={() => setShowPriceConfirm(false)}
               >
-                Cancel
+                {t("confirmModalCancel")}
               </button>
               <button
                 type="button"
                 className="btn-primary"
                 onClick={() => void performSave()}
               >
-                Confirm &amp; Save
+                {t("confirmModalConfirm")}
               </button>
             </div>
           </div>
@@ -217,15 +221,15 @@ export function OfferingEditorForm({ initialFacts }: Props) {
       {/* 1. Price & Early Bird */}
       <section className="rounded-md border border-line bg-paper p-5 sm:p-6">
         <h2 className="font-display text-lg text-ink">
-          Pricing &amp; Early-bird
+          {t("pricingSection")}
         </h2>
         <p className="mt-1 font-ui text-xs text-ink-muted">
-          Regular commission price and introductory early-bird tier.
+          {t("pricingDesc")}
         </p>
 
         <div className="mt-5 grid gap-4 sm:grid-cols-3">
           <div className="field">
-            <label htmlFor="currency">Currency</label>
+            <label htmlFor="currency">{t("currency")}</label>
             <input
               id="currency"
               type="text"
@@ -237,7 +241,7 @@ export function OfferingEditorForm({ initialFacts }: Props) {
             />
           </div>
           <div className="field">
-            <label htmlFor="regularPrice">Regular price</label>
+            <label htmlFor="regularPrice">{t("regularPrice")}</label>
             <input
               id="regularPrice"
               type="number"
@@ -250,7 +254,7 @@ export function OfferingEditorForm({ initialFacts }: Props) {
             />
           </div>
           <div className="field">
-            <label htmlFor="earlyBirdPrice">Early-bird price</label>
+            <label htmlFor="earlyBirdPrice">{t("earlyBirdPrice")}</label>
             <input
               id="earlyBirdPrice"
               type="number"
@@ -266,7 +270,7 @@ export function OfferingEditorForm({ initialFacts }: Props) {
 
         <div className="mt-4 grid gap-4 sm:grid-cols-3">
           <div className="field">
-            <label htmlFor="earlyBirdLimit">Early-bird client limit</label>
+            <label htmlFor="earlyBirdLimit">{t("earlyBirdLimit")}</label>
             <input
               id="earlyBirdLimit"
               type="number"
@@ -280,7 +284,7 @@ export function OfferingEditorForm({ initialFacts }: Props) {
           </div>
           <div className="field sm:col-span-2">
             <label htmlFor="earlyBirdRequirementsZh">
-              Early-bird requirements (Chinese)
+              {t("earlyBirdRequirementsZh")}
             </label>
             <input
               id="earlyBirdRequirementsZh"
@@ -303,7 +307,7 @@ export function OfferingEditorForm({ initialFacts }: Props) {
 
         <div className="mt-4 field">
           <label htmlFor="earlyBirdRequirementsEn">
-            Early-bird requirements (English)
+            {t("earlyBirdRequirementsEn")}
           </label>
           <input
             id="earlyBirdRequirementsEn"
@@ -325,14 +329,14 @@ export function OfferingEditorForm({ initialFacts }: Props) {
 
       {/* 2. Halo Sizes */}
       <section className="rounded-md border border-line bg-paper p-5 sm:p-6">
-        <h2 className="font-display text-lg text-ink">Halo plate sizes</h2>
+        <h2 className="font-display text-lg text-ink">{t("haloSection")}</h2>
         <p className="mt-1 font-ui text-xs text-ink-muted">
-          Diameter of the brass halo plate in centimeters.
+          {t("haloDesc")}
         </p>
 
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <div className="field">
-            <label htmlFor="shortHairCm">Short-hair diameter (cm)</label>
+            <label htmlFor="shortHairCm">{t("shortHairCm")}</label>
             <input
               id="shortHairCm"
               type="number"
@@ -348,7 +352,7 @@ export function OfferingEditorForm({ initialFacts }: Props) {
             />
           </div>
           <div className="field">
-            <label htmlFor="longHairCm">Long-hair diameter (cm)</label>
+            <label htmlFor="longHairCm">{t("longHairCm")}</label>
             <input
               id="longHairCm"
               type="number"
@@ -368,14 +372,14 @@ export function OfferingEditorForm({ initialFacts }: Props) {
 
       {/* 3. Inclusions */}
       <section className="rounded-md border border-line bg-paper p-5 sm:p-6">
-        <h2 className="font-display text-lg text-ink">Included items</h2>
+        <h2 className="font-display text-lg text-ink">{t("includedSection")}</h2>
         <p className="mt-1 font-ui text-xs text-ink-muted">
-          List what is included in each commission box (one item per line).
+          {t("includedDesc")}
         </p>
 
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <div className="field">
-            <label htmlFor="includedZh">Included items (Chinese)</label>
+            <label htmlFor="includedZh">{t("includedZh")}</label>
             <textarea
               id="includedZh"
               rows={5}
@@ -385,7 +389,7 @@ export function OfferingEditorForm({ initialFacts }: Props) {
             />
           </div>
           <div className="field">
-            <label htmlFor="includedEn">Included items (English)</label>
+            <label htmlFor="includedEn">{t("includedEn")}</label>
             <textarea
               id="includedEn"
               rows={5}
@@ -399,14 +403,14 @@ export function OfferingEditorForm({ initialFacts }: Props) {
 
       {/* 4. Not Offered */}
       <section className="rounded-md border border-line bg-paper p-5 sm:p-6">
-        <h2 className="font-display text-lg text-ink">What is not offered</h2>
+        <h2 className="font-display text-lg text-ink">{t("notOfferedSection")}</h2>
         <p className="mt-1 font-ui text-xs text-ink-muted">
-          Exclusions to preserve realism and craft quality (one item per line).
+          {t("notOfferedDesc")}
         </p>
 
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <div className="field">
-            <label htmlFor="notOfferedZh">Not offered items (Chinese)</label>
+            <label htmlFor="notOfferedZh">{t("notOfferedZh")}</label>
             <textarea
               id="notOfferedZh"
               rows={4}
@@ -416,7 +420,7 @@ export function OfferingEditorForm({ initialFacts }: Props) {
             />
           </div>
           <div className="field">
-            <label htmlFor="notOfferedEn">Not offered items (English)</label>
+            <label htmlFor="notOfferedEn">{t("notOfferedEn")}</label>
             <textarea
               id="notOfferedEn"
               rows={4}
@@ -431,15 +435,15 @@ export function OfferingEditorForm({ initialFacts }: Props) {
       {/* 5. Timing & Capacity */}
       <section className="rounded-md border border-line bg-paper p-5 sm:p-6">
         <h2 className="font-display text-lg text-ink">
-          Timing, capacity &amp; replies
+          {t("timingSection")}
         </h2>
         <p className="mt-1 font-ui text-xs text-ink-muted">
-          Expected lead time, studio throughput, and reply targets.
+          {t("timingDesc")}
         </p>
 
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <div className="field">
-            <label htmlFor="makingTimeZh">Making time description (Chinese)</label>
+            <label htmlFor="makingTimeZh">{t("makingTimeZh")}</label>
             <input
               id="makingTimeZh"
               type="text"
@@ -458,7 +462,7 @@ export function OfferingEditorForm({ initialFacts }: Props) {
             />
           </div>
           <div className="field">
-            <label htmlFor="makingTimeEn">Making time description (English)</label>
+            <label htmlFor="makingTimeEn">{t("makingTimeEn")}</label>
             <input
               id="makingTimeEn"
               type="text"
@@ -476,7 +480,7 @@ export function OfferingEditorForm({ initialFacts }: Props) {
 
         <div className="mt-4 grid gap-4 sm:grid-cols-3">
           <div className="field">
-            <label htmlFor="capacityZh">Monthly capacity (Chinese)</label>
+            <label htmlFor="capacityZh">{t("capacityZh")}</label>
             <input
               id="capacityZh"
               type="text"
@@ -495,7 +499,7 @@ export function OfferingEditorForm({ initialFacts }: Props) {
             />
           </div>
           <div className="field">
-            <label htmlFor="capacityEn">Monthly capacity (English)</label>
+            <label htmlFor="capacityEn">{t("capacityEn")}</label>
             <input
               id="capacityEn"
               type="text"
@@ -510,7 +514,7 @@ export function OfferingEditorForm({ initialFacts }: Props) {
             />
           </div>
           <div className="field">
-            <label htmlFor="replyAimDays">Reply aim (days)</label>
+            <label htmlFor="replyAimDays">{t("replyAimDays")}</label>
             <input
               id="replyAimDays"
               type="number"
@@ -528,15 +532,15 @@ export function OfferingEditorForm({ initialFacts }: Props) {
       {/* 6. Deposit & Revisions */}
       <section className="rounded-md border border-line bg-paper p-5 sm:p-6">
         <h2 className="font-display text-lg text-ink">
-          Deposit &amp; Revisions
+          {t("depositSection")}
         </h2>
         <p className="mt-1 font-ui text-xs text-ink-muted">
-          Deposit schedule and revision policy.
+          {t("depositDesc")}
         </p>
 
         <div className="mt-5 grid gap-4 sm:grid-cols-3">
           <div className="field">
-            <label htmlFor="depositPercent">Deposit percentage (%)</label>
+            <label htmlFor="depositPercent">{t("depositPercent")}</label>
             <input
               id="depositPercent"
               type="number"
@@ -550,7 +554,7 @@ export function OfferingEditorForm({ initialFacts }: Props) {
             />
           </div>
           <div className="field">
-            <label htmlFor="depositDueDays">Deposit due within (days)</label>
+            <label htmlFor="depositDueDays">{t("depositDueDays")}</label>
             <input
               id="depositDueDays"
               type="number"
@@ -563,7 +567,7 @@ export function OfferingEditorForm({ initialFacts }: Props) {
             />
           </div>
           <div className="field">
-            <label htmlFor="minorRevisions">Minor revisions limit</label>
+            <label htmlFor="minorRevisions">{t("minorRevisions")}</label>
             <input
               id="minorRevisions"
               type="number"
@@ -580,14 +584,14 @@ export function OfferingEditorForm({ initialFacts }: Props) {
 
       {/* 7. Delivery & Payment */}
       <section className="rounded-md border border-line bg-paper p-5 sm:p-6">
-        <h2 className="font-display text-lg text-ink">Delivery &amp; Payment</h2>
+        <h2 className="font-display text-lg text-ink">{t("deliveryPaymentSection")}</h2>
         <p className="mt-1 font-ui text-xs text-ink-muted">
-          Handover arrangements and off-site payment methods.
+          {t("deliveryPaymentDesc")}
         </p>
 
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <div className="field">
-            <label htmlFor="deliveryZh">Delivery terms (Chinese)</label>
+            <label htmlFor="deliveryZh">{t("deliveryZh")}</label>
             <textarea
               id="deliveryZh"
               rows={3}
@@ -606,7 +610,7 @@ export function OfferingEditorForm({ initialFacts }: Props) {
             />
           </div>
           <div className="field">
-            <label htmlFor="deliveryEn">Delivery terms (English)</label>
+            <label htmlFor="deliveryEn">{t("deliveryEn")}</label>
             <textarea
               id="deliveryEn"
               rows={3}
@@ -624,7 +628,7 @@ export function OfferingEditorForm({ initialFacts }: Props) {
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div className="field">
-            <label htmlFor="paymentZh">Payment terms (Chinese)</label>
+            <label htmlFor="paymentZh">{t("paymentZh")}</label>
             <textarea
               id="paymentZh"
               rows={3}
@@ -643,7 +647,7 @@ export function OfferingEditorForm({ initialFacts }: Props) {
             />
           </div>
           <div className="field">
-            <label htmlFor="paymentEn">Payment terms (English)</label>
+            <label htmlFor="paymentEn">{t("paymentEn")}</label>
             <textarea
               id="paymentEn"
               rows={3}
@@ -666,7 +670,7 @@ export function OfferingEditorForm({ initialFacts }: Props) {
           className="btn-primary"
           disabled={saving}
         >
-          {saving ? "Saving…" : "Save changes"}
+          {saving ? t("saving") : t("saveChanges")}
         </button>
       </div>
     </form>

@@ -1,3 +1,6 @@
+"use client";
+
+import { useLocale } from "next-intl";
 import type { CommissionStatus } from "@/db/schema";
 import { statusLabel } from "@/lib/admin/commission-status";
 
@@ -14,11 +17,12 @@ const TONE: Record<CommissionStatus, string> = {
 };
 
 export function StatusBadge({ status }: { status: CommissionStatus }) {
+  const locale = useLocale();
   return (
     <span
       className={`inline-flex rounded-md px-2 py-0.5 font-ui text-xs ${TONE[status]}`}
     >
-      {statusLabel(status)}
+      {statusLabel(status, locale)}
     </span>
   );
 }

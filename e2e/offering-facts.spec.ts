@@ -126,14 +126,16 @@ test.describe("Offering facts consistency", () => {
     }
   });
 
-  test("admin: /admin/offering allows editing facts, enforces bilingual validation, confirms price changes, and syncs immediately", async ({
+  test("admin: /admin/offering provides Traditional Chinese UI, bilingual validation, price change confirmation, and syncs immediately", async ({
     page,
     request,
   }) => {
+    // 1. Check Traditional Chinese admin UI (default locale)
     await page.goto("/admin/offering");
     await expect(
-      page.locator('h1:has-text("Offering & terms")'),
+      page.locator('h1:has-text("落單需知與條款")'),
     ).toBeVisible();
+    await expect(page.locator('aside a:has-text("English")')).toBeVisible();
 
     const regInput = page.locator("#regularPrice");
     await expect(regInput).toHaveValue(String(OFFERING_FACTS.regularPrice));
@@ -141,29 +143,27 @@ test.describe("Offering facts consistency", () => {
     // Test bilingual validation: clear an English wording field
     const reqEnInput = page.locator("#earlyBirdRequirementsEn");
     await reqEnInput.fill("");
-    await page.click('button:has-text("Save changes")');
+    await page.click('button:has-text("儲存變更")');
     await expect(
-      page.locator(
-        'text="Early-bird requirements must be filled in both Chinese and English."',
-      ),
+      page.locator('text="早鳥條件必須填寫中文及英文。"'),
     ).toBeVisible();
 
     // Restore English wording and change regular price to 4300
     await reqEnInput.fill("Instagram post and a written review");
     await regInput.fill("4300");
 
-    // Click save - should trigger price change confirmation modal
-    await page.click('button:has-text("Save changes")');
+    // Click save - should trigger price change confirmation modal in Traditional Chinese
+    await page.click('button:has-text("儲存變更")');
     await expect(
-      page.locator('h2:has-text("Confirm price change")'),
+      page.locator('h2:has-text("確認更改價格")'),
     ).toBeVisible();
     await expect(page.locator("text=HK$4200 → HK$4300")).toBeVisible();
 
     // Confirm & Save
-    await page.click('button:has-text("Confirm & Save")');
+    await page.click('button:has-text("確認並儲存")');
     await expect(
       page.locator(
-        'text="Offering facts and terms saved successfully. Public pages and /llms.txt have been updated!"',
+        'text="落單需知與條款已成功儲存，公開網頁及 /llms.txt 已即時更新！"',
       ),
     ).toBeVisible();
 
@@ -179,6 +179,14 @@ test.describe("Offering facts consistency", () => {
     // Verify /faq updated immediately
     await page.goto("/faq");
     expect(await page.textContent("body")).toContain("HK$4,300");
+
+    // 2. Check English admin UI at /en/admin/offering
+    await page.goto("/en/admin/offering");
+    await expect(
+      page.locator('h1:has-text("Offering & terms")'),
+    ).toBeVisible();
+    await expect(page.locator('button:has-text("Save changes")')).toBeVisible();
+    await expect(page.locator('aside a:has-text("繁體中文")')).toBeVisible();
 
     // Clean up: reset back to canonical defaults
     await request.post("/api/admin/offering", { data: { reset: true } });
