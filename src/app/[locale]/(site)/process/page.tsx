@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { JsonLd } from "@/components/JsonLd";
@@ -49,7 +49,6 @@ async function ProcessContent({ params }: Props) {
   const { locale: raw } = await params;
   const locale = (raw === "en" ? "en" : "zh-Hant") as AppLocale;
   setRequestLocale(locale);
-  const th = await getTranslations("home");
   const isEn = locale === "en";
   const facts = await getLiveOfferingFacts();
   const { data: pageData, photoUrls } = await getLiveProcessContent();
@@ -72,7 +71,7 @@ async function ProcessContent({ params }: Props) {
       <article className="measure mt-12 space-y-12 text-base leading-relaxed text-ink-muted">
         <section>
           <h2 className="font-display text-xl text-ink">
-            {isEn ? "Price and inclusions" : "價格與內容"}
+            {isEn ? pageData.priceSectionTitleEn : pageData.priceSectionTitleZh}
           </h2>
           <ul className="mt-4 list-disc space-y-2 pl-5">
             <li>
@@ -98,7 +97,9 @@ async function ProcessContent({ params }: Props) {
           </ul>
         </section>
         <section>
-          <h2 className="font-display text-xl text-ink">{isEn ? "Timing" : "檔期"}</h2>
+          <h2 className="font-display text-xl text-ink">
+            {isEn ? pageData.timingSectionTitleEn : pageData.timingSectionTitleZh}
+          </h2>
           <ul className="mt-4 list-disc space-y-2 pl-5">
             <li>
               {isEn
@@ -119,7 +120,7 @@ async function ProcessContent({ params }: Props) {
         </section>
         <section>
           <h2 className="font-display text-xl text-ink">
-            {isEn ? "Revisions and handover" : "修改與交收"}
+            {isEn ? pageData.revisionsSectionTitleEn : pageData.revisionsSectionTitleZh}
           </h2>
           <ul className="mt-4 list-disc space-y-2 pl-5">
             <li>
@@ -142,7 +143,7 @@ async function ProcessContent({ params }: Props) {
             data-umami-event="cta-commission"
             data-umami-event-placement="process"
           >
-            {th("ctaPrimary")}
+            {isEn ? pageData.ctaTextEn : pageData.ctaTextZh}
           </Link>
         </div>
       </article>

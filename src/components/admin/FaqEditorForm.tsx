@@ -4,55 +4,58 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { saveFaqAction } from "@/app/[locale]/admin/content/faq/actions";
 import { Link } from "@/i18n/navigation";
-import type { CustomFaqItem } from "@/lib/admin/page-content";
+import type { FaqPageData, FaqQuestionItem } from "@/lib/admin/page-content";
 
 type Props = {
-  initialItems: CustomFaqItem[];
+  initialData: FaqPageData;
 };
 
-export function FaqEditorForm({ initialItems }: Props) {
+export function FaqEditorForm({ initialData }: Props) {
   const t = useTranslations("admin.content");
-  const [items, setItems] = useState<CustomFaqItem[]>(initialItems);
+  const [data, setData] = useState<FaqPageData>(initialData);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
 
   function addItem() {
-    const newItem: CustomFaqItem = {
+    const newItem: FaqQuestionItem = {
       id: crypto.randomUUID(),
       qZh: "",
       qEn: "",
       aZh: "",
       aEn: "",
       visible: true,
-      sortOrder: items.length + 1,
+      sortOrder: data.items.length + 1,
     };
-    setItems([...items, newItem]);
+    setData((prev) => ({ ...prev, items: [...prev.items, newItem] }));
   }
 
   function removeItem(index: number) {
-    const next = items.filter((_, i) => i !== index);
-    setItems(next);
+    const next = data.items.filter((_, i) => i !== index);
+    setData((prev) => ({ ...prev, items: next }));
   }
 
   function moveItem(index: number, direction: "up" | "down") {
     const target = direction === "up" ? index - 1 : index + 1;
-    if (target < 0 || target >= items.length) return;
-    const next = [...items];
+    if (target < 0 || target >= data.items.length) return;
+    const next = [...data.items];
     const temp = next[index];
     next[index] = next[target];
     next[target] = temp;
-    // update sortOrder
     next.forEach((item, i) => {
       item.sortOrder = i + 1;
     });
-    setItems(next);
+    setData((prev) => ({ ...prev, items: next }));
   }
 
-  function updateItem(index: number, field: keyof CustomFaqItem, val: unknown) {
-    const next = [...items];
+  function updateItem(
+    index: number,
+    field: keyof FaqQuestionItem,
+    val: unknown,
+  ) {
+    const next = [...data.items];
     next[index] = { ...next[index], [field]: val };
-    setItems(next);
+    setData((prev) => ({ ...prev, items: next }));
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -60,8 +63,17 @@ export function FaqEditorForm({ initialItems }: Props) {
     setError(null);
     setSuccess(false);
 
-    for (let i = 0; i < items.length; i++) {
-      const it = items[i];
+    if (!data.titleZh.trim() || !data.titleEn.trim()) {
+      setError("Page title is required in both Chinese and English.");
+      return;
+    }
+    if (!data.ledeZh.trim() || !data.ledeEn.trim()) {
+      setError("Page lede is required in both Chinese and English.");
+      return;
+    }
+
+    for (let i = 0; i < data.items.length; i++) {
+      const it = data.items[i];
       if (!it.qZh.trim() || !it.qEn.trim()) {
         setError(`Question #${i + 1} must be filled in both Chinese and English.`);
         return;
@@ -74,7 +86,7 @@ export function FaqEditorForm({ initialItems }: Props) {
 
     setSaving(true);
     try {
-      const res = await saveFaqAction(items);
+      const res = await saveFaqAction(data);
       if (!res.success) {
         setError(res.errors?.join(" ") || "Failed to save questions");
       } else {
@@ -105,7 +117,7 @@ export function FaqEditorForm({ initialItems }: Props) {
         <div>
           <h2 className="font-display text-xl text-ink">{t("faqTitle")}</h2>
           <p className="mt-1 font-ui text-xs text-ink-muted">
-            Core offering facts (price, sizes, timing, deposit, revisions, handover) are automatically generated from &quot;Offering &amp; terms&quot;. Add custom questions below.
+            Manage page header and customize all FAQ questions and answers.
           </p>
         </div>
         <Link
@@ -117,8 +129,59 @@ export function FaqEditorForm({ initialItems }: Props) {
         </Link>
       </div>
 
+      {/* Page Title & Lede */}
+      <section className="rounded-md border border-line bg-paper p-5 sm:p-6">
+        <h3 className="font-display text-base text-ink">Header copy</h3>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div className="field">
+            <label htmlFor="faqTitleZh">Title (Chinese)</label>
+            <input
+              id="faqTitleZh"
+              type="text"
+              value={data.titleZh}
+              onChange={(e) => setData({ ...data, titleZh: e.target.value })}
+              required
+            />
+          </div>
+          <div className="field">
+            <label htmlFor="faqTitleEn">Title (English)</label>
+            <input
+              id="faqTitleEn"
+              type="text"
+              value={data.titleEn}
+              onChange={(e) => setData({ ...data, titleEn: e.target.value })}
+              required
+            />
+          </div>
+        </div>
+
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div className="field">
+            <label htmlFor="faqLedeZh">Lede (Chinese)</label>
+            <textarea
+              id="faqLedeZh"
+              rows={2}
+              value={data.ledeZh}
+              onChange={(e) => setData({ ...data, ledeZh: e.target.value })}
+              required
+            />
+          </div>
+          <div className="field">
+            <label htmlFor="faqLedeEn">Lede (English)</label>
+            <textarea
+              id="faqLedeEn"
+              rows={2}
+              value={data.ledeEn}
+              onChange={(e) => setData({ ...data, ledeEn: e.target.value })}
+              required
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Questions list */}
       <div className="space-y-6">
-        {items.map((item, idx) => (
+        {data.items.map((item, idx) => (
           <section
             key={item.id}
             className="rounded-md border border-line bg-paper p-5 sm:p-6"
@@ -138,7 +201,7 @@ export function FaqEditorForm({ initialItems }: Props) {
                 </button>
                 <button
                   type="button"
-                  disabled={idx === items.length - 1}
+                  disabled={idx === data.items.length - 1}
                   className="rounded border border-line px-2 py-0.5 font-ui text-xs text-ink-muted hover:border-brass disabled:opacity-30"
                   onClick={() => moveItem(idx, "down")}
                 >

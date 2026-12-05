@@ -16,6 +16,8 @@ export const pathnames = {
   "/admin/works/[id]": "/admin/works/[id]",
   "/admin/offering": "/admin/offering",
   "/admin/content": "/admin/content",
+  "/admin/content/home": "/admin/content/home",
+  "/admin/content/works": "/admin/content/works",
   "/admin/content/about": "/admin/content/about",
   "/admin/content/process": "/admin/content/process",
   "/admin/content/faq": "/admin/content/faq",
