@@ -10,6 +10,7 @@ import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { getHomeHeroImageUrl } from "@/lib/admin/home-hero";
 import { listHomeFeaturedWorks, presentWork } from "@/lib/admin/works";
+import { OFFERING_FACTS } from "@/lib/offering";
 import { pageMetadata } from "@/lib/seo";
 import {
   commissionOfferJsonLd,
@@ -152,16 +153,16 @@ async function HomeContent({ params }: Props) {
                     title: t("workA"),
                     caption:
                       locale === "en"
-                        ? "Short-hair on 13 cm brass halo"
-                        : "短毛貓 · 13 cm 銅金光環",
+                        ? `Short-hair on ${OFFERING_FACTS.haloCm.shortHair} cm brass halo`
+                        : `短毛貓 · ${OFFERING_FACTS.haloCm.shortHair} cm 銅金光環`,
                     imageUrl: "/images/works-chestnut.jpg",
                   },
                   {
                     title: t("workB"),
                     caption:
                       locale === "en"
-                        ? "Long-hair on 15 cm brass halo"
-                        : "長毛貓 · 15 cm 銅金光環",
+                        ? `Long-hair on ${OFFERING_FACTS.haloCm.longHair} cm brass halo`
+                        : `長毛貓 · ${OFFERING_FACTS.haloCm.longHair} cm 銅金光環`,
                     imageUrl: "/images/works-yiyi.jpg",
                   },
                 ].map((item) => (
@@ -206,7 +207,14 @@ async function HomeContent({ params }: Props) {
 
       <section className="section-pad border-t border-line/60 bg-mist/30">
         <div className="measure text-center">
-          <p className="quote-title">{t("capacity")}</p>
+          <p className="quote-title">
+            {t("capacity", {
+              makingTime:
+                locale === "en"
+                  ? OFFERING_FACTS.makingTime.en.toLowerCase()
+                  : OFFERING_FACTS.makingTime["zh-Hant"],
+            })}
+          </p>
           <Link
             href="/commission"
             className="btn-primary mt-8"

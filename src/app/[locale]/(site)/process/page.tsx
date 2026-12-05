@@ -5,6 +5,12 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageLoading } from "@/components/PageLoading";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
+import {
+  OFFERING_FACTS,
+  chineseNumber,
+  englishNumber,
+  formatPrice,
+} from "@/lib/offering";
 import { pageMetadata } from "@/lib/seo";
 import {
   breadcrumbJsonLd,
@@ -62,23 +68,23 @@ async function ProcessContent({ params }: Props) {
           <ul className="mt-4 list-disc space-y-2 pl-5">
             <li>
               {isEn
-                ? "Regular price HK$4,200 (same for long- and short-hair)"
-                : "常規價 HK$4,200（長短毛同價）"}
+                ? `Regular price ${formatPrice(OFFERING_FACTS.regularPrice)} (same for long- and short-hair)`
+                : `常規價 ${formatPrice(OFFERING_FACTS.regularPrice)}（長短毛同價）`}
             </li>
             <li>
               {isEn
-                ? "Early-bird HK$3,570 for the first 3 clients (Instagram post + written testimonial)"
-                : "早鳥 HK$3,570（首 3 位；需同意 IG 發文及文字評價）"}
+                ? `Early-bird ${formatPrice(OFFERING_FACTS.earlyBirdPrice)} for the first ${OFFERING_FACTS.earlyBirdLimit} clients (${OFFERING_FACTS.earlyBirdRequirements.en})`
+                : `早鳥 ${formatPrice(OFFERING_FACTS.earlyBirdPrice)}（首 ${OFFERING_FACTS.earlyBirdLimit} 位；${OFFERING_FACTS.earlyBirdRequirements["zh-Hant"]}）`}
             </li>
             <li>
               {isEn
-                ? "Includes: realistic half-bust, metal halo plate, easel stand, a B&W hand-drawn cat portrait, protective wax"
-                : "包含：擬真半身、金屬光環板、畫架、一張黑白手繪貓肖像、護理蠟"}
+                ? `Includes: ${OFFERING_FACTS.included.en.join(", ")}`
+                : `包含：${OFFERING_FACTS.included["zh-Hant"].join("、")}`}
             </li>
             <li>
               {isEn
-                ? "Halo size: short-hair about 13 cm, long-hair about 15 cm. To maintain the realism and quality of each work, open-mouth or special expressions, collar accessories, and rush orders cannot be taken."
-                : "光環的尺寸：短毛貓約 13 cm，長毛貓約 15 cm。為保持作品的擬真度與質素，暫不接張口或特殊表情、頸圈配件及加急訂單。"}
+                ? `Halo size: short-hair about ${OFFERING_FACTS.haloCm.shortHair} cm, long-hair about ${OFFERING_FACTS.haloCm.longHair} cm. To maintain the realism and quality of each work, ${OFFERING_FACTS.notOffered.en.slice(0, -1).join(", ")}, and ${OFFERING_FACTS.notOffered.en[OFFERING_FACTS.notOffered.en.length - 1]} cannot be taken.`
+                : `光環的尺寸：短毛貓約 ${OFFERING_FACTS.haloCm.shortHair} cm，長毛貓約 ${OFFERING_FACTS.haloCm.longHair} cm。為保持作品的擬真度與質素，暫不接${OFFERING_FACTS.notOffered["zh-Hant"].join("、")}。`}
             </li>
           </ul>
         </section>
@@ -87,18 +93,40 @@ async function ProcessContent({ params }: Props) {
           <ul className="mt-4 list-disc space-y-2 pl-5">
             <li>
               {isEn
-                ? "To maintain quality, each piece is expected to take about one month to make."
-                : "為保持質素，每件作品預計需要一個月的製作時間。"}
+                ? `To maintain quality, ${OFFERING_FACTS.makingTime.en.toLowerCase()}.`
+                : `為保持質素，${OFFERING_FACTS.makingTime["zh-Hant"]}。`}
             </li>
             <li>
               {isEn
-                ? "Aim to reply within 3 days regarding reference photos and schedule"
-                : "目標三日內回覆照片與檔期"}
+                ? `Aim to reply within ${OFFERING_FACTS.replyAimDays} days regarding reference photos and schedule`
+                : `目標三日內回覆照片與檔期`}
             </li>
             <li>
               {isEn
-                ? "50% deposit within 3 days of confirmation"
-                : "確認後三日內付 50% 訂金"}
+                ? `${OFFERING_FACTS.depositPercent}% deposit within ${OFFERING_FACTS.depositDueDays} days of confirmation`
+                : `確認後三日內付 ${OFFERING_FACTS.depositPercent}% 訂金`}
+            </li>
+          </ul>
+        </section>
+        <section>
+          <h2 className="font-display text-xl text-ink">
+            {isEn ? "Revisions and handover" : "修改與交收"}
+          </h2>
+          <ul className="mt-4 list-disc space-y-2 pl-5">
+            <li>
+              {isEn
+                ? `Up to ${englishNumber(OFFERING_FACTS.minorRevisions)} minor revisions upon completion.`
+                : `完成後可作最多${chineseNumber(OFFERING_FACTS.minorRevisions)}次小修改。`}
+            </li>
+            <li>
+              {isEn
+                ? OFFERING_FACTS.delivery.en
+                : OFFERING_FACTS.delivery["zh-Hant"]}
+            </li>
+            <li>
+              {isEn
+                ? OFFERING_FACTS.payment.en
+                : OFFERING_FACTS.payment["zh-Hant"]}
             </li>
           </ul>
         </section>

@@ -8,6 +8,7 @@ import { WorkFigure } from "@/components/WorkFigure";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { listVisibleWorks, presentWork } from "@/lib/admin/works";
+import { OFFERING_FACTS } from "@/lib/offering";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
 
@@ -61,12 +62,20 @@ async function WorksContent({ params }: Props) {
         <div className="mx-auto mt-12 grid max-w-6xl gap-12 md:grid-cols-2">
           <WorkFigure
             title={locale === "en" ? "Chestnut" : "栗子"}
-            caption={locale === "en" ? "Short-hair cat on 13 cm brass halo" : "短毛貓 · 13 cm 銅金光環"}
+            caption={
+              locale === "en"
+                ? `Short-hair cat on ${OFFERING_FACTS.haloCm.shortHair} cm brass halo`
+                : `短毛貓 · ${OFFERING_FACTS.haloCm.shortHair} cm 銅金光環`
+            }
             imageUrl="/images/works-chestnut.jpg"
           />
           <WorkFigure
             title={locale === "en" ? "Yat Yat" : "壹壹"}
-            caption={locale === "en" ? "Long-hair cat on 15 cm brass halo" : "長毛貓 · 15 cm 銅金光環"}
+            caption={
+              locale === "en"
+                ? `Long-hair cat on ${OFFERING_FACTS.haloCm.longHair} cm brass halo`
+                : `長毛貓 · ${OFFERING_FACTS.haloCm.longHair} cm 銅金光環`
+            }
             imageUrl="/images/works-yiyi.jpg"
           />
         </div>

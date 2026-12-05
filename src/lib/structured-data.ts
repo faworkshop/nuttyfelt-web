@@ -1,7 +1,7 @@
 import type { AppLocale, AppPathname } from "@/i18n/routing";
 import { faqs, type FaqLocale } from "./faq-content";
+import { OFFERING_FACTS } from "./offering";
 import {
-  OFFER,
   SITE_EMAIL,
   SITE_LOGO_PATH,
   SITE_NAME,
@@ -60,16 +60,19 @@ export function commissionOfferJsonLd(locale: AppLocale) {
       {
         "@type": "Offer",
         name: locale === "en" ? "Regular commission" : "常規訂製",
-        price: OFFER.price,
-        priceCurrency: OFFER.priceCurrency,
+        price: OFFERING_FACTS.regularPrice,
+        priceCurrency: OFFERING_FACTS.currency,
         availability: "https://schema.org/LimitedAvailability",
         url: localizedUrl(locale, "/commission"),
       },
       {
         "@type": "Offer",
-        name: locale === "en" ? "Early-bird (first 3)" : "早鳥（首 3 位）",
-        price: OFFER.earlyBirdPrice,
-        priceCurrency: OFFER.priceCurrency,
+        name:
+          locale === "en"
+            ? `Early-bird (first ${OFFERING_FACTS.earlyBirdLimit})`
+            : `早鳥（首 ${OFFERING_FACTS.earlyBirdLimit} 位）`,
+        price: OFFERING_FACTS.earlyBirdPrice,
+        priceCurrency: OFFERING_FACTS.currency,
         availability: "https://schema.org/LimitedAvailability",
         url: localizedUrl(locale, "/commission"),
       },
