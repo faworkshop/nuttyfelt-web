@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { OfferingEditorForm } from "@/components/admin/OfferingEditorForm";
+import { OfferingTokensTable } from "@/components/admin/OfferingTokensTable";
 import { Link } from "@/i18n/navigation";
 import { getLiveOfferingFacts } from "@/lib/admin/offering";
 
@@ -14,7 +14,7 @@ async function OfferingEditorContent() {
   await connection();
   const facts = await getLiveOfferingFacts();
 
-  return <OfferingEditorForm initialFacts={facts} />;
+  return <OfferingTokensTable initialFacts={facts} />;
 }
 
 export default async function AdminOfferingPage() {
@@ -22,7 +22,7 @@ export default async function AdminOfferingPage() {
   const tNav = await getTranslations("admin.nav");
 
   return (
-    <div className="mx-auto max-w-4xl">
+    <div className="mx-auto max-w-5xl">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-6">
         <div>
           <p className="font-ui text-xs uppercase tracking-[0.14em] text-ink-muted">

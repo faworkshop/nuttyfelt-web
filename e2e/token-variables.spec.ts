@@ -11,7 +11,7 @@ test.describe("Offering & Terms Token Variable System", () => {
     await request.post("/api/admin/content", { data: { reset: true } });
   });
 
-  test("content editors: displays involved token table and updates offering via row click", async ({
+  test("content editors: displays involved token table (without extra action column) and updates offering via row click", async ({
     page,
     request,
   }) => {
@@ -22,7 +22,7 @@ test.describe("Offering & Terms Token Variable System", () => {
     const tokenTable = page.locator("table").first();
     await expect(tokenTable).toBeVisible();
 
-    // Verify table columns
+    // Verify table columns: only Token, Value (zh), Value (en) - NO "操作" / "Action" column
     await expect(tokenTable.locator('th:has-text("Token")')).toBeVisible();
     await expect(
       tokenTable.locator('th:has-text("數值 (中文)"), th:has-text("Value (zh)")'),
@@ -30,6 +30,9 @@ test.describe("Offering & Terms Token Variable System", () => {
     await expect(
       tokenTable.locator('th:has-text("數值 (英文)"), th:has-text("Value (en)")'),
     ).toBeVisible();
+    await expect(
+      tokenTable.locator('th:has-text("操作"), th:has-text("Action")'),
+    ).toHaveCount(0);
 
     // Verify row for {price.regular}
     const regRow = tokenTable.locator('tr:has-text("{price.regular}")');
@@ -67,7 +70,7 @@ test.describe("Offering & Terms Token Variable System", () => {
     expect(await llmsRes.text()).toContain("Regular price: HK$4,500");
   });
 
-  test("offering & terms: displays master token table with token, values, and pages", async ({
+  test("offering & terms: displays master token table with add token button, without detailed form", async ({
     page,
   }) => {
     await page.goto("/admin/offering");
@@ -77,7 +80,7 @@ test.describe("Offering & Terms Token Variable System", () => {
     const masterTable = page.locator("table").first();
     await expect(masterTable).toBeVisible();
 
-    // Verify columns: Token, Value (zh), Value (en), Pages
+    // Verify columns: Token, Value (zh), Value (en), Pages - NO "操作" column
     await expect(masterTable.locator('th:has-text("Token")')).toBeVisible();
     await expect(
       masterTable.locator('th:has-text("數值 (中文)"), th:has-text("Value (zh)")'),
@@ -88,15 +91,21 @@ test.describe("Offering & Terms Token Variable System", () => {
     await expect(
       masterTable.locator('th:has-text("引用頁面"), th:has-text("Pages")'),
     ).toBeVisible();
+    await expect(
+      masterTable.locator('th:has-text("操作"), th:has-text("Action")'),
+    ).toHaveCount(0);
 
-    // Check row for {earlybird.quota}
+    // Verify detailed form is NOT rendered
+    await expect(page.locator('text="詳細欄位設定"')).toHaveCount(0);
+    await expect(page.locator("#regularPrice")).toHaveCount(0);
+
+    // Check row for {earlybird.quota} and edit
     const quotaRow = masterTable.locator('tr:has-text("{earlybird.quota}")');
     await expect(quotaRow).toBeVisible();
     await expect(quotaRow).toContainText("3");
     await expect(quotaRow).toContainText("落單需知");
     await expect(quotaRow).toContainText("常見問題");
 
-    // Click row to edit
     await quotaRow.click();
     const popover = page.locator('div[class*="fixed inset-0"]');
     await expect(popover).toBeVisible();
@@ -111,9 +120,29 @@ test.describe("Offering & Terms Token Variable System", () => {
     // Verify table updated
     await expect(quotaRow).toContainText("5");
 
-    // Verify public /faq reflects 5
-    await page.goto("/faq");
-    expect(await page.textContent("body")).toContain("早鳥首 5 位");
+    // Test "+ 新增變數" button
+    const addBtn = page.locator('button:has-text("+ 新增變數"), button:has-text("+ Add token")');
+    await expect(addBtn).toBeVisible();
+    await addBtn.click();
+
+    const addModal = page.locator('div[class*="fixed inset-0"]');
+    await expect(addModal).toBeVisible();
+
+    // Fill in new token
+    await addModal.locator('input[placeholder="custom.my_term"]').fill("custom.deposit_policy");
+    await addModal.locator('input[placeholder="例如：訂金備註"]').fill("訂金政策");
+    await addModal.locator('input[placeholder="e.g. Deposit notes"]').fill("Deposit policy");
+    await addModal.locator('textarea[placeholder="中文條款數值或敘述"]').fill("確認期為三日內");
+    await addModal.locator('textarea[placeholder="English term value or description"]').fill("Confirm within 3 days");
+
+    await addModal.locator('button:has-text("確認新增"), button:has-text("Add token")').click();
+    await expect(addModal).not.toBeVisible();
+
+    // Verify new token exists in master table
+    const newRow = masterTable.locator('tr:has-text("{custom.deposit_policy}")');
+    await expect(newRow).toBeVisible();
+    await expect(newRow).toContainText("確認期為三日內");
+    await expect(newRow).toContainText("Confirm within 3 days");
   });
 
   test("public: interpolates custom question tokens without discarding custom wording", async ({

@@ -126,7 +126,7 @@ test.describe("Offering facts consistency", () => {
     }
   });
 
-  test("admin: /admin/offering provides Traditional Chinese UI, bilingual validation, price change confirmation, and syncs immediately", async ({
+  test("admin: /admin/offering provides Traditional Chinese UI, master token values table, and syncs immediately", async ({
     page,
     request,
   }) => {
@@ -137,35 +137,28 @@ test.describe("Offering facts consistency", () => {
     ).toBeVisible();
     await expect(page.locator('aside a:has-text("English")')).toBeVisible();
 
-    const regInput = page.locator("#regularPrice");
-    await expect(regInput).toHaveValue(String(OFFERING_FACTS.regularPrice));
+    // Verify master token table
+    const table = page.locator("table").first();
+    await expect(table).toBeVisible();
+    await expect(table.locator('th:has-text("Token")')).toBeVisible();
+    await expect(table.locator('th:has-text("數值 (中文)")')).toBeVisible();
+    await expect(table.locator('th:has-text("數值 (英文)")')).toBeVisible();
+    await expect(table.locator('th:has-text("引用頁面")')).toBeVisible();
 
-    // Test bilingual validation: clear an English wording field
-    const reqEnInput = page.locator("#earlyBirdRequirementsEn");
-    await reqEnInput.fill("");
-    await page.click('button:has-text("儲存變更")');
-    await expect(
-      page.locator('text="早鳥條件必須填寫中文及英文。"'),
-    ).toBeVisible();
+    // Edit regular price by clicking the row in the token table
+    const regRow = table.locator('tr:has-text("{price.regular}")');
+    await expect(regRow).toContainText("HK$4,200");
+    await regRow.click();
 
-    // Restore English wording and change regular price to 4300
-    await reqEnInput.fill("Instagram post and a written review");
-    await regInput.fill("4300");
+    const popover = page.locator('div[class*="fixed inset-0"]');
+    await expect(popover).toBeVisible();
+    const valInput = popover.locator('input[type="number"]');
+    await expect(valInput).toHaveValue("4200");
+    await valInput.fill("4300");
 
-    // Click save - should trigger price change confirmation modal in Traditional Chinese
-    await page.click('button:has-text("儲存變更")');
-    await expect(
-      page.locator('h2:has-text("確認更改價格")'),
-    ).toBeVisible();
-    await expect(page.locator("text=HK$4200 → HK$4300")).toBeVisible();
-
-    // Confirm & Save
-    await page.click('button:has-text("確認並儲存")');
-    await expect(
-      page.locator(
-        'text="落單需知與條款已成功儲存，公開網頁及 /llms.txt 已即時更新！"',
-      ),
-    ).toBeVisible();
+    await popover.locator('button:has-text("更新變數數值")').click();
+    await expect(popover).not.toBeVisible();
+    await expect(regRow).toContainText("HK$4,300");
 
     // Verify /llms.txt updated immediately to HK$4,300
     const llmsRes = await request.get("/llms.txt");
@@ -185,7 +178,9 @@ test.describe("Offering facts consistency", () => {
     await expect(
       page.locator('h1:has-text("Offering & terms")'),
     ).toBeVisible();
-    await expect(page.locator('button:has-text("Save changes")')).toBeVisible();
+    await expect(
+      page.locator('button:has-text("+ Add token")'),
+    ).toBeVisible();
     await expect(page.locator('aside a:has-text("繁體中文")')).toBeVisible();
 
     // Clean up: reset back to canonical defaults

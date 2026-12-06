@@ -6,6 +6,16 @@ export type OfferingLanguageMap<T> = {
   en: T;
 };
 
+export type CustomTokenItem = {
+  key: string;
+  labelZh: string;
+  labelEn: string;
+  valueZh: string;
+  valueEn: string;
+  pagesZh?: string[];
+  pagesEn?: string[];
+};
+
 export type OfferingFacts = {
   currency: string;
   regularPrice: number;
@@ -26,6 +36,7 @@ export type OfferingFacts = {
   minorRevisions: number;
   delivery: OfferingLanguageMap<string>;
   payment: OfferingLanguageMap<string>;
+  customTokens?: Record<string, CustomTokenItem>;
 };
 
 export const OFFERING_FACTS: OfferingFacts = {

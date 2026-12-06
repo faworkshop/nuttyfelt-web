@@ -7,8 +7,6 @@ import { Link } from "@/i18n/navigation";
 import type { FaqPageData, FaqQuestionItem } from "@/lib/admin/page-content";
 import type { OfferingFacts } from "@/lib/offering";
 import { TokenInvolvedTable } from "./TokenInvolvedTable";
-import { TokenHelperBar } from "./TokenPopover";
-import { TokenTextPreview } from "./TokenTextPreview";
 
 type Props = {
   initialData: FaqPageData;
@@ -232,11 +230,6 @@ export function FaqEditorForm({ initialData, initialFacts }: Props) {
                   onChange={(e) => updateItem(idx, "qZh", e.target.value)}
                   required
                 />
-                <TokenTextPreview
-                  text={item.qZh}
-                  facts={facts}
-                  onSaved={setFacts}
-                />
               </div>
               <div className="field">
                 <label>{t("faqQEn")}</label>
@@ -245,11 +238,6 @@ export function FaqEditorForm({ initialData, initialFacts }: Props) {
                   value={item.qEn}
                   onChange={(e) => updateItem(idx, "qEn", e.target.value)}
                   required
-                />
-                <TokenTextPreview
-                  text={item.qEn}
-                  facts={facts}
-                  onSaved={setFacts}
                 />
               </div>
             </div>
@@ -263,22 +251,6 @@ export function FaqEditorForm({ initialData, initialFacts }: Props) {
                   onChange={(e) => updateItem(idx, "aZh", e.target.value)}
                   required
                 />
-                <TokenTextPreview
-                  text={item.aZh}
-                  facts={facts}
-                  onSaved={setFacts}
-                />
-                <TokenHelperBar
-                  facts={facts}
-                  onInsertToken={(tok) => {
-                    updateItem(
-                      idx,
-                      "aZh",
-                      item.aZh ? `${item.aZh} ${tok}` : tok,
-                    );
-                  }}
-                  onSaved={setFacts}
-                />
               </div>
               <div className="field">
                 <label>{t("faqAEn")}</label>
@@ -287,22 +259,6 @@ export function FaqEditorForm({ initialData, initialFacts }: Props) {
                   value={item.aEn}
                   onChange={(e) => updateItem(idx, "aEn", e.target.value)}
                   required
-                />
-                <TokenTextPreview
-                  text={item.aEn}
-                  facts={facts}
-                  onSaved={setFacts}
-                />
-                <TokenHelperBar
-                  facts={facts}
-                  onInsertToken={(tok) => {
-                    updateItem(
-                      idx,
-                      "aEn",
-                      item.aEn ? `${item.aEn} ${tok}` : tok,
-                    );
-                  }}
-                  onSaved={setFacts}
                 />
               </div>
             </div>
