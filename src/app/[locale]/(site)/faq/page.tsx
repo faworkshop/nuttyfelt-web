@@ -8,7 +8,7 @@ import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { getLiveOfferingFacts } from "@/lib/admin/offering";
 import { getLiveFaqPageData } from "@/lib/admin/page-content";
-import { createFaqs } from "@/lib/faq-content";
+import { resolveOfferingTokens } from "@/lib/offering-tokens";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/structured-data";
 
@@ -50,15 +50,12 @@ async function FaqContent({ params }: Props) {
   const title = isEn ? faqData.titleEn : faqData.titleZh;
   const lede = isEn ? faqData.ledeEn : faqData.ledeZh;
 
-  const coreFaqs = createFaqs(facts)[locale];
-  const customItems = faqData.items
-    .filter((it) => it.visible && !it.id.startsWith("core-"))
+  const items = faqData.items
+    .filter((it) => it.visible)
     .map((it) => ({
-      q: isEn ? it.qEn : it.qZh,
-      a: isEn ? it.aEn : it.aZh,
+      q: resolveOfferingTokens(isEn ? it.qEn : it.qZh, facts, locale),
+      a: resolveOfferingTokens(isEn ? it.aEn : it.aZh, facts, locale),
     }));
-
-  const items = [...coreFaqs, ...customItems];
 
   return (
     <section className="section-pad">

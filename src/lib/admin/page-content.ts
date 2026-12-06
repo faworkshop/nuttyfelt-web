@@ -5,8 +5,6 @@ import { revalidatePath } from "next/cache";
 import { getDb } from "@/db";
 import { pageContent } from "@/db/schema";
 import { e2eAdminBypassEnabled } from "@/lib/admin/auth";
-import { createFaqs } from "@/lib/faq-content";
-import { OFFERING_FACTS } from "@/lib/offering";
 import { studioPublicPath } from "@/lib/studio-uploads";
 
 function e2eSkipDb() {
@@ -520,16 +518,62 @@ export type FaqPageData = {
 };
 
 export function getDefaultFaqItems(): FaqQuestionItem[] {
-  const base = createFaqs(OFFERING_FACTS);
-  return base["zh-Hant"].map((zh, idx) => ({
-    id: `core-${idx + 1}`,
-    qZh: zh.q,
-    qEn: base.en[idx]?.q || "",
-    aZh: zh.a,
-    aEn: base.en[idx]?.a || "",
-    visible: true,
-    sortOrder: idx + 1,
-  }));
+  return [
+    {
+      id: "core-1",
+      qZh: "價錢多少？",
+      qEn: "How much?",
+      aZh: "常規 {price.regular}。早鳥首 {earlybird.quota} 位 {price.earlybird}（{earlybird.requirement}）。海外運費與匯款手續費另計。",
+      aEn: "Regular {price.regular}. Early-bird {price.earlybird} for the first {earlybird.quota} clients ({earlybird.requirement}). Overseas shipping and remittance fees extra.",
+      visible: true,
+      sortOrder: 1,
+    },
+    {
+      id: "core-2",
+      qZh: "光環多大？",
+      qEn: "Halo size?",
+      aZh: "短毛約 {halo.size.short}；長毛約 {halo.size.long}。附畫架與護理蠟。",
+      aEn: "Short-hair about {halo.size.short}; long-hair about {halo.size.long}. Stand and protective wax included.",
+      visible: true,
+      sortOrder: 2,
+    },
+    {
+      id: "core-3",
+      qZh: "要等多久？",
+      qEn: "How long?",
+      aZh: "{timing.making_time}。",
+      aEn: "{timing.making_time}.",
+      visible: true,
+      sortOrder: 3,
+    },
+    {
+      id: "core-4",
+      qZh: "有甚麼暫時做不到？",
+      qEn: "What cannot be accepted at this stage?",
+      aZh: "{not_offered}，暫時未能接。這是為了確保每一件都有足夠時間做到最好。",
+      aEn: "{not_offered}, and rush orders cannot be taken at this time. This ensures every piece has enough time to be made well.",
+      visible: true,
+      sortOrder: 4,
+    },
+    {
+      id: "core-5",
+      qZh: "點樣交收？",
+      qEn: "Delivery?",
+      aZh: "{delivery}",
+      aEn: "{delivery}",
+      visible: true,
+      sortOrder: 5,
+    },
+    {
+      id: "core-6",
+      qZh: "完成後可以修改嗎？",
+      qEn: "Can revisions be made upon completion?",
+      aZh: "收到尾款後，可作最多{revisions.minor}次小修改。結構比例、更換貓咪、頭部方向或光環尺寸的改動，則不屬於小修改。",
+      aEn: "Up to {revisions.minor} minor revisions are allowed after receiving the final balance. Structural proportions, switching cats, changing head orientation, or altering halo size do not count as minor revisions.",
+      visible: true,
+      sortOrder: 6,
+    },
+  ];
 }
 
 export const DEFAULT_FAQ_DATA: FaqPageData = {

@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { HomeEditorForm } from "@/components/admin/HomeEditorForm";
 import { Link } from "@/i18n/navigation";
+import { getLiveOfferingFacts } from "@/lib/admin/offering";
 import { getLiveHomeContent } from "@/lib/admin/page-content";
 
 export const metadata: Metadata = {
@@ -13,7 +14,8 @@ export const metadata: Metadata = {
 async function HomeEditorContent() {
   await connection();
   const data = await getLiveHomeContent();
-  return <HomeEditorForm initialData={data} />;
+  const facts = await getLiveOfferingFacts();
+  return <HomeEditorForm initialData={data} initialFacts={facts} />;
 }
 
 export default async function AdminHomePage() {

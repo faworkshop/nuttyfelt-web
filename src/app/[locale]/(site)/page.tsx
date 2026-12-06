@@ -12,6 +12,7 @@ import { getHomeHeroImageUrl } from "@/lib/admin/home-hero";
 import { getLiveOfferingFacts } from "@/lib/admin/offering";
 import { getLiveHomeContent } from "@/lib/admin/page-content";
 import { listHomeFeaturedWorks, presentWork } from "@/lib/admin/works";
+import { resolveOfferingTokens } from "@/lib/offering-tokens";
 import { pageMetadata } from "@/lib/seo";
 import {
   commissionOfferJsonLd,
@@ -61,13 +62,10 @@ async function HomeContent({ params }: Props) {
     featured.find((item) => item.imageUrl)?.imageUrl ??
     "/images/home-hero.jpg";
 
-  const makingTime = isEn
-    ? facts.makingTime.en.toLowerCase()
-    : facts.makingTime["zh-Hant"];
   const capacityTemplate = isEn
     ? homeData.capacityQuoteEn
     : homeData.capacityQuoteZh;
-  const capacityQuote = capacityTemplate.replace("{makingTime}", makingTime);
+  const capacityQuote = resolveOfferingTokens(capacityTemplate, facts, locale);
 
   const steps = [
     isEn ? homeData.how1En : homeData.how1Zh,
