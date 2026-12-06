@@ -5,14 +5,19 @@ import { useState } from "react";
 import { saveFaqAction } from "@/app/[locale]/admin/content/faq/actions";
 import { Link } from "@/i18n/navigation";
 import type { FaqPageData, FaqQuestionItem } from "@/lib/admin/page-content";
+import type { OfferingFacts } from "@/lib/offering";
+import { TokenHelperBar } from "./TokenPopover";
+import { TokenTextPreview } from "./TokenTextPreview";
 
 type Props = {
   initialData: FaqPageData;
+  initialFacts: OfferingFacts;
 };
 
-export function FaqEditorForm({ initialData }: Props) {
+export function FaqEditorForm({ initialData, initialFacts }: Props) {
   const t = useTranslations("admin.content");
   const [data, setData] = useState<FaqPageData>(initialData);
+  const [facts, setFacts] = useState<OfferingFacts>(initialFacts);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
@@ -117,7 +122,7 @@ export function FaqEditorForm({ initialData }: Props) {
         <div>
           <h2 className="font-display text-xl text-ink">{t("faqTitle")}</h2>
           <p className="mt-1 font-ui text-xs text-ink-muted">
-            Manage page header and customize all FAQ questions and answers.
+            Customize FAQ header and all questions. Embed tokens like {"{price.regular}"} to automatically keep pricing and terms in sync. Click any token badge to edit its value directly.
           </p>
         </div>
         <Link
@@ -226,6 +231,11 @@ export function FaqEditorForm({ initialData }: Props) {
                   onChange={(e) => updateItem(idx, "qZh", e.target.value)}
                   required
                 />
+                <TokenTextPreview
+                  text={item.qZh}
+                  facts={facts}
+                  onSaved={setFacts}
+                />
               </div>
               <div className="field">
                 <label>{t("faqQEn")}</label>
@@ -234,6 +244,11 @@ export function FaqEditorForm({ initialData }: Props) {
                   value={item.qEn}
                   onChange={(e) => updateItem(idx, "qEn", e.target.value)}
                   required
+                />
+                <TokenTextPreview
+                  text={item.qEn}
+                  facts={facts}
+                  onSaved={setFacts}
                 />
               </div>
             </div>
@@ -247,6 +262,22 @@ export function FaqEditorForm({ initialData }: Props) {
                   onChange={(e) => updateItem(idx, "aZh", e.target.value)}
                   required
                 />
+                <TokenTextPreview
+                  text={item.aZh}
+                  facts={facts}
+                  onSaved={setFacts}
+                />
+                <TokenHelperBar
+                  facts={facts}
+                  onInsertToken={(tok) => {
+                    updateItem(
+                      idx,
+                      "aZh",
+                      item.aZh ? `${item.aZh} ${tok}` : tok,
+                    );
+                  }}
+                  onSaved={setFacts}
+                />
               </div>
               <div className="field">
                 <label>{t("faqAEn")}</label>
@@ -255,6 +286,22 @@ export function FaqEditorForm({ initialData }: Props) {
                   value={item.aEn}
                   onChange={(e) => updateItem(idx, "aEn", e.target.value)}
                   required
+                />
+                <TokenTextPreview
+                  text={item.aEn}
+                  facts={facts}
+                  onSaved={setFacts}
+                />
+                <TokenHelperBar
+                  facts={facts}
+                  onInsertToken={(tok) => {
+                    updateItem(
+                      idx,
+                      "aEn",
+                      item.aEn ? `${item.aEn} ${tok}` : tok,
+                    );
+                  }}
+                  onSaved={setFacts}
                 />
               </div>
             </div>

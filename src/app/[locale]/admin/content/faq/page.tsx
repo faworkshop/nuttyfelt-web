@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { FaqEditorForm } from "@/components/admin/FaqEditorForm";
 import { Link } from "@/i18n/navigation";
+import { getLiveOfferingFacts } from "@/lib/admin/offering";
 import { getLiveFaqPageData } from "@/lib/admin/page-content";
 
 export const metadata: Metadata = {
@@ -13,7 +14,8 @@ export const metadata: Metadata = {
 async function FaqEditorContent() {
   await connection();
   const data = await getLiveFaqPageData();
-  return <FaqEditorForm initialData={data} />;
+  const facts = await getLiveOfferingFacts();
+  return <FaqEditorForm initialData={data} initialFacts={facts} />;
 }
 
 export default async function AdminFaqPage() {
