@@ -5,14 +5,18 @@ import { useState } from "react";
 import { saveWorksAction } from "@/app/[locale]/admin/content/works/actions";
 import { Link } from "@/i18n/navigation";
 import type { WorksPageData } from "@/lib/admin/page-content";
+import type { OfferingFacts } from "@/lib/offering";
+import { TokenInvolvedTable } from "./TokenInvolvedTable";
 
 type Props = {
   initialData: WorksPageData;
+  initialFacts: OfferingFacts;
 };
 
-export function WorksEditorForm({ initialData }: Props) {
+export function WorksEditorForm({ initialData, initialFacts }: Props) {
   const t = useTranslations("admin.content");
   const [data, setData] = useState<WorksPageData>(initialData);
+  const [facts, setFacts] = useState<OfferingFacts>(initialFacts);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
@@ -121,6 +125,12 @@ export function WorksEditorForm({ initialData }: Props) {
             />
           </div>
         </div>
+
+        <TokenInvolvedTable
+          texts={[data.titleZh, data.titleEn, data.ledeZh, data.ledeEn]}
+          facts={facts}
+          onSaved={setFacts}
+        />
       </section>
 
       <div className="flex items-center justify-end gap-3 pt-4">

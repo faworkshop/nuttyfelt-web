@@ -5,15 +5,23 @@ import { useState } from "react";
 import { saveProcessAction } from "@/app/[locale]/admin/content/process/actions";
 import { Link } from "@/i18n/navigation";
 import type { CraftPhoto, ProcessPageData } from "@/lib/admin/page-content";
+import type { OfferingFacts } from "@/lib/offering";
+import { TokenInvolvedTable } from "./TokenInvolvedTable";
 
 type Props = {
   initialData: ProcessPageData;
   initialPhotoUrls: [string, string, string];
+  initialFacts: OfferingFacts;
 };
 
-export function ProcessEditorForm({ initialData, initialPhotoUrls }: Props) {
+export function ProcessEditorForm({
+  initialData,
+  initialPhotoUrls,
+  initialFacts,
+}: Props) {
   const t = useTranslations("admin.content");
   const [data, setData] = useState<ProcessPageData>(initialData);
+  const [facts, setFacts] = useState<OfferingFacts>(initialFacts);
   const [photoUrls, setPhotoUrls] =
     useState<[string, string, string]>(initialPhotoUrls);
   const [uploadingIndex, setUploadingIndex] = useState<number | null>(null);
@@ -193,6 +201,12 @@ export function ProcessEditorForm({ initialData, initialPhotoUrls }: Props) {
             />
           </div>
         </div>
+
+        <TokenInvolvedTable
+          texts={[data.titleZh, data.titleEn, data.ledeZh, data.ledeEn]}
+          facts={facts}
+          onSaved={setFacts}
+        />
       </section>
 
       {/* Section Headings & CTA */}
@@ -311,6 +325,21 @@ export function ProcessEditorForm({ initialData, initialPhotoUrls }: Props) {
             />
           </div>
         </div>
+
+        <TokenInvolvedTable
+          texts={[
+            data.priceSectionTitleZh,
+            data.priceSectionTitleEn,
+            data.timingSectionTitleZh,
+            data.timingSectionTitleEn,
+            data.revisionsSectionTitleZh,
+            data.revisionsSectionTitleEn,
+            data.ctaTextZh,
+            data.ctaTextEn,
+          ]}
+          facts={facts}
+          onSaved={setFacts}
+        />
       </section>
 
       {/* 3 Craftsmanship Photos */}

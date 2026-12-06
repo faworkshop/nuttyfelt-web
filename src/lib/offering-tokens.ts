@@ -11,6 +11,8 @@ export type TokenDefinition = {
   labelEn: string;
   field: string;
   type: "number" | "text" | "list";
+  pagesZh: string[];
+  pagesEn: string[];
   resolve: (facts: OfferingFacts, locale: string) => string;
 };
 
@@ -21,6 +23,8 @@ export const OFFERING_TOKENS: TokenDefinition[] = [
     labelEn: "Regular price",
     field: "regularPrice",
     type: "number",
+    pagesZh: ["落單需知", "常見問題", "搜尋資料", "/llms.txt"],
+    pagesEn: ["Process", "FAQ", "Schema.org", "/llms.txt"],
     resolve: (f) => formatPrice(f.regularPrice, f.currency),
   },
   {
@@ -29,6 +33,8 @@ export const OFFERING_TOKENS: TokenDefinition[] = [
     labelEn: "Early-bird price",
     field: "earlyBirdPrice",
     type: "number",
+    pagesZh: ["落單需知", "常見問題", "搜尋資料", "/llms.txt"],
+    pagesEn: ["Process", "FAQ", "Schema.org", "/llms.txt"],
     resolve: (f) => formatPrice(f.earlyBirdPrice, f.currency),
   },
   {
@@ -37,6 +43,8 @@ export const OFFERING_TOKENS: TokenDefinition[] = [
     labelEn: "Early-bird limit",
     field: "earlyBirdLimit",
     type: "number",
+    pagesZh: ["落單需知", "常見問題", "/llms.txt"],
+    pagesEn: ["Process", "FAQ", "/llms.txt"],
     resolve: (f) => String(f.earlyBirdLimit),
   },
   {
@@ -45,6 +53,8 @@ export const OFFERING_TOKENS: TokenDefinition[] = [
     labelEn: "Early-bird requirements",
     field: "earlyBirdRequirements",
     type: "text",
+    pagesZh: ["落單需知", "常見問題", "/llms.txt"],
+    pagesEn: ["Process", "FAQ", "/llms.txt"],
     resolve: (f, loc) =>
       loc === "en"
         ? f.earlyBirdRequirements.en
@@ -56,6 +66,15 @@ export const OFFERING_TOKENS: TokenDefinition[] = [
     labelEn: "Short-hair halo size",
     field: "haloCm.shortHair",
     type: "number",
+    pagesZh: ["落單需知", "常見問題", "訂製表格", "主頁", "作品", "/llms.txt"],
+    pagesEn: [
+      "Process",
+      "FAQ",
+      "Commission",
+      "Home",
+      "Works",
+      "/llms.txt",
+    ],
     resolve: (f) => `${f.haloCm.shortHair} cm`,
   },
   {
@@ -64,6 +83,15 @@ export const OFFERING_TOKENS: TokenDefinition[] = [
     labelEn: "Long-hair halo size",
     field: "haloCm.longHair",
     type: "number",
+    pagesZh: ["落單需知", "常見問題", "訂製表格", "主頁", "作品", "/llms.txt"],
+    pagesEn: [
+      "Process",
+      "FAQ",
+      "Commission",
+      "Home",
+      "Works",
+      "/llms.txt",
+    ],
     resolve: (f) => `${f.haloCm.longHair} cm`,
   },
   {
@@ -72,6 +100,8 @@ export const OFFERING_TOKENS: TokenDefinition[] = [
     labelEn: "Making time",
     field: "makingTime",
     type: "text",
+    pagesZh: ["落單需知", "常見問題", "主頁", "/llms.txt"],
+    pagesEn: ["Process", "FAQ", "Home", "/llms.txt"],
     resolve: (f, loc) =>
       loc === "en" ? f.makingTime.en : f.makingTime["zh-Hant"],
   },
@@ -81,6 +111,8 @@ export const OFFERING_TOKENS: TokenDefinition[] = [
     labelEn: "Monthly capacity",
     field: "capacity",
     type: "text",
+    pagesZh: ["主頁", "/llms.txt"],
+    pagesEn: ["Home", "/llms.txt"],
     resolve: (f, loc) =>
       loc === "en" ? f.capacity.en : f.capacity["zh-Hant"],
   },
@@ -90,6 +122,8 @@ export const OFFERING_TOKENS: TokenDefinition[] = [
     labelEn: "Reply aim (days)",
     field: "replyAimDays",
     type: "number",
+    pagesZh: ["落單需知", "/llms.txt"],
+    pagesEn: ["Process", "/llms.txt"],
     resolve: (f) => String(f.replyAimDays),
   },
   {
@@ -98,6 +132,8 @@ export const OFFERING_TOKENS: TokenDefinition[] = [
     labelEn: "Deposit percentage",
     field: "depositPercent",
     type: "number",
+    pagesZh: ["落單需知", "/llms.txt"],
+    pagesEn: ["Process", "/llms.txt"],
     resolve: (f) => `${f.depositPercent}%`,
   },
   {
@@ -106,6 +142,8 @@ export const OFFERING_TOKENS: TokenDefinition[] = [
     labelEn: "Deposit due (days)",
     field: "depositDueDays",
     type: "number",
+    pagesZh: ["落單需知", "/llms.txt"],
+    pagesEn: ["Process", "/llms.txt"],
     resolve: (f) => String(f.depositDueDays),
   },
   {
@@ -114,6 +152,8 @@ export const OFFERING_TOKENS: TokenDefinition[] = [
     labelEn: "Minor revisions limit",
     field: "minorRevisions",
     type: "number",
+    pagesZh: ["落單需知", "常見問題", "/llms.txt"],
+    pagesEn: ["Process", "FAQ", "/llms.txt"],
     resolve: (f, loc) =>
       loc === "en"
         ? englishNumber(f.minorRevisions)
@@ -125,6 +165,8 @@ export const OFFERING_TOKENS: TokenDefinition[] = [
     labelEn: "Delivery terms",
     field: "delivery",
     type: "text",
+    pagesZh: ["落單需知", "常見問題", "/llms.txt"],
+    pagesEn: ["Process", "FAQ", "/llms.txt"],
     resolve: (f, loc) =>
       loc === "en" ? f.delivery.en : f.delivery["zh-Hant"],
   },
@@ -134,6 +176,8 @@ export const OFFERING_TOKENS: TokenDefinition[] = [
     labelEn: "Payment terms",
     field: "payment",
     type: "text",
+    pagesZh: ["落單需知", "常見問題", "/llms.txt"],
+    pagesEn: ["Process", "FAQ", "/llms.txt"],
     resolve: (f, loc) =>
       loc === "en" ? f.payment.en : f.payment["zh-Hant"],
   },
@@ -143,6 +187,8 @@ export const OFFERING_TOKENS: TokenDefinition[] = [
     labelEn: "Included items",
     field: "included",
     type: "list",
+    pagesZh: ["落單需知", "/llms.txt"],
+    pagesEn: ["Process", "/llms.txt"],
     resolve: (f, loc) =>
       loc === "en"
         ? f.included.en.join(", ")
@@ -154,6 +200,8 @@ export const OFFERING_TOKENS: TokenDefinition[] = [
     labelEn: "Not offered items",
     field: "notOffered",
     type: "list",
+    pagesZh: ["落單需知", "常見問題", "/llms.txt"],
+    pagesEn: ["Process", "FAQ", "/llms.txt"],
     resolve: (f, loc) =>
       loc === "en"
         ? f.notOffered.en.join(", ")

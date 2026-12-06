@@ -5,20 +5,25 @@ import { useState } from "react";
 import { saveHaloAction } from "@/app/[locale]/admin/content/halo/actions";
 import { Link } from "@/i18n/navigation";
 import type { HaloPageData } from "@/lib/admin/page-content";
+import type { OfferingFacts } from "@/lib/offering";
+import { TokenInvolvedTable } from "./TokenInvolvedTable";
 
 type Props = {
   initialData: HaloPageData;
   initialBannerUrl: string;
   initialDisplayUrl: string;
+  initialFacts: OfferingFacts;
 };
 
 export function HaloEditorForm({
   initialData,
   initialBannerUrl,
   initialDisplayUrl,
+  initialFacts,
 }: Props) {
   const t = useTranslations("admin.content");
   const [data, setData] = useState<HaloPageData>(initialData);
+  const [facts, setFacts] = useState<OfferingFacts>(initialFacts);
   const [bannerUrl, setBannerUrl] = useState(initialBannerUrl);
   const [displayUrl, setDisplayUrl] = useState(initialDisplayUrl);
   const [uploadingSlot, setUploadingSlot] = useState<string | null>(null);
@@ -308,6 +313,23 @@ export function HaloEditorForm({
             />
           </div>
         </div>
+
+        <TokenInvolvedTable
+          texts={[
+            data.titleZh,
+            data.titleEn,
+            data.ledeZh,
+            data.ledeEn,
+            data.body1Zh,
+            data.body1En,
+            data.body2Zh,
+            data.body2En,
+            data.ctaTextZh,
+            data.ctaTextEn,
+          ]}
+          facts={facts}
+          onSaved={setFacts}
+        />
       </section>
 
       <div className="flex items-center justify-end gap-3 pt-4">

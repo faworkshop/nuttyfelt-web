@@ -6,6 +6,7 @@ import { saveHomeAction } from "@/app/[locale]/admin/content/home/actions";
 import { Link } from "@/i18n/navigation";
 import type { HomePageData } from "@/lib/admin/page-content";
 import type { OfferingFacts } from "@/lib/offering";
+import { TokenInvolvedTable } from "./TokenInvolvedTable";
 import { TokenHelperBar } from "./TokenPopover";
 import { TokenTextPreview } from "./TokenTextPreview";
 
@@ -190,6 +191,12 @@ export function HomeEditorForm({ initialData, initialFacts }: Props) {
             />
           </div>
         </div>
+
+        <TokenInvolvedTable
+          texts={[data.headlineZh, data.headlineEn, data.ledeZh, data.ledeEn]}
+          facts={facts}
+          onSaved={setFacts}
+        />
       </section>
 
       {/* 2. Process Section */}
@@ -350,6 +357,23 @@ export function HomeEditorForm({ initialData, initialFacts }: Props) {
             />
           </div>
         </div>
+
+        <TokenInvolvedTable
+          texts={[
+            data.howTitleZh,
+            data.howTitleEn,
+            data.howBodyZh,
+            data.howBodyEn,
+            data.how1Zh,
+            data.how1En,
+            data.how2Zh,
+            data.how2En,
+            data.how3Zh,
+            data.how3En,
+          ]}
+          facts={facts}
+          onSaved={setFacts}
+        />
       </section>
 
       {/* 3. Capacity Section */}
@@ -448,6 +472,17 @@ export function HomeEditorForm({ initialData, initialFacts }: Props) {
             />
           </div>
         </div>
+
+        <TokenInvolvedTable
+          texts={[
+            data.capacityQuoteZh,
+            data.capacityQuoteEn,
+            data.capacityCtaZh,
+            data.capacityCtaEn,
+          ]}
+          facts={facts}
+          onSaved={setFacts}
+        />
       </section>
 
       <div className="flex items-center justify-end gap-3 pt-4">

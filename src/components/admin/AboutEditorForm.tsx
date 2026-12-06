@@ -5,15 +5,23 @@ import { useState } from "react";
 import { saveAboutAction } from "@/app/[locale]/admin/content/about/actions";
 import { Link } from "@/i18n/navigation";
 import type { AboutPageData } from "@/lib/admin/page-content";
+import type { OfferingFacts } from "@/lib/offering";
+import { TokenInvolvedTable } from "./TokenInvolvedTable";
 
 type Props = {
   initialData: AboutPageData;
   initialImageUrl: string;
+  initialFacts: OfferingFacts;
 };
 
-export function AboutEditorForm({ initialData, initialImageUrl }: Props) {
+export function AboutEditorForm({
+  initialData,
+  initialImageUrl,
+  initialFacts,
+}: Props) {
   const t = useTranslations("admin.content");
   const [data, setData] = useState<AboutPageData>(initialData);
+  const [facts, setFacts] = useState<OfferingFacts>(initialFacts);
   const [imageUrl, setImageUrl] = useState(initialImageUrl);
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -239,6 +247,19 @@ export function AboutEditorForm({ initialData, initialImageUrl }: Props) {
             />
           </div>
         </div>
+
+        <TokenInvolvedTable
+          texts={[
+            data.titleZh,
+            data.titleEn,
+            data.ledeZh,
+            data.ledeEn,
+            data.bodyZh,
+            data.bodyEn,
+          ]}
+          facts={facts}
+          onSaved={setFacts}
+        />
       </section>
 
       <div className="flex items-center justify-end gap-3 pt-4">

@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { saveOfferingAction } from "@/app/[locale]/admin/offering/actions";
 import type { OfferingFacts } from "@/lib/offering";
+import { OfferingTokensTable } from "./OfferingTokensTable";
 
 type Props = {
   initialFacts: OfferingFacts;
@@ -217,6 +218,27 @@ export function OfferingEditorForm({ initialFacts }: Props) {
           </div>
         </div>
       )}
+
+      {/* Master Token Values Table */}
+      <OfferingTokensTable
+        initialFacts={facts}
+        onFactsUpdated={(updated) => {
+          setFacts(updated);
+          setIncludedZh(updated.included["zh-Hant"].join("\n"));
+          setIncludedEn(updated.included.en.join("\n"));
+          setNotOfferedZh(updated.notOffered["zh-Hant"].join("\n"));
+          setNotOfferedEn(updated.notOffered.en.join("\n"));
+        }}
+      />
+
+      <div className="border-t border-line/80 pt-6">
+        <h3 className="font-display text-lg text-ink">
+          詳細欄位設定 (Detailed form)
+        </h3>
+        <p className="mt-1 font-ui text-xs text-ink-muted">
+          在此亦可直接編輯或批量儲存所有欄位。
+        </p>
+      </div>
 
       {/* 1. Price & Early Bird */}
       <section className="rounded-md border border-line bg-paper p-5 sm:p-6">

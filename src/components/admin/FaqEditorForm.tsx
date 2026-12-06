@@ -6,6 +6,7 @@ import { saveFaqAction } from "@/app/[locale]/admin/content/faq/actions";
 import { Link } from "@/i18n/navigation";
 import type { FaqPageData, FaqQuestionItem } from "@/lib/admin/page-content";
 import type { OfferingFacts } from "@/lib/offering";
+import { TokenInvolvedTable } from "./TokenInvolvedTable";
 import { TokenHelperBar } from "./TokenPopover";
 import { TokenTextPreview } from "./TokenTextPreview";
 
@@ -305,6 +306,13 @@ export function FaqEditorForm({ initialData, initialFacts }: Props) {
                 />
               </div>
             </div>
+
+            {/* Token Table for this question */}
+            <TokenInvolvedTable
+              texts={[item.qZh, item.qEn, item.aZh, item.aEn]}
+              facts={facts}
+              onSaved={setFacts}
+            />
 
             <div className="mt-3 flex items-center gap-2">
               <input
