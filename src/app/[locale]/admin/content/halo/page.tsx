@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { HaloEditorForm } from "@/components/admin/HaloEditorForm";
 import { Link } from "@/i18n/navigation";
+import { getLiveOfferingFacts } from "@/lib/admin/offering";
 import { getLiveHaloContent } from "@/lib/admin/page-content";
 
 export const metadata: Metadata = {
@@ -13,11 +14,13 @@ export const metadata: Metadata = {
 async function HaloEditorContent() {
   await connection();
   const { data, bannerUrl, displayUrl } = await getLiveHaloContent();
+  const facts = await getLiveOfferingFacts();
   return (
     <HaloEditorForm
       initialData={data}
       initialBannerUrl={bannerUrl}
       initialDisplayUrl={displayUrl}
+      initialFacts={facts}
     />
   );
 }

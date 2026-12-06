@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { WorksEditorForm } from "@/components/admin/WorksEditorForm";
 import { Link } from "@/i18n/navigation";
+import { getLiveOfferingFacts } from "@/lib/admin/offering";
 import { getLiveWorksContent } from "@/lib/admin/page-content";
 
 export const metadata: Metadata = {
@@ -13,7 +14,8 @@ export const metadata: Metadata = {
 async function WorksEditorContent() {
   await connection();
   const data = await getLiveWorksContent();
-  return <WorksEditorForm initialData={data} />;
+  const facts = await getLiveOfferingFacts();
+  return <WorksEditorForm initialData={data} initialFacts={facts} />;
 }
 
 export default async function AdminWorksPage() {

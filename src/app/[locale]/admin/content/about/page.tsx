@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { AboutEditorForm } from "@/components/admin/AboutEditorForm";
 import { Link } from "@/i18n/navigation";
+import { getLiveOfferingFacts } from "@/lib/admin/offering";
 import { getLiveAboutContent } from "@/lib/admin/page-content";
 
 export const metadata: Metadata = {
@@ -13,7 +14,14 @@ export const metadata: Metadata = {
 async function AboutEditorContent() {
   await connection();
   const { data, imageUrl } = await getLiveAboutContent();
-  return <AboutEditorForm initialData={data} initialImageUrl={imageUrl} />;
+  const facts = await getLiveOfferingFacts();
+  return (
+    <AboutEditorForm
+      initialData={data}
+      initialImageUrl={imageUrl}
+      initialFacts={facts}
+    />
+  );
 }
 
 export default async function AdminAboutPage() {

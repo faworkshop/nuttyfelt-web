@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { ProcessEditorForm } from "@/components/admin/ProcessEditorForm";
 import { Link } from "@/i18n/navigation";
+import { getLiveOfferingFacts } from "@/lib/admin/offering";
 import { getLiveProcessContent } from "@/lib/admin/page-content";
 
 export const metadata: Metadata = {
@@ -13,7 +14,14 @@ export const metadata: Metadata = {
 async function ProcessEditorContent() {
   await connection();
   const { data, photoUrls } = await getLiveProcessContent();
-  return <ProcessEditorForm initialData={data} initialPhotoUrls={photoUrls} />;
+  const facts = await getLiveOfferingFacts();
+  return (
+    <ProcessEditorForm
+      initialData={data}
+      initialPhotoUrls={photoUrls}
+      initialFacts={facts}
+    />
+  );
 }
 
 export default async function AdminProcessPage() {

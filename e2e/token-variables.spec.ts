@@ -11,20 +11,33 @@ test.describe("Offering & Terms Token Variable System", () => {
     await request.post("/api/admin/content", { data: { reset: true } });
   });
 
-  test("editor: renders token badges with tooltips and updates Offering & terms via popover", async ({
+  test("content editors: displays involved token table and updates offering via row click", async ({
     page,
     request,
   }) => {
     await page.goto("/admin/content/faq");
     await expect(page.locator('h2:has-text("常見問題頁")')).toBeVisible();
 
-    // Verify token badges are rendered
-    const regBadge = page.locator('button:has-text("{price.regular}")').first();
-    await expect(regBadge).toBeVisible();
-    await expect(regBadge).toContainText("HK$4,200");
+    // Verify involved token table is rendered for Question 1
+    const tokenTable = page.locator("table").first();
+    await expect(tokenTable).toBeVisible();
 
-    // Click the token badge to open the edit popover
-    await regBadge.click();
+    // Verify table columns
+    await expect(tokenTable.locator('th:has-text("Token")')).toBeVisible();
+    await expect(
+      tokenTable.locator('th:has-text("數值 (中文)"), th:has-text("Value (zh)")'),
+    ).toBeVisible();
+    await expect(
+      tokenTable.locator('th:has-text("數值 (英文)"), th:has-text("Value (en)")'),
+    ).toBeVisible();
+
+    // Verify row for {price.regular}
+    const regRow = tokenTable.locator('tr:has-text("{price.regular}")');
+    await expect(regRow).toBeVisible();
+    await expect(regRow).toContainText("HK$4,200");
+
+    // Click the row to open the edit popover
+    await regRow.click();
 
     // Verify popover opens
     const popover = page.locator('div[class*="fixed inset-0"]');
@@ -37,11 +50,13 @@ test.describe("Offering & Terms Token Variable System", () => {
     await valInput.fill("4500");
 
     // Save token value
-    await popover.locator('button:has-text("更新變數數值"), button:has-text("Save token value")').click();
+    await popover
+      .locator('button:has-text("更新變數數值"), button:has-text("Save token value")')
+      .click();
     await expect(popover).not.toBeVisible();
 
-    // Verify the badge updated to HK$4,500
-    await expect(regBadge).toContainText("HK$4,500");
+    // Verify the row updated to HK$4,500
+    await expect(regRow).toContainText("HK$4,500");
 
     // Verify public /faq reflects HK$4,500
     await page.goto("/faq");
@@ -50,6 +65,55 @@ test.describe("Offering & Terms Token Variable System", () => {
     // Verify public /llms.txt also reflects HK$4,500
     const llmsRes = await request.get("/llms.txt");
     expect(await llmsRes.text()).toContain("Regular price: HK$4,500");
+  });
+
+  test("offering & terms: displays master token table with token, values, and pages", async ({
+    page,
+  }) => {
+    await page.goto("/admin/offering");
+    await expect(page.locator('h1:has-text("落單需知與條款")')).toBeVisible();
+
+    // Verify master token table
+    const masterTable = page.locator("table").first();
+    await expect(masterTable).toBeVisible();
+
+    // Verify columns: Token, Value (zh), Value (en), Pages
+    await expect(masterTable.locator('th:has-text("Token")')).toBeVisible();
+    await expect(
+      masterTable.locator('th:has-text("數值 (中文)"), th:has-text("Value (zh)")'),
+    ).toBeVisible();
+    await expect(
+      masterTable.locator('th:has-text("數值 (英文)"), th:has-text("Value (en)")'),
+    ).toBeVisible();
+    await expect(
+      masterTable.locator('th:has-text("引用頁面"), th:has-text("Pages")'),
+    ).toBeVisible();
+
+    // Check row for {earlybird.quota}
+    const quotaRow = masterTable.locator('tr:has-text("{earlybird.quota}")');
+    await expect(quotaRow).toBeVisible();
+    await expect(quotaRow).toContainText("3");
+    await expect(quotaRow).toContainText("落單需知");
+    await expect(quotaRow).toContainText("常見問題");
+
+    // Click row to edit
+    await quotaRow.click();
+    const popover = page.locator('div[class*="fixed inset-0"]');
+    await expect(popover).toBeVisible();
+
+    const input = popover.locator('input[type="number"]');
+    await input.fill("5");
+    await popover
+      .locator('button:has-text("更新變數數值"), button:has-text("Save token value")')
+      .click();
+    await expect(popover).not.toBeVisible();
+
+    // Verify table updated
+    await expect(quotaRow).toContainText("5");
+
+    // Verify public /faq reflects 5
+    await page.goto("/faq");
+    expect(await page.textContent("body")).toContain("早鳥首 5 位");
   });
 
   test("public: interpolates custom question tokens without discarding custom wording", async ({
