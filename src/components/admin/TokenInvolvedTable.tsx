@@ -27,7 +27,7 @@ export function TokenInvolvedTable({
   const [activeToken, setActiveToken] = useState<TokenDefinition | null>(null);
 
   const combinedText = texts.filter(Boolean).join(" ");
-  const usedTokens = extractUsedTokens(combinedText);
+  const usedTokens = extractUsedTokens(combinedText, facts);
 
   if (usedTokens.length === 0) {
     return null;
@@ -41,8 +41,8 @@ export function TokenInvolvedTable({
         </span>
         <span className="font-ui text-[11px] text-ink-muted">
           {isEn
-            ? "Click any row to edit in Offering & terms"
-            : "點擊任一行可直接修改條款"}
+            ? "Click row to edit"
+            : "點擊任一行可直接修改"}
         </span>
       </div>
 
@@ -56,9 +56,6 @@ export function TokenInvolvedTable({
               </th>
               <th className="px-3 py-2 font-medium">
                 {isEn ? "Value (en)" : "數值 (英文)"}
-              </th>
-              <th className="px-3 py-2 text-right font-medium">
-                {isEn ? "Action" : "操作"}
               </th>
             </tr>
           </thead>
@@ -90,11 +87,6 @@ export function TokenInvolvedTable({
                   </td>
                   <td className="px-3 py-2 text-ink">{valZh}</td>
                   <td className="px-3 py-2 text-ink">{valEn}</td>
-                  <td className="px-3 py-2 text-right">
-                    <span className="text-[11px] text-brass-deep underline underline-offset-2 group-hover:text-ink">
-                      {isEn ? "Edit" : "編輯"}
-                    </span>
-                  </td>
                 </tr>
               );
             })}

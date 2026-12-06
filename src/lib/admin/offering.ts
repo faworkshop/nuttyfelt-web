@@ -96,6 +96,10 @@ export function parseOfferingFacts(raw: unknown): OfferingFacts {
     minorRevisions: Number(obj.minorRevisions) || OFFERING_FACTS.minorRevisions,
     delivery: getBilingualString("delivery", OFFERING_FACTS.delivery),
     payment: getBilingualString("payment", OFFERING_FACTS.payment),
+    customTokens:
+      obj.customTokens && typeof obj.customTokens === "object"
+        ? (obj.customTokens as Record<string, import("@/lib/offering").CustomTokenItem>)
+        : undefined,
   };
 }
 

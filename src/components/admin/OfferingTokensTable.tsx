@@ -2,12 +2,174 @@
 
 import { useLocale } from "next-intl";
 import { useState } from "react";
-import type { OfferingFacts } from "@/lib/offering";
+import { addCustomTokenAction } from "@/app/[locale]/admin/offering/actions";
+import type { CustomTokenItem, OfferingFacts } from "@/lib/offering";
 import {
-  OFFERING_TOKENS,
+  getAllTokens,
   type TokenDefinition,
 } from "@/lib/offering-tokens";
 import { TokenPopover } from "./TokenPopover";
+
+type AddTokenModalProps = {
+  onClose: () => void;
+  onAdded: (updatedFacts: OfferingFacts) => void;
+};
+
+function AddTokenModal({ onClose, onAdded }: AddTokenModalProps) {
+  const locale = useLocale();
+  const isEn = locale === "en";
+
+  const [key, setKey] = useState("");
+  const [labelZh, setLabelZh] = useState("");
+  const [labelEn, setLabelEn] = useState("");
+  const [valZh, setValZh] = useState("");
+  const [valEn, setValEn] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleAdd() {
+    setError(null);
+    const cleanKey = key.trim().replace(/^{|}$/g, "");
+    if (!cleanKey) {
+      setError(isEn ? "Token key is required." : "變數名稱不能為空。");
+      return;
+    }
+    if (!valZh.trim() || !valEn.trim()) {
+      setError(
+        isEn
+          ? "Both Chinese and English values are required."
+          : "必須填寫中文及英文數值。",
+      );
+      return;
+    }
+
+    setSaving(true);
+    try {
+      const item: CustomTokenItem = {
+        key: cleanKey,
+        labelZh: labelZh.trim() || cleanKey,
+        labelEn: labelEn.trim() || cleanKey,
+        valueZh: valZh.trim(),
+        valueEn: valEn.trim(),
+        pagesZh: ["自訂條款"],
+        pagesEn: ["Custom term"],
+      };
+
+      const res = await addCustomTokenAction(item);
+      if (!res.success) {
+        setError(res.errors?.join(" ") || "Failed to add token");
+      } else {
+        if (res.facts) onAdded(res.facts);
+        onClose();
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Error adding token");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4 backdrop-blur-xs">
+      <div className="w-full max-w-md rounded-md border border-line bg-paper p-6 shadow-xl">
+        <div className="flex items-center justify-between border-b border-line/60 pb-3">
+          <h3 className="font-display text-base text-ink">
+            {isEn ? "Add New Offering Token" : "新增條款變數"}
+          </h3>
+          <button
+            type="button"
+            className="text-ink-muted hover:text-ink"
+            onClick={onClose}
+          >
+            ✕
+          </button>
+        </div>
+
+        {error && (
+          <div className="mt-3 rounded border border-danger/40 bg-danger/10 p-2 font-ui text-xs text-danger">
+            {error}
+          </div>
+        )}
+
+        <div className="mt-4 space-y-3 font-ui text-xs">
+          <div className="field">
+            <label>{isEn ? "Token Key (e.g. deposit.notes)" : "變數代號 (例如 deposit.notes)"}</label>
+            <div className="flex items-center gap-1 font-mono text-sm">
+              <span className="text-brass-deep">{"{"}</span>
+              <input
+                type="text"
+                placeholder="custom.my_term"
+                value={key}
+                onChange={(e) => setKey(e.target.value)}
+                className="font-mono text-xs"
+              />
+              <span className="text-brass-deep">{"}"}</span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2">
+            <div className="field">
+              <label>{isEn ? "Label (zh)" : "中文說明標籤"}</label>
+              <input
+                type="text"
+                value={labelZh}
+                onChange={(e) => setLabelZh(e.target.value)}
+                placeholder="例如：訂金備註"
+              />
+            </div>
+            <div className="field">
+              <label>{isEn ? "Label (en)" : "英文說明標籤"}</label>
+              <input
+                type="text"
+                value={labelEn}
+                onChange={(e) => setLabelEn(e.target.value)}
+                placeholder="e.g. Deposit notes"
+              />
+            </div>
+          </div>
+
+          <div className="field">
+            <label>{isEn ? "Value (Chinese)" : "數值 (中文)"}</label>
+            <textarea
+              rows={2}
+              value={valZh}
+              onChange={(e) => setValZh(e.target.value)}
+              placeholder="中文條款數值或敘述"
+            />
+          </div>
+
+          <div className="field">
+            <label>{isEn ? "Value (English)" : "數值 (英文)"}</label>
+            <textarea
+              rows={2}
+              value={valEn}
+              onChange={(e) => setValEn(e.target.value)}
+              placeholder="English term value or description"
+            />
+          </div>
+        </div>
+
+        <div className="mt-6 flex justify-end gap-3 font-ui text-xs">
+          <button
+            type="button"
+            className="btn-secondary text-xs"
+            onClick={onClose}
+          >
+            {isEn ? "Cancel" : "取消"}
+          </button>
+          <button
+            type="button"
+            className="btn-primary text-xs"
+            disabled={saving}
+            onClick={() => void handleAdd()}
+          >
+            {saving ? (isEn ? "Adding…" : "新增中…") : isEn ? "Add token" : "確認新增"}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 type Props = {
   initialFacts: OfferingFacts;
@@ -23,9 +185,11 @@ export function OfferingTokensTable({
 
   const [facts, setFacts] = useState<OfferingFacts>(initialFacts);
   const [activeToken, setActiveToken] = useState<TokenDefinition | null>(null);
+  const [showAddModal, setShowAddModal] = useState(false);
   const [search, setSearch] = useState("");
 
-  const filteredTokens = OFFERING_TOKENS.filter((t) => {
+  const allTokens = getAllTokens(facts);
+  const filteredTokens = allTokens.filter((t) => {
     if (!search.trim()) return true;
     const q = search.toLowerCase();
     return (
@@ -49,14 +213,21 @@ export function OfferingTokensTable({
           </p>
         </div>
 
-        <div className="w-full sm:w-64">
+        <div className="flex items-center gap-3">
           <input
             type="text"
             placeholder={isEn ? "Filter tokens…" : "搜尋變數名稱…"}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full text-xs"
+            className="w-48 text-xs sm:w-64"
           />
+          <button
+            type="button"
+            className="btn-primary py-2 text-xs"
+            onClick={() => setShowAddModal(true)}
+          >
+            + {isEn ? "Add token" : "新增變數"}
+          </button>
         </div>
       </div>
 
@@ -74,9 +245,6 @@ export function OfferingTokensTable({
                 </th>
                 <th className="px-4 py-3 font-medium">
                   {isEn ? "Pages" : "引用頁面"}
-                </th>
-                <th className="px-4 py-3 text-right font-medium">
-                  {isEn ? "Action" : "操作"}
                 </th>
               </tr>
             </thead>
@@ -125,11 +293,6 @@ export function OfferingTokensTable({
                         ))}
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-right">
-                      <span className="text-xs text-brass-deep underline underline-offset-4 group-hover:text-ink">
-                        {isEn ? "Edit" : "編輯"}
-                      </span>
-                    </td>
                   </tr>
                 );
               })}
@@ -147,6 +310,16 @@ export function OfferingTokensTable({
             if (onFactsUpdated) onFactsUpdated(updated);
           }}
           onClose={() => setActiveToken(null)}
+        />
+      )}
+
+      {showAddModal && (
+        <AddTokenModal
+          onClose={() => setShowAddModal(false)}
+          onAdded={(updated) => {
+            setFacts(updated);
+            if (onFactsUpdated) onFactsUpdated(updated);
+          }}
         />
       )}
     </div>

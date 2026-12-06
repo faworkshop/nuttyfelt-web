@@ -214,6 +214,28 @@ export const TOKEN_MAP = new Map<string, TokenDefinition>(
 );
 
 /**
+ * Returns all tokens including custom tokens from offering facts.
+ */
+export function getAllTokens(facts?: OfferingFacts): TokenDefinition[] {
+  const list = [...OFFERING_TOKENS];
+  if (facts?.customTokens) {
+    for (const [k, ct] of Object.entries(facts.customTokens)) {
+      list.push({
+        key: ct.key || k,
+        labelZh: ct.labelZh || k,
+        labelEn: ct.labelEn || k,
+        field: `customTokens.${k}`,
+        type: "text",
+        pagesZh: ct.pagesZh || ["自訂條款"],
+        pagesEn: ct.pagesEn || ["Custom term"],
+        resolve: (_f, loc) => (loc === "en" ? ct.valueEn : ct.valueZh),
+      });
+    }
+  }
+  return list;
+}
+
+/**
  * Replaces any {token.key} in the text with its current resolved value from OfferingFacts.
  */
 export function resolveOfferingTokens(
@@ -232,7 +254,8 @@ export function resolveOfferingTokens(
       : facts.makingTime["zh-Hant"];
   result = result.replaceAll("{makingTime}", makingTimeVal);
 
-  for (const token of OFFERING_TOKENS) {
+  const allTokens = getAllTokens(facts);
+  for (const token of allTokens) {
     const val = token.resolve(facts, locale);
     result = result.replaceAll(`{${token.key}}`, val);
   }
@@ -243,10 +266,14 @@ export function resolveOfferingTokens(
 /**
  * Finds all tokens used in a string.
  */
-export function extractUsedTokens(text: string): TokenDefinition[] {
+export function extractUsedTokens(
+  text: string,
+  facts?: OfferingFacts,
+): TokenDefinition[] {
   if (!text) return [];
+  const all = getAllTokens(facts);
   const found: TokenDefinition[] = [];
-  for (const token of OFFERING_TOKENS) {
+  for (const token of all) {
     if (text.includes(`{${token.key}}`)) {
       found.push(token);
     }

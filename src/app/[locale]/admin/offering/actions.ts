@@ -2,11 +2,38 @@
 
 import { requireAdminPage } from "@/lib/admin/auth";
 import { getLiveOfferingFacts, saveOfferingFacts } from "@/lib/admin/offering";
-import type { OfferingFacts } from "@/lib/offering";
+import type { CustomTokenItem, OfferingFacts } from "@/lib/offering";
 
 export async function saveOfferingAction(facts: OfferingFacts) {
   await requireAdminPage();
   return await saveOfferingFacts(facts);
+}
+
+export async function addCustomTokenAction(token: CustomTokenItem) {
+  await requireAdminPage();
+  const current = await getLiveOfferingFacts();
+  const updated: OfferingFacts = { ...current };
+
+  const cleanKey = token.key.trim().replace(/^{|}$/g, "");
+  if (!cleanKey) {
+    return { success: false, errors: ["Token key cannot be empty."] };
+  }
+
+  const existingTokens = updated.customTokens
+    ? { ...updated.customTokens }
+    : {};
+  existingTokens[cleanKey] = {
+    key: cleanKey,
+    labelZh: token.labelZh.trim() || cleanKey,
+    labelEn: token.labelEn.trim() || cleanKey,
+    valueZh: token.valueZh.trim(),
+    valueEn: token.valueEn.trim(),
+    pagesZh: token.pagesZh?.length ? token.pagesZh : ["自訂條款"],
+    pagesEn: token.pagesEn?.length ? token.pagesEn : ["Custom term"],
+  };
+
+  updated.customTokens = existingTokens;
+  return await saveOfferingFacts(updated);
 }
 
 export async function updateOfferingTokenFieldAction(
@@ -17,6 +44,17 @@ export async function updateOfferingTokenFieldAction(
   await requireAdminPage();
   const current = await getLiveOfferingFacts();
   const updated: OfferingFacts = { ...current };
+
+  if (current.customTokens && current.customTokens[tokenKey]) {
+    const custom = { ...current.customTokens };
+    custom[tokenKey] = {
+      ...custom[tokenKey],
+      valueZh: valueZh.trim(),
+      valueEn: valueEn.trim(),
+    };
+    updated.customTokens = custom;
+    return await saveOfferingFacts(updated);
+  }
 
   switch (tokenKey) {
     case "price.regular": {

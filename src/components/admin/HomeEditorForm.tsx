@@ -7,8 +7,6 @@ import { Link } from "@/i18n/navigation";
 import type { HomePageData } from "@/lib/admin/page-content";
 import type { OfferingFacts } from "@/lib/offering";
 import { TokenInvolvedTable } from "./TokenInvolvedTable";
-import { TokenHelperBar } from "./TokenPopover";
-import { TokenTextPreview } from "./TokenTextPreview";
 
 type Props = {
   initialData: HomePageData;
@@ -397,23 +395,6 @@ export function HomeEditorForm({ initialData, initialFacts }: Props) {
               }
               required
             />
-            <TokenTextPreview
-              text={data.capacityQuoteZh}
-              facts={facts}
-              onSaved={setFacts}
-            />
-            <TokenHelperBar
-              facts={facts}
-              onInsertToken={(tok) =>
-                setData({
-                  ...data,
-                  capacityQuoteZh: data.capacityQuoteZh
-                    ? `${data.capacityQuoteZh} ${tok}`
-                    : tok,
-                })
-              }
-              onSaved={setFacts}
-            />
           </div>
           <div className="field">
             <label htmlFor="capacityQuoteEn">Capacity quote (English)</label>
@@ -425,23 +406,6 @@ export function HomeEditorForm({ initialData, initialFacts }: Props) {
                 setData({ ...data, capacityQuoteEn: e.target.value })
               }
               required
-            />
-            <TokenTextPreview
-              text={data.capacityQuoteEn}
-              facts={facts}
-              onSaved={setFacts}
-            />
-            <TokenHelperBar
-              facts={facts}
-              onInsertToken={(tok) =>
-                setData({
-                  ...data,
-                  capacityQuoteEn: data.capacityQuoteEn
-                    ? `${data.capacityQuoteEn} ${tok}`
-                    : tok,
-                })
-              }
-              onSaved={setFacts}
             />
           </div>
         </div>
