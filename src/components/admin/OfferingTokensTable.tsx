@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { addCustomTokenAction } from "@/app/[locale]/admin/offering/actions";
 import type { CustomTokenItem, OfferingFacts } from "@/lib/offering";
@@ -16,6 +16,7 @@ type AddTokenModalProps = {
 };
 
 function AddTokenModal({ onClose, onAdded }: AddTokenModalProps) {
+  const t = useTranslations("admin.tokens");
   const locale = useLocale();
   const isEn = locale === "en";
 
@@ -31,15 +32,11 @@ function AddTokenModal({ onClose, onAdded }: AddTokenModalProps) {
     setError(null);
     const cleanKey = key.trim().replace(/^{|}$/g, "");
     if (!cleanKey) {
-      setError(isEn ? "Token key is required." : "變數名稱不能為空。");
+      setError(t("errKeyReq"));
       return;
     }
     if (!valZh.trim() || !valEn.trim()) {
-      setError(
-        isEn
-          ? "Both Chinese and English values are required."
-          : "必須填寫中文及英文數值。",
-      );
+      setError(t("errValReq"));
       return;
     }
 
@@ -74,7 +71,7 @@ function AddTokenModal({ onClose, onAdded }: AddTokenModalProps) {
       <div className="w-full max-w-md rounded-md border border-line bg-paper p-6 shadow-xl">
         <div className="flex items-center justify-between border-b border-line/60 pb-3">
           <h3 className="font-display text-base text-ink">
-            {isEn ? "Add New Offering Token" : "新增條款變數"}
+            {t("addModalTitle")}
           </h3>
           <button
             type="button"
@@ -93,7 +90,7 @@ function AddTokenModal({ onClose, onAdded }: AddTokenModalProps) {
 
         <div className="mt-4 space-y-3 font-ui text-xs">
           <div className="field">
-            <label>{isEn ? "Token Key (e.g. deposit.notes)" : "變數代號 (例如 deposit.notes)"}</label>
+            <label>{t("tokenKeyLabel")}</label>
             <div className="flex items-center gap-1 font-mono text-sm">
               <span className="text-brass-deep">{"{"}</span>
               <input
@@ -109,16 +106,16 @@ function AddTokenModal({ onClose, onAdded }: AddTokenModalProps) {
 
           <div className="grid grid-cols-2 gap-2">
             <div className="field">
-              <label>{isEn ? "Label (zh)" : "中文說明標籤"}</label>
+              <label>{t("labelZh")}</label>
               <input
                 type="text"
                 value={labelZh}
                 onChange={(e) => setLabelZh(e.target.value)}
-                placeholder="例如：訂金備註"
+                placeholder={isEn ? "e.g. Deposit notes" : "例如：訂金備註"}
               />
             </div>
             <div className="field">
-              <label>{isEn ? "Label (en)" : "英文說明標籤"}</label>
+              <label>{t("labelEn")}</label>
               <input
                 type="text"
                 value={labelEn}
@@ -129,17 +126,17 @@ function AddTokenModal({ onClose, onAdded }: AddTokenModalProps) {
           </div>
 
           <div className="field">
-            <label>{isEn ? "Value (Chinese)" : "數值 (中文)"}</label>
+            <label>{t("valZhLabel")}</label>
             <textarea
               rows={2}
               value={valZh}
               onChange={(e) => setValZh(e.target.value)}
-              placeholder="中文條款數值或敘述"
+              placeholder={isEn ? "Chinese term value or description" : "中文條款數值或敘述"}
             />
           </div>
 
           <div className="field">
-            <label>{isEn ? "Value (English)" : "數值 (英文)"}</label>
+            <label>{t("valEnLabel")}</label>
             <textarea
               rows={2}
               value={valEn}
@@ -155,7 +152,7 @@ function AddTokenModal({ onClose, onAdded }: AddTokenModalProps) {
             className="btn-secondary text-xs"
             onClick={onClose}
           >
-            {isEn ? "Cancel" : "取消"}
+            {t("cancel")}
           </button>
           <button
             type="button"
@@ -163,7 +160,7 @@ function AddTokenModal({ onClose, onAdded }: AddTokenModalProps) {
             disabled={saving}
             onClick={() => void handleAdd()}
           >
-            {saving ? (isEn ? "Adding…" : "新增中…") : isEn ? "Add token" : "確認新增"}
+            {saving ? t("adding") : t("confirmAdd")}
           </button>
         </div>
       </div>
@@ -180,6 +177,7 @@ export function OfferingTokensTable({
   initialFacts,
   onFactsUpdated,
 }: Props) {
+  const t = useTranslations("admin.tokens");
   const locale = useLocale();
   const isEn = locale === "en";
 
@@ -189,13 +187,13 @@ export function OfferingTokensTable({
   const [search, setSearch] = useState("");
 
   const allTokens = getAllTokens(facts);
-  const filteredTokens = allTokens.filter((t) => {
+  const filteredTokens = allTokens.filter((token) => {
     if (!search.trim()) return true;
     const q = search.toLowerCase();
     return (
-      t.key.toLowerCase().includes(q) ||
-      t.labelZh.toLowerCase().includes(q) ||
-      t.labelEn.toLowerCase().includes(q)
+      token.key.toLowerCase().includes(q) ||
+      token.labelZh.toLowerCase().includes(q) ||
+      token.labelEn.toLowerCase().includes(q)
     );
   });
 
@@ -204,19 +202,17 @@ export function OfferingTokensTable({
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="font-display text-xl text-ink">
-            {isEn ? "Offering & Terms Token Values" : "落單需知與條款變數總覽"}
+            {t("masterTitle")}
           </h2>
           <p className="mt-1 font-ui text-xs text-ink-muted">
-            {isEn
-              ? "All dynamic offering facts across Nuttyfelt. Click any row to edit its value and sync all referencing pages."
-              : "Nuttyfelt 全站條款與規格變數。點擊任一行即可編輯數值，全站引用頁面將即時同步更新。"}
+            {t("masterSubtitle")}
           </p>
         </div>
 
         <div className="flex items-center gap-3">
           <input
             type="text"
-            placeholder={isEn ? "Filter tokens…" : "搜尋變數名稱…"}
+            placeholder={t("searchPlaceholder")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="w-48 text-xs sm:w-64"
@@ -226,7 +222,7 @@ export function OfferingTokensTable({
             className="btn-primary py-2 text-xs"
             onClick={() => setShowAddModal(true)}
           >
-            + {isEn ? "Add token" : "新增變數"}
+            + {t("addToken")}
           </button>
         </div>
       </div>
@@ -236,16 +232,10 @@ export function OfferingTokensTable({
           <table className="w-full text-left font-ui text-sm">
             <thead>
               <tr className="border-b border-line bg-mist/30 text-ink-muted">
-                <th className="px-4 py-3 font-medium">Token</th>
-                <th className="px-4 py-3 font-medium">
-                  {isEn ? "Value (zh)" : "數值 (中文)"}
-                </th>
-                <th className="px-4 py-3 font-medium">
-                  {isEn ? "Value (en)" : "數值 (英文)"}
-                </th>
-                <th className="px-4 py-3 font-medium">
-                  {isEn ? "Pages" : "引用頁面"}
-                </th>
+                <th className="px-4 py-3 font-medium">{t("token")}</th>
+                <th className="px-4 py-3 font-medium">{t("valZh")}</th>
+                <th className="px-4 py-3 font-medium">{t("valEn")}</th>
+                <th className="px-4 py-3 font-medium">{t("pages")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line/60">

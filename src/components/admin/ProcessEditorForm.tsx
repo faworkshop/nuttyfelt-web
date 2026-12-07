@@ -101,11 +101,11 @@ export function ProcessEditorForm({
     setSuccess(false);
 
     if (!data.titleZh.trim() || !data.titleEn.trim()) {
-      setError("Title is required in both Chinese and English.");
+      setError(t("errTitleReq"));
       return;
     }
     if (!data.ledeZh.trim() || !data.ledeEn.trim()) {
-      setError("Lede is required in both Chinese and English.");
+      setError(t("errLedeReq"));
       return;
     }
 
@@ -123,6 +123,8 @@ export function ProcessEditorForm({
       setSaving(false);
     }
   }
+
+  const photoTitles = [t("craftPhoto1"), t("craftPhoto2"), t("craftPhoto3")];
 
   return (
     <form className="space-y-8" noValidate onSubmit={handleSubmit}>
@@ -151,10 +153,10 @@ export function ProcessEditorForm({
 
       {/* Titles */}
       <section className="rounded-md border border-line bg-paper p-5 sm:p-6">
-        <h3 className="font-display text-base text-ink">Page title</h3>
+        <h3 className="font-display text-base text-ink">{t("headerCopy")}</h3>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div className="field">
-            <label htmlFor="titleZh">Title (Chinese)</label>
+            <label htmlFor="titleZh">{t("titleZh")}</label>
             <input
               id="titleZh"
               type="text"
@@ -164,7 +166,7 @@ export function ProcessEditorForm({
             />
           </div>
           <div className="field">
-            <label htmlFor="titleEn">Title (English)</label>
+            <label htmlFor="titleEn">{t("titleEn")}</label>
             <input
               id="titleEn"
               type="text"
@@ -178,10 +180,10 @@ export function ProcessEditorForm({
 
       {/* Lede */}
       <section className="rounded-md border border-line bg-paper p-5 sm:p-6">
-        <h3 className="font-display text-base text-ink">Introduction / Lede</h3>
+        <h3 className="font-display text-base text-ink">{t("introLede")}</h3>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div className="field">
-            <label htmlFor="ledeZh">Lede (Chinese)</label>
+            <label htmlFor="ledeZh">{t("ledeZh")}</label>
             <textarea
               id="ledeZh"
               rows={3}
@@ -191,7 +193,7 @@ export function ProcessEditorForm({
             />
           </div>
           <div className="field">
-            <label htmlFor="ledeEn">Lede (English)</label>
+            <label htmlFor="ledeEn">{t("ledeEn")}</label>
             <textarea
               id="ledeEn"
               rows={3}
@@ -212,15 +214,12 @@ export function ProcessEditorForm({
       {/* Section Headings & CTA */}
       <section className="rounded-md border border-line bg-paper p-5 sm:p-6">
         <h3 className="font-display text-base text-ink">
-          Section headings &amp; CTA button
+          {t("sectionHeadings")}
         </h3>
-        <p className="mt-1 font-ui text-xs text-ink-muted">
-          Customize the headings for the three core sections and the primary booking action.
-        </p>
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div className="field">
-            <label htmlFor="priceSectionTitleZh">Price section heading (Chinese)</label>
+            <label htmlFor="priceSectionTitleZh">{t("priceHeadingZh")}</label>
             <input
               id="priceSectionTitleZh"
               type="text"
@@ -232,7 +231,7 @@ export function ProcessEditorForm({
             />
           </div>
           <div className="field">
-            <label htmlFor="priceSectionTitleEn">Price section heading (English)</label>
+            <label htmlFor="priceSectionTitleEn">{t("priceHeadingEn")}</label>
             <input
               id="priceSectionTitleEn"
               type="text"
@@ -247,7 +246,7 @@ export function ProcessEditorForm({
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div className="field">
-            <label htmlFor="timingSectionTitleZh">Timing section heading (Chinese)</label>
+            <label htmlFor="timingSectionTitleZh">{t("timingHeadingZh")}</label>
             <input
               id="timingSectionTitleZh"
               type="text"
@@ -259,7 +258,7 @@ export function ProcessEditorForm({
             />
           </div>
           <div className="field">
-            <label htmlFor="timingSectionTitleEn">Timing section heading (English)</label>
+            <label htmlFor="timingSectionTitleEn">{t("timingHeadingEn")}</label>
             <input
               id="timingSectionTitleEn"
               type="text"
@@ -274,7 +273,7 @@ export function ProcessEditorForm({
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div className="field">
-            <label htmlFor="revisionsSectionTitleZh">Revisions section heading (Chinese)</label>
+            <label htmlFor="revisionsSectionTitleZh">{t("revisionsHeadingZh")}</label>
             <input
               id="revisionsSectionTitleZh"
               type="text"
@@ -286,7 +285,7 @@ export function ProcessEditorForm({
             />
           </div>
           <div className="field">
-            <label htmlFor="revisionsSectionTitleEn">Revisions section heading (English)</label>
+            <label htmlFor="revisionsSectionTitleEn">{t("revisionsHeadingEn")}</label>
             <input
               id="revisionsSectionTitleEn"
               type="text"
@@ -301,7 +300,7 @@ export function ProcessEditorForm({
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div className="field">
-            <label htmlFor="ctaTextZh">Booking CTA button (Chinese)</label>
+            <label htmlFor="ctaTextZh">{t("bookingCtaZh")}</label>
             <input
               id="ctaTextZh"
               type="text"
@@ -313,7 +312,7 @@ export function ProcessEditorForm({
             />
           </div>
           <div className="field">
-            <label htmlFor="ctaTextEn">Booking CTA button (English)</label>
+            <label htmlFor="ctaTextEn">{t("bookingCtaEn")}</label>
             <input
               id="ctaTextEn"
               type="text"
@@ -345,62 +344,74 @@ export function ProcessEditorForm({
       {/* 3 Craftsmanship Photos */}
       <section className="rounded-md border border-line bg-paper p-5 sm:p-6">
         <h3 className="font-display text-base text-ink">
-          Craftsmanship gallery photos (3)
+          {t("craftPhotos")}
         </h3>
-        <p className="mt-1 font-ui text-xs text-ink-muted">
-          Studio process photos displayed at the bottom of the Process page.
-        </p>
 
-        <div className="mt-6 grid gap-6 sm:grid-cols-3">
-          {[0, 1, 2].map((idx) => (
+        <div className="mt-6 space-y-6 divide-y divide-line/60">
+          {data.photos.map((photo, idx) => (
             <div
               key={idx}
-              className="flex flex-col gap-3 rounded-md border border-line/60 bg-mist/20 p-3"
+              className={`flex flex-col gap-6 sm:flex-row ${
+                idx > 0 ? "pt-6" : ""
+              }`}
             >
-              <div className="photo-frame aspect-4/3 overflow-hidden rounded border border-line bg-paper">
+              <div className="photo-frame aspect-4/3 w-full overflow-hidden rounded-md border border-line bg-mist/20 sm:w-48">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={photoUrls[idx]}
-                  alt={`Process photo ${idx + 1}`}
+                  alt={photo.altEn || "Craft preview"}
                   className="h-full w-full object-cover"
                 />
               </div>
 
-              <label className="btn-secondary inline-flex cursor-pointer justify-center text-xs">
-                <span>
-                  {uploadingIndex === idx ? t("uploading") : t("photoUpload")}
-                </span>
-                <input
-                  type="file"
-                  accept="image/jpeg,image/png,image/webp"
-                  className="sr-only"
-                  disabled={uploadingIndex !== null}
-                  onChange={(e) => {
-                    const f = e.target.files?.[0];
-                    if (f) void handlePhotoUpload(idx, f);
-                  }}
-                />
-              </label>
+              <div className="flex-1 space-y-3">
+                <div className="flex items-center justify-between">
+                  <h4 className="font-ui text-sm font-medium text-ink">
+                    {photoTitles[idx]}
+                  </h4>
+                  <label className="btn-secondary inline-flex cursor-pointer text-xs">
+                    <span>
+                      {uploadingIndex === idx ? t("uploading") : t("photoUpload")}
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      className="sr-only"
+                      disabled={uploadingIndex !== null}
+                      onChange={(e) => {
+                        const f = e.target.files?.[0];
+                        if (f) void handlePhotoUpload(idx, f);
+                      }}
+                    />
+                  </label>
+                </div>
 
-              <div className="field mt-2">
-                <label className="text-xs">Alt text (Chinese)</label>
-                <input
-                  type="text"
-                  value={data.photos[idx]?.altZh ?? ""}
-                  onChange={(e) =>
-                    handleAltChange(idx, "altZh", e.target.value)
-                  }
-                />
-              </div>
-              <div className="field">
-                <label className="text-xs">Alt text (English)</label>
-                <input
-                  type="text"
-                  value={data.photos[idx]?.altEn ?? ""}
-                  onChange={(e) =>
-                    handleAltChange(idx, "altEn", e.target.value)
-                  }
-                />
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="field">
+                    <label className="text-xs">Alt text (Chinese)</label>
+                    <input
+                      type="text"
+                      value={photo.altZh}
+                      onChange={(e) =>
+                        handleAltChange(idx, "altZh", e.target.value)
+                      }
+                      className="text-xs"
+                      required
+                    />
+                  </div>
+                  <div className="field">
+                    <label className="text-xs">Alt text (English)</label>
+                    <input
+                      type="text"
+                      value={photo.altEn}
+                      onChange={(e) =>
+                        handleAltChange(idx, "altEn", e.target.value)
+                      }
+                      className="text-xs"
+                      required
+                    />
+                  </div>
+                </div>
               </div>
             </div>
           ))}

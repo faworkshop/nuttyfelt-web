@@ -51,7 +51,7 @@ export default async function AdminHomePage() {
         <Suspense
           fallback={
             <div className="p-8 text-center font-ui text-sm text-ink-muted">
-              載入中…
+              {t("loading")}
             </div>
           }
         >

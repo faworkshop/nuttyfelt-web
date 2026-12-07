@@ -31,7 +31,7 @@ test.describe("Comprehensive Page Content Management", () => {
     await ledeEn.fill("");
     await page.click('button:has-text("儲存變更")');
     await expect(
-      page.locator('text="Hero lede is required in both Chinese and English."'),
+      page.getByText(/引言必須填寫中文及英文|Lede is required/),
     ).toBeVisible();
 
     // Fill valid update
@@ -87,7 +87,7 @@ test.describe("Comprehensive Page Content Management", () => {
     await ledeEn.fill("");
     await page.click('button:has-text("儲存變更")');
     await expect(
-      page.locator('text="Lede is required in both Chinese and English."'),
+      page.getByText(/引言必須填寫中文及英文|Lede is required/),
     ).toBeVisible();
 
     // Fill valid update
