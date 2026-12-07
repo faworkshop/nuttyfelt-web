@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import type { OfferingFacts } from "@/lib/offering";
 import {
@@ -22,6 +22,7 @@ export function TokenInvolvedTable({
   onSaved,
   title,
 }: Props) {
+  const t = useTranslations("admin.tokens");
   const locale = useLocale();
   const isEn = locale === "en";
   const [activeToken, setActiveToken] = useState<TokenDefinition | null>(null);
@@ -37,12 +38,10 @@ export function TokenInvolvedTable({
     <div className="mt-3 overflow-hidden rounded border border-line/70 bg-paper">
       <div className="flex items-center justify-between border-b border-line/60 bg-mist/30 px-3 py-1.5">
         <span className="font-ui text-xs font-medium text-ink">
-          {title || (isEn ? "Involved Offering Tokens" : "涉及條款變數")}
+          {title || t("tableTitle")}
         </span>
         <span className="font-ui text-[11px] text-ink-muted">
-          {isEn
-            ? "Click row to edit"
-            : "點擊任一行可直接修改"}
+          {t("tableHint")}
         </span>
       </div>
 
@@ -50,13 +49,9 @@ export function TokenInvolvedTable({
         <table className="w-full text-left font-ui text-xs">
           <thead>
             <tr className="border-b border-line/50 bg-mist/10 text-ink-muted">
-              <th className="px-3 py-2 font-medium">Token</th>
-              <th className="px-3 py-2 font-medium">
-                {isEn ? "Value (zh)" : "數值 (中文)"}
-              </th>
-              <th className="px-3 py-2 font-medium">
-                {isEn ? "Value (en)" : "數值 (英文)"}
-              </th>
+              <th className="px-3 py-2 font-medium">{t("token")}</th>
+              <th className="px-3 py-2 font-medium">{t("valZh")}</th>
+              <th className="px-3 py-2 font-medium">{t("valEn")}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-line/40">

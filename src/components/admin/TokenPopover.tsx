@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { updateOfferingTokenFieldAction } from "@/app/[locale]/admin/offering/actions";
 import type { OfferingFacts } from "@/lib/offering";
@@ -22,6 +22,7 @@ export function TokenPopover({
   onSaved,
   onClose,
 }: TokenPopoverProps) {
+  const t = useTranslations("admin.tokens");
   const locale = useLocale();
   const isEn = locale === "en";
 
@@ -156,9 +157,7 @@ export function TokenPopover({
           {isBilingual ? (
             <>
               <div className="field">
-                <label className="text-xs">
-                  {isEn ? "Chinese value" : "中文數值"}
-                </label>
+                <label className="text-xs">{t("valZhLabel")}</label>
                 <textarea
                   rows={2}
                   value={valZh}
@@ -167,9 +166,7 @@ export function TokenPopover({
                 />
               </div>
               <div className="field">
-                <label className="text-xs">
-                  {isEn ? "English value" : "英文數值"}
-                </label>
+                <label className="text-xs">{t("valEnLabel")}</label>
                 <textarea
                   rows={2}
                   value={valEn}
@@ -196,9 +193,7 @@ export function TokenPopover({
           )}
 
           <p className="text-xs text-ink-muted">
-            {isEn
-              ? "Saving updates this field in Offering & terms immediately across all pages."
-              : "儲存後會即時同步更新「落單需知與條款」及全站相關頁面。"}
+            {t("popoverNote")}
           </p>
         </div>
 
@@ -208,7 +203,7 @@ export function TokenPopover({
             className="btn-secondary text-xs"
             onClick={onClose}
           >
-            {isEn ? "Cancel" : "取消"}
+            {t("cancel")}
           </button>
           <button
             type="button"
@@ -216,7 +211,7 @@ export function TokenPopover({
             disabled={saving}
             onClick={() => void handleSave()}
           >
-            {saving ? (isEn ? "Saving…" : "儲存中…") : isEn ? "Save token value" : "更新變數數值"}
+            {saving ? t("saving") : t("saveToken")}
           </button>
         </div>
       </div>

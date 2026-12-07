@@ -83,19 +83,19 @@ export function HaloEditorForm({
     setSuccess(false);
 
     if (!data.titleZh.trim() || !data.titleEn.trim()) {
-      setError("Title is required in both Chinese and English.");
+      setError(t("errTitleReq"));
       return;
     }
     if (!data.ledeZh.trim() || !data.ledeEn.trim()) {
-      setError("Lede is required in both Chinese and English.");
+      setError(t("errLedeReq"));
       return;
     }
     if (!data.body1Zh.trim() || !data.body1En.trim()) {
-      setError("Paragraph 1 is required in both Chinese and English.");
+      setError(t("errBodyReq"));
       return;
     }
     if (!data.body2Zh.trim() || !data.body2En.trim()) {
-      setError("Paragraph 2 is required in both Chinese and English.");
+      setError(t("errBodyReq"));
       return;
     }
 
@@ -141,12 +141,14 @@ export function HaloEditorForm({
 
       {/* Banner & Display photos */}
       <section className="rounded-md border border-line bg-paper p-5 sm:p-6">
-        <h3 className="font-display text-base text-ink">Photography</h3>
+        <h3 className="font-display text-base text-ink">
+          {t("haloDesc")}
+        </h3>
         <div className="mt-4 grid gap-6 sm:grid-cols-2">
           {/* Banner */}
           <div className="flex flex-col gap-3 rounded-md border border-line/60 bg-mist/20 p-4">
             <span className="font-ui text-xs font-medium text-ink">
-              Top hero banner
+              {t("photoBanner")}
             </span>
             <div className="photo-frame aspect-16/9 overflow-hidden rounded border border-line bg-paper">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -176,9 +178,9 @@ export function HaloEditorForm({
           {/* Display */}
           <div className="flex flex-col gap-3 rounded-md border border-line/60 bg-mist/20 p-4">
             <span className="font-ui text-xs font-medium text-ink">
-              Easel display photo
+              {t("photoDisplay")}
             </span>
-            <div className="photo-frame aspect-4/5 overflow-hidden rounded border border-line bg-paper">
+            <div className="photo-frame aspect-16/9 overflow-hidden rounded border border-line bg-paper">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={displayUrl}
@@ -209,10 +211,10 @@ export function HaloEditorForm({
 
       {/* Titles */}
       <section className="rounded-md border border-line bg-paper p-5 sm:p-6">
-        <h3 className="font-display text-base text-ink">Page title</h3>
+        <h3 className="font-display text-base text-ink">{t("headerCopy")}</h3>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div className="field">
-            <label htmlFor="titleZh">Title (Chinese)</label>
+            <label htmlFor="titleZh">{t("titleZh")}</label>
             <input
               id="titleZh"
               type="text"
@@ -222,7 +224,7 @@ export function HaloEditorForm({
             />
           </div>
           <div className="field">
-            <label htmlFor="titleEn">Title (English)</label>
+            <label htmlFor="titleEn">{t("titleEn")}</label>
             <input
               id="titleEn"
               type="text"
@@ -236,10 +238,10 @@ export function HaloEditorForm({
 
       {/* Lede */}
       <section className="rounded-md border border-line bg-paper p-5 sm:p-6">
-        <h3 className="font-display text-base text-ink">Introduction / Lede</h3>
+        <h3 className="font-display text-base text-ink">{t("introLede")}</h3>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div className="field">
-            <label htmlFor="ledeZh">Lede (Chinese)</label>
+            <label htmlFor="ledeZh">{t("ledeZh")}</label>
             <textarea
               id="ledeZh"
               rows={3}
@@ -249,7 +251,7 @@ export function HaloEditorForm({
             />
           </div>
           <div className="field">
-            <label htmlFor="ledeEn">Lede (English)</label>
+            <label htmlFor="ledeEn">{t("ledeEn")}</label>
             <textarea
               id="ledeEn"
               rows={3}
@@ -263,10 +265,10 @@ export function HaloEditorForm({
 
       {/* Paragraph 1 */}
       <section className="rounded-md border border-line bg-paper p-5 sm:p-6">
-        <h3 className="font-display text-base text-ink">Paragraph 1</h3>
+        <h3 className="font-display text-base text-ink">{t("paragraph1")}</h3>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div className="field">
-            <label htmlFor="body1Zh">Paragraph 1 (Chinese)</label>
+            <label htmlFor="body1Zh">{t("paragraph1Zh")}</label>
             <textarea
               id="body1Zh"
               rows={3}
@@ -276,7 +278,7 @@ export function HaloEditorForm({
             />
           </div>
           <div className="field">
-            <label htmlFor="body1En">Paragraph 1 (English)</label>
+            <label htmlFor="body1En">{t("paragraph1En")}</label>
             <textarea
               id="body1En"
               rows={3}
@@ -290,10 +292,10 @@ export function HaloEditorForm({
 
       {/* Paragraph 2 */}
       <section className="rounded-md border border-line bg-paper p-5 sm:p-6">
-        <h3 className="font-display text-base text-ink">Paragraph 2</h3>
+        <h3 className="font-display text-base text-ink">{t("paragraph2")}</h3>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div className="field">
-            <label htmlFor="body2Zh">Paragraph 2 (Chinese)</label>
+            <label htmlFor="body2Zh">{t("paragraph2Zh")}</label>
             <textarea
               id="body2Zh"
               rows={3}
@@ -303,7 +305,7 @@ export function HaloEditorForm({
             />
           </div>
           <div className="field">
-            <label htmlFor="body2En">Paragraph 2 (English)</label>
+            <label htmlFor="body2En">{t("paragraph2En")}</label>
             <textarea
               id="body2En"
               rows={3}

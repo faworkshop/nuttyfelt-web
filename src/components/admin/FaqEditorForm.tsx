@@ -68,22 +68,18 @@ export function FaqEditorForm({ initialData, initialFacts }: Props) {
     setSuccess(false);
 
     if (!data.titleZh.trim() || !data.titleEn.trim()) {
-      setError("Page title is required in both Chinese and English.");
+      setError(t("errTitleReq"));
       return;
     }
     if (!data.ledeZh.trim() || !data.ledeEn.trim()) {
-      setError("Page lede is required in both Chinese and English.");
+      setError(t("errLedeReq"));
       return;
     }
 
     for (let i = 0; i < data.items.length; i++) {
       const it = data.items[i];
-      if (!it.qZh.trim() || !it.qEn.trim()) {
-        setError(`Question #${i + 1} must be filled in both Chinese and English.`);
-        return;
-      }
-      if (!it.aZh.trim() || !it.aEn.trim()) {
-        setError(`Answer #${i + 1} must be filled in both Chinese and English.`);
+      if (!it.qZh.trim() || !it.qEn.trim() || !it.aZh.trim() || !it.aEn.trim()) {
+        setError(t("errQuestionsReq"));
         return;
       }
     }
@@ -121,7 +117,7 @@ export function FaqEditorForm({ initialData, initialFacts }: Props) {
         <div>
           <h2 className="font-display text-xl text-ink">{t("faqTitle")}</h2>
           <p className="mt-1 font-ui text-xs text-ink-muted">
-            Customize FAQ header and all questions. Embed tokens like {"{price.regular}"} to automatically keep pricing and terms in sync. Click any token badge to edit its value directly.
+            {t("faqDescTip")}
           </p>
         </div>
         <Link
@@ -135,10 +131,10 @@ export function FaqEditorForm({ initialData, initialFacts }: Props) {
 
       {/* Page Title & Lede */}
       <section className="rounded-md border border-line bg-paper p-5 sm:p-6">
-        <h3 className="font-display text-base text-ink">Header copy</h3>
+        <h3 className="font-display text-base text-ink">{t("headerCopy")}</h3>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div className="field">
-            <label htmlFor="faqTitleZh">Title (Chinese)</label>
+            <label htmlFor="faqTitleZh">{t("titleZh")}</label>
             <input
               id="faqTitleZh"
               type="text"
@@ -148,7 +144,7 @@ export function FaqEditorForm({ initialData, initialFacts }: Props) {
             />
           </div>
           <div className="field">
-            <label htmlFor="faqTitleEn">Title (English)</label>
+            <label htmlFor="faqTitleEn">{t("titleEn")}</label>
             <input
               id="faqTitleEn"
               type="text"
@@ -161,7 +157,7 @@ export function FaqEditorForm({ initialData, initialFacts }: Props) {
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div className="field">
-            <label htmlFor="faqLedeZh">Lede (Chinese)</label>
+            <label htmlFor="faqLedeZh">{t("ledeZh")}</label>
             <textarea
               id="faqLedeZh"
               rows={2}
@@ -171,7 +167,7 @@ export function FaqEditorForm({ initialData, initialFacts }: Props) {
             />
           </div>
           <div className="field">
-            <label htmlFor="faqLedeEn">Lede (English)</label>
+            <label htmlFor="faqLedeEn">{t("ledeEn")}</label>
             <textarea
               id="faqLedeEn"
               rows={2}

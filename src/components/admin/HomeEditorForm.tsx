@@ -27,15 +27,15 @@ export function HomeEditorForm({ initialData, initialFacts }: Props) {
     setSuccess(false);
 
     if (!data.headlineZh.trim() || !data.headlineEn.trim()) {
-      setError("Headline is required in both Chinese and English.");
+      setError(t("errHeadlineReq"));
       return;
     }
     if (!data.ledeZh.trim() || !data.ledeEn.trim()) {
-      setError("Hero lede is required in both Chinese and English.");
+      setError(t("errLedeReq"));
       return;
     }
     if (!data.howTitleZh.trim() || !data.howTitleEn.trim()) {
-      setError("Process section title is required in both Chinese and English.");
+      setError(t("errTitleReq"));
       return;
     }
 
@@ -81,14 +81,14 @@ export function HomeEditorForm({ initialData, initialFacts }: Props) {
 
       {/* 1. Hero headline and lede */}
       <section className="rounded-md border border-line bg-paper p-5 sm:p-6">
-        <h3 className="font-display text-base text-ink">Hero section</h3>
+        <h3 className="font-display text-base text-ink">{t("heroSection")}</h3>
         <p className="mt-1 font-ui text-xs text-ink-muted">
-          Headline and introductory paragraph at the top of the Home page.
+          {t("heroDesc")}
         </p>
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div className="field">
-            <label htmlFor="headlineZh">Headline (Chinese)</label>
+            <label htmlFor="headlineZh">{t("headlineZh")}</label>
             <input
               id="headlineZh"
               type="text"
@@ -100,7 +100,7 @@ export function HomeEditorForm({ initialData, initialFacts }: Props) {
             />
           </div>
           <div className="field">
-            <label htmlFor="headlineEn">Headline (English)</label>
+            <label htmlFor="headlineEn">{t("headlineEn")}</label>
             <input
               id="headlineEn"
               type="text"
@@ -115,7 +115,7 @@ export function HomeEditorForm({ initialData, initialFacts }: Props) {
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div className="field">
-            <label htmlFor="ledeZh">Lede (Chinese)</label>
+            <label htmlFor="ledeZh">{t("ledeZh")}</label>
             <textarea
               id="ledeZh"
               rows={3}
@@ -125,7 +125,7 @@ export function HomeEditorForm({ initialData, initialFacts }: Props) {
             />
           </div>
           <div className="field">
-            <label htmlFor="ledeEn">Lede (English)</label>
+            <label htmlFor="ledeEn">{t("ledeEn")}</label>
             <textarea
               id="ledeEn"
               rows={3}
@@ -138,7 +138,7 @@ export function HomeEditorForm({ initialData, initialFacts }: Props) {
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div className="field">
-            <label htmlFor="ctaPrimaryZh">Primary CTA button (Chinese)</label>
+            <label htmlFor="ctaPrimaryZh">{t("ctaPrimaryZh")}</label>
             <input
               id="ctaPrimaryZh"
               type="text"
@@ -150,7 +150,7 @@ export function HomeEditorForm({ initialData, initialFacts }: Props) {
             />
           </div>
           <div className="field">
-            <label htmlFor="ctaPrimaryEn">Primary CTA button (English)</label>
+            <label htmlFor="ctaPrimaryEn">{t("ctaPrimaryEn")}</label>
             <input
               id="ctaPrimaryEn"
               type="text"
@@ -165,7 +165,7 @@ export function HomeEditorForm({ initialData, initialFacts }: Props) {
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div className="field">
-            <label htmlFor="ctaSecondaryZh">Secondary CTA button (Chinese)</label>
+            <label htmlFor="ctaSecondaryZh">{t("ctaSecondaryZh")}</label>
             <input
               id="ctaSecondaryZh"
               type="text"
@@ -177,7 +177,7 @@ export function HomeEditorForm({ initialData, initialFacts }: Props) {
             />
           </div>
           <div className="field">
-            <label htmlFor="ctaSecondaryEn">Secondary CTA button (English)</label>
+            <label htmlFor="ctaSecondaryEn">{t("ctaSecondaryEn")}</label>
             <input
               id="ctaSecondaryEn"
               type="text"
@@ -200,15 +200,15 @@ export function HomeEditorForm({ initialData, initialFacts }: Props) {
       {/* 2. Process Section */}
       <section className="rounded-md border border-line bg-paper p-5 sm:p-6">
         <h3 className="font-display text-base text-ink">
-          Process 3-step section
+          {t("processSection")}
         </h3>
         <p className="mt-1 font-ui text-xs text-ink-muted">
-          How it works title, narrative, and individual step labels.
+          {t("processSectionDesc")}
         </p>
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div className="field">
-            <label htmlFor="howTitleZh">Section title (Chinese)</label>
+            <label htmlFor="howTitleZh">{t("howTitleZh")}</label>
             <input
               id="howTitleZh"
               type="text"
@@ -220,7 +220,7 @@ export function HomeEditorForm({ initialData, initialFacts }: Props) {
             />
           </div>
           <div className="field">
-            <label htmlFor="howTitleEn">Section title (English)</label>
+            <label htmlFor="howTitleEn">{t("howTitleEn")}</label>
             <input
               id="howTitleEn"
               type="text"
@@ -235,7 +235,7 @@ export function HomeEditorForm({ initialData, initialFacts }: Props) {
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div className="field">
-            <label htmlFor="howBodyZh">Section description (Chinese)</label>
+            <label htmlFor="howBodyZh">{t("howBodyZh")}</label>
             <textarea
               id="howBodyZh"
               rows={2}
@@ -247,7 +247,7 @@ export function HomeEditorForm({ initialData, initialFacts }: Props) {
             />
           </div>
           <div className="field">
-            <label htmlFor="howBodyEn">Section description (English)</label>
+            <label htmlFor="howBodyEn">{t("howBodyEn")}</label>
             <textarea
               id="howBodyEn"
               rows={2}
@@ -262,7 +262,7 @@ export function HomeEditorForm({ initialData, initialFacts }: Props) {
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div className="field">
-            <label htmlFor="how1Zh">Step 01 (Chinese)</label>
+            <label htmlFor="how1Zh">{t("step1Zh")}</label>
             <input
               id="how1Zh"
               type="text"
@@ -272,7 +272,7 @@ export function HomeEditorForm({ initialData, initialFacts }: Props) {
             />
           </div>
           <div className="field">
-            <label htmlFor="how1En">Step 01 (English)</label>
+            <label htmlFor="how1En">{t("step1En")}</label>
             <input
               id="how1En"
               type="text"
@@ -285,7 +285,7 @@ export function HomeEditorForm({ initialData, initialFacts }: Props) {
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div className="field">
-            <label htmlFor="how2Zh">Step 02 (Chinese)</label>
+            <label htmlFor="how2Zh">{t("step2Zh")}</label>
             <input
               id="how2Zh"
               type="text"
@@ -295,7 +295,7 @@ export function HomeEditorForm({ initialData, initialFacts }: Props) {
             />
           </div>
           <div className="field">
-            <label htmlFor="how2En">Step 02 (English)</label>
+            <label htmlFor="how2En">{t("step2En")}</label>
             <input
               id="how2En"
               type="text"
@@ -308,7 +308,7 @@ export function HomeEditorForm({ initialData, initialFacts }: Props) {
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div className="field">
-            <label htmlFor="how3Zh">Step 03 (Chinese)</label>
+            <label htmlFor="how3Zh">{t("step3Zh")}</label>
             <input
               id="how3Zh"
               type="text"
@@ -318,7 +318,7 @@ export function HomeEditorForm({ initialData, initialFacts }: Props) {
             />
           </div>
           <div className="field">
-            <label htmlFor="how3En">Step 03 (English)</label>
+            <label htmlFor="how3En">{t("step3En")}</label>
             <input
               id="how3En"
               type="text"
@@ -331,7 +331,7 @@ export function HomeEditorForm({ initialData, initialFacts }: Props) {
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div className="field">
-            <label htmlFor="howLinkZh">Process link label (Chinese)</label>
+            <label htmlFor="howLinkZh">{t("howLinkZh")}</label>
             <input
               id="howLinkZh"
               type="text"
@@ -343,7 +343,7 @@ export function HomeEditorForm({ initialData, initialFacts }: Props) {
             />
           </div>
           <div className="field">
-            <label htmlFor="howLinkEn">Process link label (English)</label>
+            <label htmlFor="howLinkEn">{t("howLinkEn")}</label>
             <input
               id="howLinkEn"
               type="text"
@@ -377,15 +377,15 @@ export function HomeEditorForm({ initialData, initialFacts }: Props) {
       {/* 3. Capacity Section */}
       <section className="rounded-md border border-line bg-paper p-5 sm:p-6">
         <h3 className="font-display text-base text-ink">
-          Capacity &amp; booking callout
+          {t("capacitySection")}
         </h3>
         <p className="mt-1 font-ui text-xs text-ink-muted">
-          Use {'{makingTime}'} as a placeholder to automatically insert the lead time from Offering &amp; terms.
+          {t("capacityDesc")}
         </p>
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div className="field">
-            <label htmlFor="capacityQuoteZh">Capacity quote (Chinese)</label>
+            <label htmlFor="capacityQuoteZh">{t("capacityQuoteZh")}</label>
             <textarea
               id="capacityQuoteZh"
               rows={2}
@@ -397,7 +397,7 @@ export function HomeEditorForm({ initialData, initialFacts }: Props) {
             />
           </div>
           <div className="field">
-            <label htmlFor="capacityQuoteEn">Capacity quote (English)</label>
+            <label htmlFor="capacityQuoteEn">{t("capacityQuoteEn")}</label>
             <textarea
               id="capacityQuoteEn"
               rows={2}
@@ -412,7 +412,7 @@ export function HomeEditorForm({ initialData, initialFacts }: Props) {
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div className="field">
-            <label htmlFor="capacityCtaZh">Booking CTA button (Chinese)</label>
+            <label htmlFor="capacityCtaZh">{t("bookingCtaZh")}</label>
             <input
               id="capacityCtaZh"
               type="text"
@@ -424,7 +424,7 @@ export function HomeEditorForm({ initialData, initialFacts }: Props) {
             />
           </div>
           <div className="field">
-            <label htmlFor="capacityCtaEn">Booking CTA button (English)</label>
+            <label htmlFor="capacityCtaEn">{t("bookingCtaEn")}</label>
             <input
               id="capacityCtaEn"
               type="text"

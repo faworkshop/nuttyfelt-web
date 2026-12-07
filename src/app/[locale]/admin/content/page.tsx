@@ -82,7 +82,7 @@ export default async function AdminContentHubPage() {
                 href={p.href}
                 className="font-ui text-sm font-medium text-brass-deep hover:underline"
               >
-                {t("save")} / 編輯
+                {t("edit")} →
               </Link>
               <Link
                 href={p.publicHref}
