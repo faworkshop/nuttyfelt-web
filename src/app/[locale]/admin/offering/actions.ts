@@ -148,6 +148,40 @@ export async function updateOfferingTokenFieldAction(
       };
       break;
     }
+    case "not_offered": {
+      const parseItems = (str: string) => {
+        if (!str.trim()) return [];
+        return str
+          .split(/[\n]/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+      };
+      const zhList = parseItems(valueZh);
+      const enList = parseItems(valueEn);
+      updated.notOffered = {
+        "zh-Hant": zhList.length > 0 ? zhList : [valueZh.trim()],
+        zh: zhList.length > 0 ? zhList : [valueZh.trim()],
+        en: enList.length > 0 ? enList : [valueEn.trim()],
+      };
+      break;
+    }
+    case "included": {
+      const parseItems = (str: string) => {
+        if (!str.trim()) return [];
+        return str
+          .split(/[\n]/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+      };
+      const zhList = parseItems(valueZh);
+      const enList = parseItems(valueEn);
+      updated.included = {
+        "zh-Hant": zhList.length > 0 ? zhList : [valueZh.trim()],
+        zh: zhList.length > 0 ? zhList : [valueZh.trim()],
+        en: enList.length > 0 ? enList : [valueEn.trim()],
+      };
+      break;
+    }
     default:
       return { success: false, errors: [`Unknown token key: ${tokenKey}`] };
   }

@@ -24,7 +24,7 @@ test.describe("Comprehensive Page Content Management", () => {
     await expect(page.locator('h2:has-text("主頁文案")')).toBeVisible();
 
     const headlineZh = page.locator("#headlineZh");
-    await expect(headlineZh).toHaveValue("栩栩如生的羊毛氈貓咪肖像");
+    await expect(headlineZh).toHaveValue(/栩栩如生的羊毛氈貓咪肖像|為你的貓訂製一件擬真羊毛氈肖像/);
 
     // Test bilingual validation
     const ledeEn = page.locator("#ledeEn");

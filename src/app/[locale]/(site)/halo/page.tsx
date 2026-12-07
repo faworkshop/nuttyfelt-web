@@ -48,6 +48,7 @@ async function HaloContent({ params }: Props) {
   const lede = isEn ? data.ledeEn : data.ledeZh;
   const body1 = isEn ? data.body1En : data.body1Zh;
   const body2 = isEn ? data.body2En : data.body2Zh;
+  const body3 = isEn ? data.body3En : data.body3Zh;
 
   return (
     <>
@@ -58,7 +59,7 @@ async function HaloContent({ params }: Props) {
       />
       <section className="relative min-h-[500px] md:min-h-[580px] overflow-hidden flex items-end">
         <div className="absolute inset-0">
-          <div className="photo-frame h-full w-full">
+          <div className="h-full w-full">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={bannerUrl}
@@ -68,7 +69,7 @@ async function HaloContent({ params }: Props) {
           </div>
           <div className="absolute inset-0 banner-fade" />
         </div>
-        <div className="relative z-10 flex w-full max-w-6xl mx-auto px-5 pb-14 pt-28 md:px-10 lg:px-16">
+        <div className="relative z-10 flex w-full max-w-6xl mx-auto px-6 pb-14 pt-28 md:px-12 lg:px-16">
           <div className="max-w-xl">
             <p className="eyebrow">The halo</p>
             <h1 className="page-title mt-3">{title}</h1>
@@ -78,8 +79,9 @@ async function HaloContent({ params }: Props) {
       </section>
       <section className="section-pad">
         <div className="measure space-y-6 text-base leading-relaxed text-ink-muted md:text-lg">
-          <p>{body1}</p>
-          <p>{body2}</p>
+          <p className="whitespace-pre-line">{body1}</p>
+          <p className="whitespace-pre-line">{body2}</p>
+          {body3 ? <p className="whitespace-pre-line">{body3}</p> : null}
           <div className="pt-2">
             <Link
               href="/commission"
@@ -91,7 +93,7 @@ async function HaloContent({ params }: Props) {
             </Link>
           </div>
         </div>
-        <div className="mx-auto mt-16 max-w-xl overflow-hidden rounded-md shadow-sm aspect-[4/5] photo-frame">
+        <div className="mx-auto mt-16 max-w-xl overflow-hidden rounded-[20px] shadow-sm aspect-[4/5] photo-frame">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={displayUrl}

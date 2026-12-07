@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { JsonLd } from "@/components/JsonLd";
 import { PageLoading } from "@/components/PageLoading";
+import { PhotoGuideFaqItem } from "@/components/PhotoGuideFaqItem";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { getLiveOfferingFacts } from "@/lib/admin/offering";
@@ -68,14 +69,32 @@ async function FaqContent({ params }: Props) {
         <h1 className="page-title mt-3">{title}</h1>
         <p className="lede">{lede}</p>
         <div className="mt-10 divide-y divide-line">
-          {items.map((item) => (
-            <details key={item.q} className="group py-5">
-              <summary className="cursor-pointer font-display text-lg text-ink marker:content-none">
-                {item.q}
-              </summary>
-              <p className="mt-3 leading-relaxed text-ink-muted">{item.a}</p>
-            </details>
-          ))}
+          {items.map((item) => {
+            const isPhotoGuide =
+              item.q.includes("相片要怎樣拍") ||
+              item.q.includes("photograph my cat") ||
+              item.q.includes("照片要怎樣拍");
+
+            return (
+              <details key={item.q} className="group py-5">
+                <summary className="flex cursor-pointer items-center justify-between gap-4 font-display text-lg text-ink marker:content-none">
+                  <span>{item.q}</span>
+                  <span className="shrink-0 text-ink-muted transition-transform duration-200 group-open:rotate-180">
+                    ▾
+                  </span>
+                </summary>
+                {isPhotoGuide ? (
+                  <div className="mt-4">
+                    <PhotoGuideFaqItem isEn={isEn} />
+                  </div>
+                ) : (
+                  <p className="mt-3 whitespace-pre-line leading-relaxed text-ink-muted">
+                    {item.a}
+                  </p>
+                )}
+              </details>
+            );
+          })}
         </div>
         <div className="mt-12 flex flex-wrap items-center gap-4">
           <Link

@@ -118,9 +118,9 @@ test.describe("Offering facts consistency", () => {
       await page.fill('input[name="name"]', "Tester");
       await page.click('button:has-text("Next"), button:has-text("下一步")');
 
-      const select = page.locator('select[name="coat"]');
-      await expect(select).toBeVisible();
-      const optionsText = await select.textContent();
+      const coatContainer = page.locator('[data-step-panel="2"]:not([hidden])');
+      await expect(coatContainer).toBeVisible();
+      const optionsText = await coatContainer.textContent();
       expect(optionsText).toContain(`${OFFERING_FACTS.haloCm.shortHair} cm`);
       expect(optionsText).toContain(`${OFFERING_FACTS.haloCm.longHair} cm`);
     }
