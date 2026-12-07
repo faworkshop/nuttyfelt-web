@@ -89,20 +89,20 @@ async function HomeContent({ params }: Props) {
           </div>
           <div className="absolute inset-0 banner-fade" />
         </div>
-        <div className="relative z-10 flex w-full max-w-6xl mx-auto px-5 py-20 md:px-10 lg:px-16">
-          <div className="max-w-xl">
+        <div className="relative z-10 flex w-full max-w-6xl mx-auto px-6 py-20 md:px-12 lg:px-16 items-center">
+          <div className="max-w-[500px]">
             <Image
-              src="/images/hero-mark.png"
+              src="/images/home-wordmark.png"
               alt="nuttyfelt"
               width={400}
               height={102}
-              className="h-12 w-auto md:h-14"
+              className="h-auto w-[240px] md:w-[320px]"
               priority
             />
             <h1 className="page-title mt-6 text-2xl md:text-3xl lg:text-[2.25rem]">
               {isEn ? homeData.headlineEn : homeData.headlineZh}
             </h1>
-            <p className="lede mt-4 max-w-lg">
+            <p className="lede mt-4">
               {isEn ? homeData.ledeEn : homeData.ledeZh}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -130,19 +130,15 @@ async function HomeContent({ params }: Props) {
             <div className="lede mt-4 space-y-4 whitespace-pre-line text-base leading-relaxed text-ink-muted md:text-lg">
               {t("haloBody")}
             </div>
-            <Link
-              href="/halo"
-              className="mt-6 inline-flex font-ui text-sm text-brass-deep underline-offset-4 hover:underline"
-            >
-              {t("haloLink")}
-            </Link>
           </div>
-          <div className="photo-frame aspect-[4/5] rounded-md overflow-hidden shadow-sm">
+          <div className="photo-frame aspect-[369/461] rounded-[20px] overflow-hidden shadow-sm">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/halo-chestnut-and-yiyi.jpg"
-              alt="Chestnut and Yiyi on easels"
-              className="h-full w-full object-cover"
+              src="/images/home-about.jpg"
+              alt="nuttyfelt halo craft"
+              width={369}
+              height={461}
+              className="h-full w-full object-cover rounded-[20px]"
             />
           </div>
         </div>

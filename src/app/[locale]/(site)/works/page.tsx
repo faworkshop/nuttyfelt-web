@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { JsonLd } from "@/components/JsonLd";
 import { PageLoading } from "@/components/PageLoading";
 import { WorkFigure } from "@/components/WorkFigure";
+import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { getLiveOfferingFacts } from "@/lib/admin/offering";
 import { getLiveWorksContent } from "@/lib/admin/page-content";
@@ -95,6 +96,17 @@ async function WorksContent({ params }: Props) {
           ))}
         </div>
       )}
+
+      <div className="mt-16 flex justify-center">
+        <Link
+          href="/commission"
+          className="btn-primary"
+          data-umami-event="cta-commission"
+          data-umami-event-placement="works"
+        >
+          {isEn ? "Book a commission" : "預約訂製"}
+        </Link>
+      </div>
     </section>
   );
 }

@@ -1,4 +1,4 @@
-export const MAX_UPLOAD_BYTES = 100 * 1024 * 1024; // 100 MB
+export const MAX_UPLOAD_BYTES = 3 * 1024 * 1024; // 3 MB
 export const MAX_FILES_PER_GROUP = 10;
 export const UPLOAD_URL_EXPIRES_IN = 15 * 60; // 15 minutes
 export const PENDING_PREFIX = "commissions/pending/";

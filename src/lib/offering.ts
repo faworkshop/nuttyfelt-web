@@ -65,8 +65,8 @@ export const OFFERING_FACTS: OfferingFacts = {
     ],
   },
   notOffered: {
-    "zh-Hant": ["張口或特殊表情", "頸圈或配件", "加急訂單"],
-    zh: ["張口或特殊表情", "頸圈或配件", "加急訂單"],
+    "zh-Hant": ["張口或特殊表情", "頸圈配件及加急訂單"],
+    zh: ["張口或特殊表情", "頸圈配件及加急訂單"],
     en: [
       "open-mouth or special expressions",
       "collars or accessories",

@@ -88,6 +88,14 @@ export function TokenPopover({
       initZh = facts.payment["zh-Hant"];
       initEn = facts.payment.en;
       break;
+    case "included":
+      initZh = facts.included["zh-Hant"].join("、");
+      initEn = facts.included.en.join(", ");
+      break;
+    case "not_offered":
+      initZh = facts.notOffered["zh-Hant"].join("、");
+      initEn = facts.notOffered.en.join(", ");
+      break;
     default:
       initZh = initialResolved;
       initEn = initialResolved;
@@ -104,6 +112,8 @@ export function TokenPopover({
     "timing.capacity",
     "delivery",
     "payment",
+    "included",
+    "not_offered",
   ].includes(token.key);
 
   async function handleSave() {

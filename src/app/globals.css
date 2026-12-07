@@ -15,7 +15,7 @@
 
   --font-display: var(--font-fraunces), var(--font-noto-serif-hk), serif;
   --font-body: var(--font-source-serif), var(--font-noto-serif-hk), serif;
-  --font-ui: var(--font-figtree), var(--font-noto-sans-tc), sans-serif;
+  --font-ui: var(--font-figtree), var(--font-noto-sans-hk), sans-serif;
 }
 
 @layer base {
@@ -56,7 +56,15 @@
   }
 
   .section-pad {
-    @apply px-5 py-16 md:px-10 md:py-24 lg:px-16;
+    @apply px-6 py-16 md:px-12 md:py-24 lg:px-16;
+  }
+
+  .photo-radius {
+    border-radius: 20px;
+  }
+
+  .photo-radius-sm {
+    border-radius: 8px;
   }
 
   .measure {
@@ -126,6 +134,15 @@
     @apply w-full rounded-md border border-line bg-wool px-3 py-3 font-ui text-base text-ink placeholder:text-ink-muted/60;
   }
 
+  .field select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236B5344' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 1.25rem 1.25rem;
+    padding-right: 2.75rem;
+  }
+
   .field input:not([type="checkbox"]):not([type="radio"]):focus,
   .field select:focus,
   .field textarea:focus {
@@ -133,7 +150,7 @@
   }
 
   .photo-frame {
-    @apply relative overflow-hidden bg-mist;
+    @apply relative overflow-hidden bg-mist rounded-[20px];
   }
 
   .photo-placeholder {

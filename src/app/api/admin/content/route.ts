@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/db";
 import { pageContent } from "@/db/schema";
@@ -15,6 +17,15 @@ export async function POST(request: NextRequest) {
   }
 
   if (body.reset === true) {
+    const keys = ["home", "works", "about", "process", "faq", "halo"];
+    for (const k of keys) {
+      try {
+        fs.unlinkSync(path.join(process.cwd(), ".next", `e2e-content-${k}.json`));
+      } catch {
+        // ignore
+      }
+    }
+
     if (!e2eAdminBypassEnabled() || process.env.DATABASE_URL) {
       try {
         const db = getDb();

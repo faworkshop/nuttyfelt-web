@@ -1,5 +1,5 @@
 import { ClerkProvider } from "@clerk/nextjs";
-import { Figtree, Fraunces, Noto_Sans_TC, Noto_Serif_HK, Source_Serif_4 } from "next/font/google";
+import { Figtree, Fraunces, Noto_Sans_HK, Noto_Serif_HK, Source_Serif_4 } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
@@ -33,14 +33,14 @@ const notoSerifHk = Noto_Serif_HK({
   display: "swap",
 });
 
-const notoSansTc = Noto_Sans_TC({
+const notoSansHk = Noto_Sans_HK({
   weight: ["400", "500", "600"],
   subsets: ["latin"],
-  variable: "--font-noto-sans-tc",
+  variable: "--font-noto-sans-hk",
   display: "swap",
 });
 
-const fontClassName = `${fraunces.variable} ${sourceSerif.variable} ${figtree.variable} ${notoSerifHk.variable} ${notoSansTc.variable} h-full`;
+const fontClassName = `${fraunces.variable} ${sourceSerif.variable} ${figtree.variable} ${notoSerifHk.variable} ${notoSansHk.variable} h-full`;
 
 type Props = {
   children: React.ReactNode;

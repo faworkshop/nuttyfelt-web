@@ -1,7 +1,7 @@
-import { expect, test, type Page } from "@playwright/test";
 import path from "node:path";
+import { expect, type Page, test } from "@playwright/test";
 
-const FIXTURE = path.join(__dirname, "fixtures", "cat.jpg");
+const FIXTURE = path.resolve(__dirname, "fixtures/cat.jpg");
 
 async function mockIntakeApis(page: Page) {
   const uploadedKeys: string[] = [];
@@ -16,23 +16,21 @@ async function mockIntakeApis(page: Page) {
     const body = route.request().postDataJSON() as {
       filename: string;
       contentType: string;
-      sizeBytes: number;
-      group: string;
       uploadSessionId: string;
+      group: string;
     };
 
-    const storageKey = `commissions/pending/${body.uploadSessionId}/${body.group}/test-${body.filename}`;
-    uploadedKeys.push(storageKey);
+    const key = `commissions/pending/${body.uploadSessionId}/${body.group}/00000000-${body.filename}`;
+    uploadedKeys.push(key);
 
     await route.fulfill({
       status: 200,
       contentType: "application/json",
       body: JSON.stringify({
         uploadUrl: "https://r2.test/mock-put",
-        storageKey,
-        expiresIn: 900,
+        storageKey: key,
         headers: { "Content-Type": body.contentType },
-        maxBytes: 100 * 1024 * 1024,
+        maxBytes: 3 * 1024 * 1024,
       }),
     });
   });
@@ -69,7 +67,7 @@ async function mockIntakeApis(page: Page) {
 
 async function openCommissionForm(page: Page) {
   await page.goto("/en/commission");
-  await expect(page.getByRole("heading", { name: "Commission form" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Commission" })).toBeVisible();
   // Wait until the interactive step panel is stable (Suspense / locale shell settled).
   await expect(page.locator('[data-step-panel="1"]:not([hidden]) #email')).toBeVisible();
   await expect(page.getByText("Step 1 of 4")).toBeVisible();
@@ -87,8 +85,9 @@ async function fillContact(page: Page) {
 
 async function fillCat(page: Page) {
   await page.locator("#catName").fill("Mochi");
-  await page.locator("#coat").selectOption("short");
+  await page.locator('button:has-text("Short hair"), button:has-text("短毛")').first().click();
   await page.locator("#features").fill("Round eyes and cream patches");
+  await page.locator("#status").selectOption("skip");
   await page.getByRole("button", { name: "Next" }).click();
   await expect(page.locator('[data-step-panel="3"]:not([hidden])')).toBeVisible();
 }
@@ -109,17 +108,16 @@ test.describe("commission form submit", () => {
     await page.getByRole("button", { name: "Next" }).click();
     await expect(page.locator('[data-step-panel="4"]:not([hidden])')).toBeVisible();
 
-    await page.locator("#status").selectOption("skip");
     await page.locator('input[name="terms"]').check();
     await page.locator('input[name="handmade"]').check();
     await page.locator('input[name="publicity"][value="tag"]').check();
 
-    await page.getByRole("button", { name: "Submit request" }).click();
+    await page.getByRole("button", { name: /Submit/i }).click();
 
-    await expect(page.getByRole("heading", { name: "Application received, thank you!" })).toBeVisible({
-      timeout: 20_000,
-    });
-    await expect(page.getByText("Reference no.")).toBeVisible();
+    await expect(page).toHaveURL(/.*\/commission\/success/);
+    await expect(
+      page.getByRole("heading", { name: /Request received|已收到你的申請/i }),
+    ).toBeVisible({ timeout: 20_000 });
     await expect(page.getByText("NF-00000000")).toBeVisible();
 
     expect(api.getUploadedKeys().length).toBe(1);
@@ -154,7 +152,7 @@ test.describe("commission form submit", () => {
     await fillCat(page);
 
     await page.getByRole("button", { name: "Next" }).click();
-    await expect(page.getByText("Please upload at least one basic-angle photo.")).toBeVisible();
+    await expect(page.getByText(/Please upload at least one basic/i)).toBeVisible();
     await expect(page.getByText("Step 3 of 4")).toBeVisible();
   });
 
@@ -171,42 +169,46 @@ test.describe("commission form submit", () => {
         contentType: "application/json",
         body: JSON.stringify({
           uploadUrl: "https://r2.test/mock-put",
-          storageKey: `commissions/pending/${body.uploadSessionId}/${body.group}/test-${body.filename}`,
-          expiresIn: 900,
+          storageKey: `commissions/pending/${body.uploadSessionId}/${body.group}/00000000-${body.filename}`,
           headers: { "Content-Type": body.contentType },
-          maxBytes: 100 * 1024 * 1024,
+          maxBytes: 3 * 1024 * 1024,
         }),
       });
     });
+
     await page.route("https://r2.test/mock-put", async (route) => {
       await route.fulfill({ status: 200, body: "" });
     });
+
     await page.route("**/api/commission", async (route) => {
       await route.fulfill({
         status: 500,
         contentType: "application/json",
-        body: JSON.stringify({ error: "Could not store request. Please try again." }),
+        body: JSON.stringify({ error: "Failed to persist intake" }),
       });
     });
 
     await openCommissionForm(page);
     await fillContact(page);
     await fillCat(page);
+
     await page
       .locator('[data-step-panel="3"]:not([hidden]) input[type="file"]')
       .first()
       .setInputFiles(FIXTURE);
+    await expect(page.getByText("cat.jpg")).toBeVisible();
     await page.getByRole("button", { name: "Next" }).click();
     await expect(page.locator('[data-step-panel="4"]:not([hidden])')).toBeVisible();
 
     await page.locator('input[name="terms"]').check();
     await page.locator('input[name="handmade"]').check();
-    await page.locator('input[name="publicity"][value="no-tag"]').check();
-    await page.getByRole("button", { name: "Submit request" }).click();
+    await page.locator('input[name="publicity"][value="tag"]').check();
 
-    await expect(page.getByText("Could not store request. Please try again.")).toBeVisible({
+    await page.getByRole("button", { name: /Submit/i }).click();
+
+    await expect(page.getByText("Failed to persist intake")).toBeVisible({
       timeout: 20_000,
     });
-    await expect(page.getByRole("heading", { name: "Application received, thank you!" })).toHaveCount(0);
+    expect(page.url()).toContain("/en/commission");
   });
 });

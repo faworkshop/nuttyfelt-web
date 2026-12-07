@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { FormEvent, useId, useRef, useState } from "react";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { uploadFileToR2 } from "@/lib/client-upload";
 import { OFFERING_FACTS } from "@/lib/offering";
 import { UMAMI_EVENTS, trackUmamiEvent } from "@/lib/umami";
@@ -15,7 +15,6 @@ import {
 } from "@/lib/uploads";
 
 const TOTAL_STEPS = 4;
-
 const ACCEPT_IMAGES = ALLOWED_IMAGE_TYPES.join(",");
 
 type FileStatus = "queued" | "uploading" | "done" | "error";
@@ -45,7 +44,8 @@ export function CommissionForm({
 } = {}) {
   const t = useTranslations("commission");
   const locale = useLocale();
-  // Defer UUID until interaction so prerender does not call crypto.randomUUID().
+  const router = useRouter();
+
   const uploadSessionIdRef = useRef<string | null>(null);
   const basicInputId = useId();
   const extraInputId = useId();
@@ -58,8 +58,7 @@ export function CommissionForm({
   }
 
   const [step, setStep] = useState(1);
-  const [done, setDone] = useState(false);
-  const [requestRef, setRequestRef] = useState<string | null>(null);
+  const [coat, setCoat] = useState<"short" | "long">("short");
   const [location, setLocation] = useState("hk");
   const [files, setFiles] = useState<TrackedFile[]>([]);
   const [photoError, setPhotoError] = useState(false);
@@ -228,11 +227,11 @@ export function CommissionForm({
       location: String(data.get("location") ?? "").trim(),
       country: String(data.get("country") ?? "").trim() || null,
       catName: String(data.get("catName") ?? "").trim(),
-      coatLength: String(data.get("coat") ?? "").trim(),
+      coatLength: coat,
       features: String(data.get("features") ?? "").trim(),
       foundVia: String(data.get("found") ?? "").trim() || null,
       sexBreed: String(data.get("breed") ?? "").trim() || null,
-      hopeDate: String(data.get("hopeDate") ?? "").trim() || null,
+      hopeDate: null,
       stories: String(data.get("stories") ?? "").trim() || null,
       livingStatus: livingRaw || null,
       agreedTerms: data.get("terms") === "on",
@@ -248,6 +247,7 @@ export function CommissionForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
+
       const result = (await response.json().catch(() => ({}))) as {
         error?: string;
         requestId?: string;
@@ -260,12 +260,17 @@ export function CommissionForm({
         return;
       }
 
-      setRequestRef(result.referenceNo ?? null);
-      setDone(true);
       trackUmamiEvent(UMAMI_EVENTS.commissionSubmitSuccess);
+      if (result.referenceNo) {
+        router.push({
+          pathname: "/commission/success",
+          query: { ref: result.referenceNo },
+        });
+      } else {
+        router.push("/commission/success");
+      }
     } catch {
       setSubmitError(t("submitFailed"));
-    } finally {
       setSubmitting(false);
     }
   }
@@ -275,7 +280,7 @@ export function CommissionForm({
     if (!list.length) return null;
 
     return (
-      <div className="mt-3 space-y-0">
+      <div className="mt-4 space-y-0">
         {list.map((item) => (
           <div
             key={item.id}
@@ -329,29 +334,26 @@ export function CommissionForm({
     );
   }
 
-  if (done) {
-    return (
-      <div className="rounded-md border border-line bg-wool px-5 py-10">
-        <h2 className="font-display text-2xl">{t("successTitle")}</h2>
-        <p className="mt-4 leading-relaxed text-ink-muted">{t("successBody")}</p>
-        {requestRef ? (
-          <p className="mt-6 font-ui text-sm text-ink">
-            <span className="text-ink-muted">{t("successRef")}</span>
-            <span className="mt-1 block font-mono text-xl tracking-wide">
-              {requestRef}
-            </span>
-          </p>
-        ) : null}
-        <p className="mt-4 font-ui text-sm text-ink-muted">{t("successNote")}</p>
-        <Link href="/" className="btn-primary mt-8">
-          {t("backHome")}
-        </Link>
-      </div>
-    );
-  }
+  const angleNames = [
+    "front",
+    "eyes",
+    "left",
+    "right",
+    "back",
+    "45deg",
+    "top",
+    "below",
+  ];
 
   return (
     <form className="space-y-8" noValidate onSubmit={onSubmit}>
+      {/* Required Note at top */}
+      <div className="flex items-center justify-between">
+        <p className="font-ui text-xs font-semibold text-brass-deep">
+          {t("requiredNote")}
+        </p>
+      </div>
+
       <div className="stepper" aria-label="Form progress">
         <ol className="grid grid-cols-4 gap-2">
           {[t("stepContact"), t("stepCat"), t("stepPhotos"), t("stepConfirm")].map(
@@ -378,13 +380,18 @@ export function CommissionForm({
         </p>
       </div>
 
+      {/* Step 1: 聯絡資料 */}
       <fieldset className="space-y-5" data-step-panel="1" hidden={step !== 1}>
         <div className="field">
-          <label htmlFor="email">{t("email")}</label>
+          <label htmlFor="email">
+            {t("email")} <span className="font-bold text-brass">*</span>
+          </label>
           <input id="email" name="email" type="email" required autoComplete="email" />
         </div>
         <div className="field">
-          <label htmlFor="name">{t("name")}</label>
+          <label htmlFor="name">
+            {t("name")} <span className="font-bold text-brass">*</span>
+          </label>
           <input id="name" name="name" type="text" required autoComplete="nickname" />
         </div>
         <div className="field">
@@ -396,7 +403,9 @@ export function CommissionForm({
           <input id="whatsapp" name="whatsapp" type="text" />
         </div>
         <div className="field">
-          <label htmlFor="location">{t("location")}</label>
+          <label htmlFor="location">
+            {t("location")} <span className="font-bold text-brass">*</span>
+          </label>
           <select
             id="location"
             name="location"
@@ -410,32 +419,12 @@ export function CommissionForm({
         </div>
         {location === "other" ? (
           <div className="field">
-            <label htmlFor="country">{t("country")}</label>
+            <label htmlFor="country">
+              {t("country")} <span className="font-bold text-brass">*</span>
+            </label>
             <input id="country" name="country" type="text" required />
           </div>
         ) : null}
-      </fieldset>
-
-      <fieldset className="space-y-5" data-step-panel="2" hidden={step !== 2}>
-        <div className="field">
-          <label htmlFor="catName">{t("catName")}</label>
-          <input id="catName" name="catName" type="text" required />
-        </div>
-        <div className="field">
-          <label htmlFor="coat">{t("coat")}</label>
-          <select id="coat" name="coat" required defaultValue="short">
-            <option value="short">
-              {t("coatShort", { size: haloCm.shortHair })}
-            </option>
-            <option value="long">
-              {t("coatLong", { size: haloCm.longHair })}
-            </option>
-          </select>
-        </div>
-        <div className="field">
-          <label htmlFor="features">{t("features")}</label>
-          <textarea id="features" name="features" rows={4} required />
-        </div>
         <div className="field">
           <label htmlFor="found">{t("found")}</label>
           <select id="found" name="found" defaultValue="">
@@ -446,84 +435,218 @@ export function CommissionForm({
             <option value="other">Other</option>
           </select>
         </div>
+      </fieldset>
+
+      {/* Step 2: 貓貓 */}
+      <fieldset className="space-y-5" data-step-panel="2" hidden={step !== 2}>
+        <div className="field">
+          <label htmlFor="catName">
+            {t("catName")} <span className="font-bold text-brass">*</span>
+          </label>
+          <input id="catName" name="catName" type="text" required />
+        </div>
+
+        {/* Coat Option Cards */}
+        <div className="field">
+          <span className="font-ui text-sm font-medium text-ink">
+            {t("coat")} <span className="font-bold text-brass">*</span>
+          </span>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <button
+              type="button"
+              onClick={() => setCoat("short")}
+              className={`flex flex-col items-start rounded-[12px] p-4 text-left transition ${
+                coat === "short"
+                  ? "border-2 border-brass bg-brass/10 shadow-xs"
+                  : "border border-line bg-paper hover:border-brass/50"
+              }`}
+            >
+              <span className="font-ui text-sm font-semibold text-ink">
+                {t("coatShort", { size: haloCm.shortHair })}
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setCoat("long")}
+              className={`flex flex-col items-start rounded-[12px] p-4 text-left transition ${
+                coat === "long"
+                  ? "border-2 border-brass bg-brass/10 shadow-xs"
+                  : "border border-line bg-paper hover:border-brass/50"
+              }`}
+            >
+              <span className="font-ui text-sm font-semibold text-ink">
+                {t("coatLong", { size: haloCm.longHair })}
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div className="field">
+          <label htmlFor="features">
+            {t("features")} <span className="font-bold text-brass">*</span>
+          </label>
+          <textarea id="features" name="features" rows={4} required />
+        </div>
+
         <div className="field">
           <label htmlFor="breed">{t("breed")}</label>
           <input id="breed" name="breed" type="text" />
         </div>
-        <div className="field">
-          <label htmlFor="hopeDate">{t("hopeDate")}</label>
-          <input id="hopeDate" name="hopeDate" type="text" />
-        </div>
+
         <div className="field">
           <label htmlFor="stories">{t("stories")}</label>
           <textarea id="stories" name="stories" rows={3} />
         </div>
+
+        {/* 貓貓現在… */}
+        <div className="field border-t border-line/60 pt-5">
+          <label htmlFor="status">
+            {t("statusSubLabel")}
+          </label>
+          <select id="status" name="status" defaultValue="">
+            <option value="">—</option>
+            <option value="with">{t("statusWith")}</option>
+            <option value="passed">{t("statusPassed")}</option>
+            <option value="skip">{t("statusSkip")}</option>
+          </select>
+          <p className="hint mt-1 font-ui text-xs text-ink-muted">
+            {t("statusHint")}
+          </p>
+        </div>
       </fieldset>
 
+      {/* Step 3: 照片 */}
       <fieldset className="space-y-8" data-step-panel="3" hidden={step !== 3}>
-        <div className="rounded-md border border-line bg-wool p-4">
+        {/* Basic angle photos */}
+        <div className="rounded-[16px] border border-line bg-wool p-5 sm:p-6">
           <div className="field">
-            <label htmlFor={basicInputId}>{t("photosBasic")}</label>
-            <p className="hint">{t("photosBasicHint")}</p>
-            <input
-              id={basicInputId}
-              className="mt-2 font-ui text-sm"
-              type="file"
-              accept={ACCEPT_IMAGES}
-              multiple
-              disabled={submitting}
-              onChange={(e) => {
-                addFiles("basic", e.target.files);
-                e.target.value = "";
-              }}
-            />
+            <span className="font-ui text-base font-semibold text-ink">
+              {t("photosBasic")} <span className="font-bold text-brass">*</span>
+            </span>
+            <p className="hint text-ink-muted">{t("photosBasicHint")}</p>
+
+            {/* 8 Photo angle thumbnails */}
+            <div className="mt-4 flex flex-wrap gap-2">
+              {[1, 2, 3, 4, 5, 6, 7, 8].map((num) => (
+                <div
+                  key={num}
+                  className="h-[60px] w-[60px] overflow-hidden rounded-[8px] border border-line/70 bg-mist/20"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`/images/faq/faq-angle-${num}-${angleNames[num - 1]}.jpg`}
+                    alt={`Angle ${num}`}
+                    width={60}
+                    height={60}
+                    className="h-full w-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-2">
+              <Link
+                href="/faq"
+                target="_blank"
+                className="font-ui text-xs font-medium text-brass-deep underline underline-offset-2 hover:text-ink"
+              >
+                {t("photoGuideLink")}
+              </Link>
+            </div>
+
+            {/* Upload Button */}
+            <label
+              htmlFor={basicInputId}
+              className="mt-4 flex cursor-pointer flex-col items-center justify-center rounded-[12px] border-2 border-dashed border-brass/60 bg-brass/5 p-6 text-center transition hover:bg-brass/10"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/icons/icon-upload.svg"
+                alt=""
+                width={24}
+                height={24}
+                className="size-6"
+              />
+              <span className="mt-2 font-ui text-sm font-medium text-ink">
+                {t("uploadBasicBtn")}
+              </span>
+              <span className="mt-0.5 font-ui text-xs text-ink-muted">
+                {t("uploadLimitHint")}
+              </span>
+              <input
+                id={basicInputId}
+                className="sr-only"
+                type="file"
+                accept={ACCEPT_IMAGES}
+                multiple
+                disabled={submitting}
+                onChange={(e) => {
+                  addFiles("basic", e.target.files);
+                  e.target.value = "";
+                }}
+              />
+            </label>
           </div>
           {renderFileList("basic")}
           {photoError ? (
             <p className="mt-2 font-ui text-xs text-danger">{t("photosRequired")}</p>
           ) : null}
         </div>
-        <div className="rounded-md border border-line bg-wool p-4">
+
+        {/* Bonus photos */}
+        <div className="rounded-[16px] border border-line bg-wool p-5 sm:p-6">
           <div className="field">
-            <label htmlFor={extraInputId}>{t("photosExtra")}</label>
-            <p className="hint">{t("photosExtraHint")}</p>
-            <input
-              id={extraInputId}
-              className="mt-2 font-ui text-sm"
-              type="file"
-              accept={ACCEPT_IMAGES}
-              multiple
-              disabled={submitting}
-              onChange={(e) => {
-                addFiles("extra", e.target.files);
-                e.target.value = "";
-              }}
-            />
+            <span className="font-ui text-base font-semibold text-ink">
+              {t("photosExtra")}
+            </span>
+            <p className="hint text-ink-muted">{t("photosExtraHint")}</p>
+
+            <label
+              htmlFor={extraInputId}
+              className="mt-4 flex cursor-pointer flex-col items-center justify-center rounded-[12px] border-2 border-dashed border-brass/60 bg-brass/5 p-6 text-center transition hover:bg-brass/10"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/icons/icon-upload.svg"
+                alt=""
+                width={24}
+                height={24}
+                className="size-6"
+              />
+              <span className="mt-2 font-ui text-sm font-medium text-ink">
+                {t("uploadExtraBtn")}
+              </span>
+              <span className="mt-0.5 font-ui text-xs text-ink-muted">
+                {t("uploadLimitHint")}
+              </span>
+              <input
+                id={extraInputId}
+                className="sr-only"
+                type="file"
+                accept={ACCEPT_IMAGES}
+                multiple
+                disabled={submitting}
+                onChange={(e) => {
+                  addFiles("extra", e.target.files);
+                  e.target.value = "";
+                }}
+              />
+            </label>
           </div>
           {renderFileList("extra")}
         </div>
+
         {fileMessage ? (
           <p className="font-ui text-xs text-danger">{fileMessage}</p>
         ) : null}
       </fieldset>
 
+      {/* Step 4: 確認 */}
       <fieldset className="space-y-8" data-step-panel="4" hidden={step !== 4}>
         <div className="space-y-5">
-          <h2 className="font-display text-xl">{t("sectionStatus")}</h2>
-          <div className="field">
-            <label htmlFor="status">{t("statusLabel")}</label>
-            <select id="status" name="status" defaultValue="">
-              <option value="">—</option>
-              <option value="with">{t("statusWith")}</option>
-              <option value="passed">{t("statusPassed")}</option>
-              <option value="skip">{t("statusSkip")}</option>
-            </select>
-            <p className="hint">{t("statusHint")}</p>
-          </div>
-        </div>
-        <div className="space-y-5 border-t border-line pt-8">
-          <h2 className="font-display text-xl">{t("sectionConsents")}</h2>
-          <label className="flex items-start gap-3 font-ui text-sm leading-relaxed">
+          <h2 className="font-display text-xl text-ink">{t("sectionConsents")}</h2>
+          <label className="flex items-start gap-3 font-ui text-sm leading-relaxed text-ink">
             <input className="mt-1" type="checkbox" name="terms" required />
             <span>
               {t.rich("agreeTerms", {
@@ -538,17 +661,21 @@ export function CommissionForm({
                   </Link>
                 ),
               })}
+              <span className="font-bold text-brass ml-1">*</span>
             </span>
           </label>
-          <label className="flex items-start gap-3 font-ui text-sm leading-relaxed">
+          <label className="flex items-start gap-3 font-ui text-sm leading-relaxed text-ink">
             <input className="mt-1" type="checkbox" name="handmade" required />
-            <span>{t("agreeHandmade")}</span>
+            <span>
+              {t("agreeHandmade")}
+              <span className="font-bold text-brass ml-1">*</span>
+            </span>
           </label>
-          <fieldset className="space-y-3">
+          <fieldset className="space-y-3 pt-2">
             <legend className="font-ui text-sm font-medium text-ink">
-              {t("publicity")}
+              {t("publicity")} <span className="font-bold text-brass">*</span>
             </legend>
-            <label className="flex items-start gap-3 font-ui text-sm leading-relaxed">
+            <label className="flex items-start gap-3 font-ui text-sm leading-relaxed text-ink">
               <input
                 className="mt-1 size-4 shrink-0 accent-brass"
                 type="radio"
@@ -558,7 +685,7 @@ export function CommissionForm({
               />
               <span>{t("tagOk")}</span>
             </label>
-            <label className="flex items-start gap-3 font-ui text-sm leading-relaxed">
+            <label className="flex items-start gap-3 font-ui text-sm leading-relaxed text-ink">
               <input
                 className="mt-1 size-4 shrink-0 accent-brass"
                 type="radio"
@@ -570,6 +697,32 @@ export function CommissionForm({
             </label>
           </fieldset>
         </div>
+
+        {/* 提交前確認 Summary Card */}
+        <div className="rounded-[12px] border border-line bg-wool p-5 sm:p-6 shadow-xs">
+          <h3 className="font-display text-base font-semibold text-ink">
+            {t("summaryTitle")}
+          </h3>
+          <dl className="mt-4 divide-y divide-line/60 font-ui text-sm">
+            <div className="grid grid-cols-[80px_1fr] py-3 gap-3 sm:grid-cols-[100px_1fr]">
+              <dt className="font-medium text-ink-muted">{t("summaryPriceLabel")}</dt>
+              <dd className="font-medium text-ink">{t("summaryPriceVal")}</dd>
+            </div>
+            <div className="grid grid-cols-[80px_1fr] py-3 gap-3 sm:grid-cols-[100px_1fr]">
+              <dt className="font-medium text-ink-muted">{t("summaryDepositLabel")}</dt>
+              <dd className="text-ink">{t("summaryDepositVal")}</dd>
+            </div>
+            <div className="grid grid-cols-[80px_1fr] py-3 gap-3 sm:grid-cols-[100px_1fr]">
+              <dt className="font-medium text-ink-muted">{t("summaryTimeLabel")}</dt>
+              <dd className="text-ink">{t("summaryTimeVal")}</dd>
+            </div>
+            <div className="grid grid-cols-[80px_1fr] py-3 gap-3 sm:grid-cols-[100px_1fr]">
+              <dt className="font-medium text-ink-muted">{t("summaryNextLabel")}</dt>
+              <dd className="text-ink">{t("summaryNextVal")}</dd>
+            </div>
+          </dl>
+        </div>
+
         {(submitting || submitError) && files.length > 0 ? (
           <div className="space-y-0 border-t border-line pt-6">
             <p className="mb-2 font-ui text-sm text-ink-muted">

@@ -573,6 +573,15 @@ export function getDefaultFaqItems(): FaqQuestionItem[] {
       visible: true,
       sortOrder: 6,
     },
+    {
+      id: "core-7",
+      qZh: "貓貓的相片要怎樣拍？",
+      qEn: "How should I photograph my cat?",
+      aZh: "相片愈清楚，作品愈似你隻貓。請按必要角度（8張）、加分相片及避免事項準備，上載時記得用原圖。",
+      aEn: "The clearer your photos, the more the portrait will look like your cat. Please prepare your photos according to the essential angles, bonus photos, and things to avoid.",
+      visible: true,
+      sortOrder: 7,
+    },
   ];
 }
 
@@ -713,6 +722,8 @@ export type HaloPageData = {
   body1En: string;
   body2Zh: string;
   body2En: string;
+  body3Zh?: string;
+  body3En?: string;
   ctaTextZh: string;
   ctaTextEn: string;
   bannerStorageKey: string | null;
@@ -720,21 +731,25 @@ export type HaloPageData = {
 };
 
 export const DEFAULT_HALO_DATA: HaloPageData = {
-  titleZh: "光環",
+  titleZh: "光環的用意",
   titleEn: "The halo",
-  ledeZh: "一個金屬光環板與實木畫架，讓貓咪的立體肖像如藝術品般安放家中。",
+  ledeZh: "為甚麼是光環？在古典畫作裏，光環只屬於最珍貴的存在。你的貓咪也一樣。",
   ledeEn:
-    "A metal halo plate and solid wood easel, displaying the dimensional portrait like a quiet piece of art at home.",
+    "Why a halo? In classical paintings, a halo belongs only to the most cherished beings. Your cat is no different.",
   body1Zh:
-    "每一隻貓的毛色和眼神都是獨一無二的，但牠們帶給我們的溫暖與陪伴，都值得一個永恆的位置。",
+    "在古典名畫中，最珍貴、神聖的人物頭上，總有一道光環（Halo，又名 Nimbus）。這個元素最早可追溯至古希臘太陽神頭上的光芒冠，後來成為聖人與天使的標誌，象徵著他們身上散發的光芒。對昔日的畫家而言，畫上光環，是表達敬愛與珍視的最高方式。",
   body1En:
-    "Every cat's coat and gaze are one of a kind, but the warmth and companionship they give us deserve a permanent place.",
+    "In classical paintings, the most precious and sacred figures are crowned with a halo (also called a nimbus). Its roots go back to the radiant crown of the ancient Greek sun god; it later became the mark of saints and angels, a sign of the light within them. For painters of the past, adding a halo was the highest way to show love and reverence.",
   body2Zh:
-    "所以我選用銅金光環，配上木質畫架。把這份記憶，像一幅畫一樣安放在家裏最溫暖的角落。",
+    "而在每位貓奴心中，貓咪同樣是無可取代的珍寶，就像小天使一樣，溫柔地陪伴著我們。",
   body2En:
-    "That is why I chose a brass halo with a wooden easel. Place this memory like a quiet painting in the warmest corner of your home.",
+    "To every cat lover, our cats are just as irreplaceable: little angels who keep us gentle company.",
+  body3Zh:
+    "因此，我決定沿用這份古典的儀式感，為每一隻貓咪戴上專屬光環。在手工打磨完成後，我還會為每道光環塗上一層博物館級的微晶保護蠟（Renaissance Wax），大幅減緩金屬氧化，讓這份溫潤的光澤能陪伴你更長久。",
+  body3En:
+    "So I chose to carry on this classical ritual and give every cat a halo of its own. After polishing each halo by hand, I finish it with a layer of museum-grade microcrystalline wax (Renaissance Wax), which greatly slows oxidation so its warm glow stays with you for longer.",
   ctaTextZh: "預約訂製",
-  ctaTextEn: "Start a commission",
+  ctaTextEn: "Book a commission",
   bannerStorageKey: null,
   displayStorageKey: null,
 };

@@ -9,6 +9,7 @@ export const pathnames = {
   "/about": "/about",
   "/faq": "/faq",
   "/commission": "/commission",
+  "/commission/success": "/commission/success",
   "/admin": "/admin",
   "/admin/commissions": "/admin/commissions",
   "/admin/commissions/[id]": "/admin/commissions/[id]",
